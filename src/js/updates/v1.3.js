@@ -16,13 +16,13 @@ const piLog=()=>DB.cfg.piLog||(DB.cfg.piLog=[]);
 const newPhId=()=>{let id=Date.now();while(DB.ph.some(y=>y.id==id)||(DB.del&&DB.del[id])||(DB.trash||[]).some(t=>t.p&&t.p.id==id))id++;return id};
 function phImpGo(q,fn){const mp=q.mode==='mergePatch',n=q.ph.length;
  if(!confirm((mp?'دمج '+n+' صيدلية من غير ما يتمسح حاجة؟':'استيراد '+n+' صيدلية؟ الصيدليات بنفس الرقم والشهر ونوع التعديل هتتستبدل')+impWhere(q)+impNewer(q)+'\n\nالبرنامج هياخد نقطة استرجاع قبل الاستيراد، وتقدر تتراجع عنه من «النسخ».'))return;
- snap('قبل استيراد صيدليات · '+(fn||''));const wi='p'+Date.now(),log={wi,at:nowIso(),fn:fn||'ملف',add:[],rows:[],rep:[]};
+ snap('قبل استيراد صيدليات · '+(fn||''));const wi='p'+Date.now(),log={wi,at:nowIso(),fn:fn||'ملف',add:[],rows:[],rep:[]};let skip=0;
  q.ph.forEach(z=>{const i=impIdx(z,mp);
-  if(mp&&i>=0){const cur=DB.ph[i];cur.rows=cur.rows||{};const pr=z.rows||{};Object.keys(pr).forEach(k=>{if(Array.isArray(pr[k])){cur.rows[k]=Array.isArray(cur.rows[k])?cur.rows[k]:[];pr[k].forEach(r=>{if(!cur.rows[k].some(a=>Object.keys(r).every(f=>f=='_i'||JSON.stringify(a[f])===JSON.stringify(r[f])))){const c={...r};c._i=rid();cur.rows[k].push(c);log.rows.push([cur.id,k,c._i])}})}});
+  if(mp&&i>=0){const cur=DB.ph[i];cur.rows=cur.rows||{};const pr=z.rows||{};Object.keys(pr).forEach(k=>{if(Array.isArray(pr[k])){cur.rows[k]=Array.isArray(cur.rows[k])?cur.rows[k]:[];pr[k].forEach(r=>{if(!cur.rows[k].some(a=>Object.keys(r).every(f=>f=='_i'||JSON.stringify(a[f])===JSON.stringify(r[f])))){const c={...r};c._i=rid();cur.rows[k].push(c);log.rows.push([cur.id,k,c._i])}else skip++})}});
    if(Array.isArray(z.sourceNotes)){cur.sourceNotes=cur.sourceNotes||[];z.sourceNotes.forEach(n=>{if(!cur.sourceNotes.includes(n))cur.sourceNotes.push(n)})}cur.modAt=nowIso()}
   else{mig(z);if(i>=0){z.id=DB.ph[i].id;log.rep.push(z.id);DB.ph[i]=z}else{if(z.id==null||DB.ph.some(y=>y.id==z.id)||(DB.del&&DB.del[z.id]))z.id=newPhId();DB.ph.push(z);log.add.push(z.id)}}});
  (q.tp||[]).forEach(t=>DB.tp.push(t));if(q.qi)['quotes','invoices'].forEach(k=>(q.qi[k]||[]).forEach(x=>{if(!DB.qi[k].some(y=>y.no===x.no))DB.qi[k].push(x)}));if(q.pl)Object.keys(q.pl).forEach(k=>{if(DB.pl[k]==null)DB.pl[k]=q.pl[k]});
- DB.cfg.piLog=[log].concat(piLog()).slice(0,10);norm();sv();render();toastT('✓ اتضاف '+log.add.length+' صيدلية'+(log.rows.length?' و'+log.rows.length+' بند على صيدليات موجودة':'')+(log.rep.length?' واتستبدلت '+log.rep.length:''))}
+ DB.cfg.piLog=[log].concat(piLog()).slice(0,10);norm();sv();render();if(skip)alert('✓ الاستيراد خلص.\n\nℹ️ اتجاهل '+skip+' سطر لأنه متسجل قبل كده بالظبط (نفس البند ونفس العدد). لو كان المقصود سطرين متطابقين، زوّد العدد في سطر واحد.');toastT('✓ اتضاف '+log.add.length+' صيدلية'+(log.rows.length?' و'+log.rows.length+' بند على صيدليات موجودة':'')+(log.rep.length?' واتستبدلت '+log.rep.length:''))}
 // remove pharmacies (to the trash) and rows; used by undo and by an undo file
 function phRemove(ids,rows,why){let n=0,m=0;snap(why);
  ids.forEach(id=>{const q=DB.ph.find(x=>x.id==id);if(!q)return;DB.del[q.id]=nowIso();DB.ph=DB.ph.filter(x=>x.id!=q.id);DB.trash.unshift({at:nowIso(),p:q});n++});
