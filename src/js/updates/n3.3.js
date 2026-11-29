@@ -10,6 +10,8 @@
 // 8) pharmacy file import says how many identical rows it skipped (core v1.3)
 // 9) ✅ review before ordering + 📐 checked on the plan, per ad type
 // 10) 📋 paste a stock-take (Instinct table or JSON) instead of a file
+// 11) new pharmacy defaults (core ABD): تعديل براندنج = 6 A3 (with نقاتي stc) + 4 / 5 pockets installation only, no smoking and 32 decorative nails made + installed;
+//     براندنج جديد = 5 A3 + pockets made + installed, 28 nails; صيانة = nothing
 const C33=()=>DB.cfg.c33=DB.cfg.c33||{};
 setTimeout(()=>{try{PHEDIT.push('al33','al33ok','al33go','ck33','ex33','ex33go');STEDIT.push('ps33','ps33go','ex33','ex33go')}catch(e){console.warn(e)}},0);
 const LSEC33=['Beauty','Baby','Personal','Health','Pharmacy','Mizan'],PXN='مش محدد',PXO=[PXN,'صافي','بزيادة القص'];
