@@ -54,7 +54,7 @@ function hrGo(k){const p=curP();if(!p)return;const B=k=='b',g=id=>{const e=docum
   ws=id=>g(id).split(/[+،,\s]+/).map(Number).filter(x=>x>0),lab=B?'غرفة الجمال':'غرفة الصحة',hr='hr'+Date.now(),add=[];
  if(on('hr29d')){if(!n('hr29dh')||!n('hr29dw'))return alert('اكتب ارتفاع وعرض الباب، أو شيل علامته');add.push(['so',{nm:B?'باب غرفة الجمال':'باب غرفة الصحة',h:n('hr29dh'),w:n('hr29dw'),q:1}])}
  for(const[s,t]of[['r','R · جدار يمين'],['l','L · جدار يسار']]){if(!on('hr29'+s))continue;const h=n('hr29'+s+'h'),W=ws('hr29'+s+'w');if(!h||!W.length)return alert('اكتب الارتفاع والعرض لـ «'+t+'»، أو شيل علامته');const nm=g('hr29'+s+'n'),m={};W.forEach(w=>m[w]=(m[w]||0)+1);
-  Object.keys(m).forEach(w=>add.push(['ws',{sec:'Health Room',kd:'تخطيط',h,w:+w,q:m[w],nt:t+(nm?': '+nm:'')+' · '+lab}]))}
+  Object.keys(m).forEach(w=>add.push(['ws',{sec:'Health Room',kd:'لوجو',h,w:+w,q:m[w],nt:t+(nm?': '+nm:'')+' · '+lab}]))}
  if(on('hr29p')){if(!n('hr29ph')||!n('hr29pw'))return alert('اكتب مقاس خط نبض القلب');add.push(['al',{sec:HRI,h:n('hr29ph'),lh:n('hr29ph'),w:n('hr29pw'),wm:1,sz:'غير محدد',ar:'سطر واحد',q:1,nt:'خط نبض القلب · '+lab,mm:4}])}
  if(on('hr29b')){const c=Math.max(1,Math.round(n('hr29bn')||4)),L=g('hr29bt').split(/\n+/).map(x=>x.trim()).filter(Boolean);add.push(['al',{sec:HRI,h:30,lh:'',w:30,sz:'غير محدد',ar:'غير محدد',q:c,nt:'لوحات'+(L.length?': '+L.join(' · '):'')+' · '+lab,pc:1,mm:4}])}
  if(on('hr29o')){if(!n('hr29oh'))return alert('اكتب ارتفاع الحروف الخارجية');const w=n('hr29ow')||ratW(HRO,n('hr29oh'))||'';add.push(['al',{sec:HRO,h:'',lh:n('hr29oh'),w,wm:n('hr29ow')&&n('hr29ow')!=ratW(HRO,n('hr29oh'))?1:0,sz:'غير محدد',ar:'سطر واحد',q:1,nt:(g('hr29ot')||'حروف خارجية')+' · '+lab}])}
