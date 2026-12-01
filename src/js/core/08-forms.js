@@ -1,5 +1,7 @@
 function draft(t,s){const d=V.dr[t.id]=V.dr[t.id]||{};for(const f of t.f)if(f.o){const o=opts(f,d,s);if(!o.includes(d[f.k]))d[f.k]=o[0]}if(t.f.some(f=>f.k=='q')&&(d.q===undefined||d.q===''))d.q=1;return d}
 const alMax=r=>r&&r.mx!==''&&r.mx!=null&&+r.mx>0?+r.mx:+r.tw>10?Math.round((+r.tw-10)*10)/10:0;
+// 3.5: the «max width» note only matters on walls up to 3 m (letters 45 high, or 60 on Mizan, never reach 3 m)
+const ALW=300,alWarn=r=>{const m=alMax(r);return !!m&&m+10<=ALW};
 function alTw(p,sec){let m=0;((p&&p.rows.ws)||[]).forEach(r=>{if(r.kd=='تخطيط'&&r.sec==sec&&+r.w>m)m=+r.w});return m||''}
 function alPrep(d){if(d.h===undefined||d.h===''||d._ha){const v=alTh(curP(),d.sec);if(v!==''){d.h=v;d._ha=1}else if(d._ha){d.h='';delete d._ha}}if(d.tw===undefined||d.tw===''||d._twa){const v=alTw(curP(),d.sec);if(v!==''){d.tw=v;d._twa=1}else if(d._twa){d.tw='';}}if(d.mx===undefined||d.mx===''||d._mxa){const v=+d.tw>10?Math.round((+d.tw-10)*10)/10:'';if(v!==''){d.mx=v;d._mxa=1}else{d.mx='';delete d._mxa}}const c=ratW(d.sec,d.lh);if(d.wm===undefined)d.wm=(c!=null&&d.w!==''&&d.w!=null&&Math.abs(+d.w-c)>0.01)?1:0;if(!d.wm&&c!=null)d.w=c}
 function form(t,s){if(t.id=='ws'){const d=draft(t,s);wsPrep(d);const h=form0(t,s);return d._hA?h.replace(/<input data-t="ws" data-k="h"[^>]*>/,m=>m+`<small class="autot">تلقائي من آخر تخطيط في الصيدلية${d.sec=='Pharmacy'?' + 10':''} · عدّله لو مختلف</small>`):h}
