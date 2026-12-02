@@ -6,3 +6,4 @@ dist/
 tests/fixtures/
 tests/s*/
 __pycache__/
+.pw/

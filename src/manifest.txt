@@ -74,6 +74,7 @@ js/updates/n3.5.js
 js/updates/n3.6.js
 js/updates/n3.7.js
 js/updates/n3.8.js
+js/updates/n3.9.js
 js/app/extras-v1.5.js
 js/app/users.js
 js/app/pdf-and-start.js
