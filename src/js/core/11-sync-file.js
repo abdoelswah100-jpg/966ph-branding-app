@@ -19,7 +19,7 @@ function mergeSync(inc){const res={added:0,updated:0,same:0,deleted:0,conflicts:
   if(zc||(!lc&&zm>lm)){z.id=l.id;DB.ph[DB.ph.indexOf(l)]=z;res.updated++}else res.same++});
  return res}
 // versions restarted at 1.1 after 3.9 (2026-11-11): the new 1.x line counts after every 2.x / 3.x (old 1.x files are long gone)
-const verN=v=>{const a=String(v||'v0').replace(/^v/,'').split('.').map(Number),n=a.reduce((s,x,i)=>s+(x||0)/Math.pow(100,i),0);return a[0]==1?100+n:n};
+const verN=v=>{v=String(v||'v0');if(/^v\d+\.\d\.\d$/.test(v)){const a=v.slice(1).split('.').map(Number);return 1000+a[0]*100+a[1]*10+a[2]}const a=v.replace(/^v/,'').split('.').map(Number),n=a.reduce((s,x,i)=>s+(x||0)/Math.pow(100,i),0);return a[0]==1?100+n:n};
 function doSync(inc){if(verN(inc.ver)<verN(VER))alert('⚠ ملف المزامنة ده من إصدار أقدم ('+(inc.ver||'قبل v1.3')+'). الجهاز التاني لازم يتحدّث لـ '+VER+' علشان البيانات تفضل متطابقة والمراجعة ما تبانش قديمة.');snap('قبل دمج ملف مزامنة من '+(inc.device||'جهاز غير مسمى'));const r=mergeSync(inc);uApply();DB.cfg.ls=nowIso();DB.cfg.lsd=inc.device||'';sv();V={v:'sync',op:{},dr:{},q:V.q,sy:{res:r,conf:r.conflicts.slice(),dev:inc.device||''}};render()}
 const fd=x=>{if(!x)return '';const d=new Date(x);if(isNaN(d))return esc(String(x).slice(0,16));return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())+' '+z2(d.getHours())+':'+z2(d.getMinutes())};
 function syncHtml(){const S=V.sy,sn=snaps();

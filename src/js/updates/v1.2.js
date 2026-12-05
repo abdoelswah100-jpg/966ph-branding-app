@@ -60,5 +60,5 @@ function wiUndo(){const o=wiLast();if(!o)return;const m={};o.L.forEach(u=>{m[u.i
  DB.cfg.wiU=wiUnd().concat(o.wi).slice(-50);sv();snd('ok');render();toastT('✓ اتلغى استيراد «'+o.fn+'»');
  if(short.length)setTimeout(()=>alert('فيه أصناف اتسحب منها بعد الاستيراد، فاتخصم الموجود بس:\n'+short.join('\n')),300)}
 const _whaHtml12=whaHtml;whaHtml=function(){const h=_whaHtml12(),o=wiLast();if(!o)return h;
- return h.replace('<input type="file" id="whimpin"',`<button class="lnk" data-wiundo="1">↩ تراجع عن آخر استيراد: ${esc(o.fn)} · ${esc(fd(o.at))} (${o.n} صنف · ${o.q}) ›</button><input type="file" id="whimpin"`)};
+ return h.replace('<input type="file" id="whimpin"',`<button class="lnk" data-wiundo="1">↩ تراجع عن آخر استيراد جرد المخزن: ${esc(o.fn)} · ${esc(fd(o.at))} (${o.n} صنف · ${o.q}) ›</button><input type="file" id="whimpin"`)};
 const _v37Click12=v37Click;v37Click=function(d,b){if(d.wixn){wiAddNames();return 1}if(d.wiundo){wiUndo();return 1}return _v37Click12(d,b)};

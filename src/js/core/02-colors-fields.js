@@ -16,7 +16,7 @@ const cl=r=>COL[r.sec]||COL[String(r.nm||'').split(' ')[0]];
 const SN={Personal:'Personal Care',Baby:'Body care',Health:'Health care',Beauty:'Beauty care'};
 const sel=(k,l,o)=>({k,l,o}),num=(k,l)=>({k,l,n:1}),Q=num('q','العدد');
 const SEC7=sel('sec','القسم',()=>S7),SECAL=sel('sec','القسم',()=>S7.filter(x=>x!='Health Room').concat([STAY,HRI,HRO,'برسلات (Parcelat)'])),SEC4=sel('sec','القسم',()=>S4),NMF=sel('nm','المسمى',r=>nmOpts(r,r.sec=='Medicated'?MED:(NM[r.sec]||[])));
-const BIGFH=['Beauty|Complete skin care','Beauty|Professional Hair Care','Baby|Baby food','Baby|Baby wipes','Baby|Baby milk'],two=r=>r.sec=='Health'||BIGFH.includes(r.sec+'|'+r.nm);
+const BIGFH=['Beauty|Complete skin care','Beauty|Professional Hair Care','Baby|Baby food','Baby|Baby wipes','Baby|Baby milk',"Baby|Toddler's Growth"],two=r=>{if(r.sec=='Health'||BIGFH.includes(r.sec+'|'+r.nm))return true;try{return ((DB.cfg.bgf)||[]).includes(r.sec+'|'+r.nm)}catch(e){return false}};
 const SWO={Personal:'Beauty',Beauty:'Personal'},SWAR={Personal:'العناية',Beauty:'الجمال'};
 function nmOpts(r,L){const o=r&&SWO[r.sec];return o&&r.nm&&!L.includes(r.nm)&&(NM[o]||[]).includes(r.nm)?L.concat([r.nm]):L}
 const egSwap=n=>String(n||'').replace(/^(Personal|Beauty) · /,(m,a)=>SWO[a]+' · ');

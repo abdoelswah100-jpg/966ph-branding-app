@@ -40,5 +40,5 @@ function phUndoFile(q){const ids=(q.ids||[]).filter(id=>DB.ph.some(x=>x.id==id))
  if(!confirm(`${q.note||'تراجع عن استيراد'}\n\n${ids.length} صيدلية هتتنقل لسلة المحذوفات: ${P.join('، ')}\n${rows.length} بند هيتشال من: ${[...new Set(rows.map(x=>DB.ph.find(p=>p.id==x[0]).no))].join('، ')||'—'}\n\nالبرنامج هياخد نقطة استرجاع قبلها.`))return;
  const [n,m]=phRemove(ids,rows,'قبل '+(q.note||'تراجع عن استيراد صيدليات'));sv();render();toastT('✓ اتشال '+n+' صيدلية و'+m+' بند')}
 const _bkHtml13=bkHtml;bkHtml=function(){const h=_bkHtml13(),l=piLast();if(!l)return h;const k='data-pick="imp">';const i=h.indexOf(k);if(i<0)return h;const j=h.indexOf('</button>',i)+9;
- return h.slice(0,j)+`<button class="lnk" data-phundo="1">↩ تراجع عن آخر استيراد صيدليات: ${esc(l.fn)} · ${esc(fd(l.at))} (${l.add.length} صيدلية${l.rows.length?' + '+l.rows.length+' بند':''}) ›</button>`+h.slice(j)};
+ return h.slice(0,j)+`<button class="lnk" data-phundo="1">↩ تراجع عن آخر استيراد ملف صيدليات (مش الجرد): ${esc(l.fn)} · ${esc(fd(l.at))} (${l.add.length} صيدلية${l.rows.length?' + '+l.rows.length+' بند':''}) ›</button>`+h.slice(j)};
 const _v37Click13=v37Click;v37Click=function(d,b){if(d.phundo){phUndo();return 1}return _v37Click13(d,b)};
