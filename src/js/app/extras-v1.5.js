@@ -1,6 +1,6 @@
 // ---------- v1.5 extras ----------
 // print summary after the warehouse stock: what is still in stock is not printed again
-function whNet(p){const c=JSON.parse(JSON.stringify(p)),st={},used=[];WU().forEach(x=>{const k=whKey(x);st[k]=(st[k]||0)+(+x.qty||0)});
+function whNet(p,sst){const c=JSON.parse(JSON.stringify(p)),st=sst||{},used=[];if(!sst||!sst.__i){WU().forEach(x=>{if(cncIs65(x))return;const k=whKey(x);st[k]=(st[k]||0)+(+x.qty||0)});if(sst)sst.__i=1}
  TY(c).forEach(t=>{const rs=c.rows[t.id];if(t.auto||!rs||!rs.length)return;c.rows[t.id]=rs.map((r,i)=>{const sub=t.id=='eg'&&egSub(r,c.sh),ao=sub&&egAO(r,c.sh);let q=ao?0:qn(r)-(+r.wf||0);const pp={};if(sub)SDS.forEach(([sd])=>pp[sd]=egN(r,c.sh,sd)-(+r['wfp'+sd]||0));
    const L=whRowPlan(t,r,c.sh,st);if(t.id=='eg'&&!ao)q=egNet(r,L,st,used,t,i,c,q);if(L&&(L.nm>0||L.np>0)){L.M.forEach(y=>st[whKey(y)]=wq((st[whKey(y)]||0)-L.nm*y.f));L.K.forEach(y=>{const n=(L.nps||{})[y.pk]||0;st[whKey(y)]=wq((st[whKey(y)]||0)-n);pp[y.pk]-=n});used.push({tid:t.id,i,n:L.nm,np:L.np,tx:whTxt(L,t),xw:whXT(t,r,c.sh,L.nm),t:t.n,z:t.z(r,c.sh)});q-=L.nm}
    if(sub){const pr=Math.max(0,pp.R||0),pl=Math.max(0,pp.L||0);if(q<=0&&!pr&&!pl)return null;if(q<=0){r.egp=EGPO[2];r.q=Math.max(1,qn(r));r.pR=pr;r.pL=pl;return r}if(!pr&&!pl){r.egp=EGPO[1];r.q=q;return r}r.q=q;r.pR=pr;r.pL=pl;return r}

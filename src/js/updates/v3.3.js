@@ -14,7 +14,7 @@ function xnNew(tid){const t=T.find(x=>x.id==tid),q=curP(),sh=q?q.sh:0;if(!t)retu
 function xnMgHtml(){const X=DB.cfg.xn||{},K=Object.keys(X).filter(k=>(X[k]||[]).length);return `<h3>المسميات المضافة</h3><small>بتتضاف من قائمة «المسمى» ← «➕ مسمى جديد». لو مسحت مسمى، البنود المسجّلة بيه بتفضل زي ما هي.</small><div class="sc"><table><tr><th>القائمة</th><th>المسمى</th><th>الإجراءات</th></tr>${K.length?K.map(k=>X[k].map((n,i)=>`<tr><td>${esc(XNL(k))}</td><td>${esc(n)}</td><td><button data-xned="${esc(k)}|${i}">تعديل</button> <button data-xndel="${esc(k)}|${i}">حذف</button></td></tr>`).join('')).join(''):'<tr><td colspan="3">لا توجد مسميات مضافة</td></tr>'}</table></div>`}
 // ---------- v3.3: warehouse by real size, any shelf type ----------
 const whKey0=x=>whKey(x).split('|').slice(1).join('|');
-function whPool(y){const k0=whKey0(y),ek=whKey(y);return WU().filter(x=>+x.qty>0&&whKey0(x)==k0).sort((a,b)=>(whKey(b)==ek)-(whKey(a)==ek)||(+b.qty)-(+a.qty))}
+function whPool(y){const k0=whKey0(y),ek=whKey(y);return WU().filter(x=>+x.qty>0&&!cncIs65(x)&&whKey0(x)==k0).sort((a,b)=>(whKey(b)==ek)-(whKey(a)==ek)||(+b.qty)-(+a.qty))}
 const whQty=y=>whPool(y).reduce((a,x)=>a+(+x.qty||0),0);
 function whStQ(st,y){const k0=whKey0(y);let n=0;Object.keys(st).forEach(k=>{if(k.split('|').slice(1).join('|')==k0)n+=+st[k]||0});return n}
 function whTakeQ(y,n,src,note){let left=wq(n);for(const x of whPool(y)){if(left<=1e-9)break;const d=Math.min(left,+x.qty);whAdd(x,-d,'out',src,note+(whKey(x)!=whKey(y)?' (من مخزن '+(x.sh>=0?SH[x.sh]:'بدون نوع رفوف')+')':''));left=wq(left-d)}return wq(n-left)}
