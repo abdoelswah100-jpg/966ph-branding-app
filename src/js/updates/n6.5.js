@@ -71,3 +71,6 @@ function syncInfo65(){const s=syncSt65();if(!s)return;const o=s.o,f=x=>x?fd(x):'
  const m=(s.ok?'✅ كل البيانات متزامنة':'⚠ '+s.why)+'\n\nآخر رفع من الجهاز ده: '+f(o.last)+'\nآخر قراءة من '+s.oth+': '+f(o.pt)+'\nآخر تعديل على '+s.oth+': '+f(o.rm||o.pm)+(o.rc?'\n(اتشيك عليه: '+f(o.rc)+')':'');
  alert(m)}
 const _v24Click65c=v24Click;v24Click=function(d,b){if(d.syb){syncInfo65();return 1}return _v24Click65c(d,b)};
+
+// ---- 3b) the real export is x35A (n3.5.js): add the Side Acrylic Pocket rows (right / left) of Old Turkish gandolas
+const _x35A65=x35A;x35A=function(p){const L=_x35A65.apply(this,arguments);try{(p.rows.eg||[]).forEach(r=>{if(r.cx||!egSub(r,p.sh))return;SDS.forEach(([sd,n])=>{const c=egN(r,p.sh,sd),d=c-Math.min(c,pkv(r,'r',sd));if(d>0)L.push({sec:/^(Baby|Personal|Beauty|Health)/.test(r.nm)?r.nm.split(' ')[0]:'',lh:'—',w:'—',ly:'—',mx:'—',sz:'Side Acrylic Pocket',ar:n,mat:'أكريليك',q:d,nt:esc(r.nm.replace(/^[^·]*·\s*/,'')),pc:false,pk:1})})})}catch(e){console.warn(e)}return L};

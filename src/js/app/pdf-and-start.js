@@ -8,7 +8,10 @@ function pdfClone(src){const c=(src||$('#rp')).cloneNode(true);c.querySelectorAl
  c.querySelectorAll('input,textarea,select').forEach(i=>{const e=document.createElement('span');if(i.type=='checkbox'){e.className='cbx'+(i.checked?' on':'');e.textContent=i.checked?'✓':''}else{e.textContent=(i.tagName=='SELECT'?(i.options[i.selectedIndex]||{}).text:i.value)||'—';e.style.cssText='color:#1B2430;font-weight:700;font-size:13px'+(i.tagName=='TEXTAREA'?';white-space:pre-wrap;display:block':'')}i.replaceWith(e)});
  c.querySelectorAll('.tt').forEach(e=>{if(!e.textContent.trim())e.remove()});
  return c}
-function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);const host=document.createElement('div');host.style.cssText='position:fixed;left:-30000px;top:0;width:'+A4W+'px';document.body.appendChild(host);
+async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);
+ // the name chips are <img> with data: sources: wait until they are decoded, otherwise rows are measured at 0 height and the page overflows (rows cut at the bottom)
+ await Promise.all([...src.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>0):0));
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-30000px;top:0;width:'+A4W+'px';document.body.appendChild(host);
  const pages=[],MAX=A4H-PPAD-PFOOT;let body;
  const np=()=>{const pg=document.createElement('div');pg.className='pdfpg';pg.style.direction=isEN()?'ltr':'rtl';body=document.createElement('div');body.className='pdfbd';pg.appendChild(body);host.appendChild(pg);pages.push(pg)};
  const fits=()=>body.offsetHeight<=MAX;
@@ -45,7 +48,7 @@ function mkPdf(imgs){const E=new TextEncoder(),parts=[],off=[];let len=0;const a
  return new Blob(parts,{type:'application/pdf'})}
 function remToast(m,a,l){const t=toast(`<span>${m}</span><button class="pr" ${a}="1">${l}</button><button data-tclose="1">لاحقًا</button>`);t.classList.add('rem');return t}
 function toast(h){const t=document.createElement('div');t.className='toast';t.innerHTML=h;document.body.appendChild(t);return t}
-async function buildPdf(src,ttl){const L=pdfLayout(src,ttl),imgs=[];try{for(const pg of L.pages)imgs.push(await pgJpeg(pg,1.5))}finally{L.host.remove()}return mkPdf(imgs)}
+async function buildPdf(src,ttl){const L=await pdfLayout(src,ttl),imgs=[];try{for(const pg of L.pages)imgs.push(await pgJpeg(pg,1.5))}finally{L.host.remove()}return mkPdf(imgs)}
 async function sharePdf(o){o=o||{};const src=o.src||$('#rp');if(!src)return;const t=toast('جاري تجهيز ملف PDF…');let blob;const n=(o.name||fname())+'.pdf';
  try{blob=await buildPdf(src,o.title)}catch(e){t.remove();console.error(e);if(confirm('تعذّر تجهيز ملف PDF على هذا الجهاز. أفتح نافذة الطباعة بدلًا منه (واختر حفظ كـ PDF)؟'))print();return}
  t.remove();const f=new File([blob],n,{type:'application/pdf'});
