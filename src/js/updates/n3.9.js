@@ -7,7 +7,7 @@
 // 4) default reserve for December-on pharmacies (not maintenance): Floor Header Mouthwash 1, End gandola Premium Deo 1, Die Cut 4 per section,
 //    Care for Life 1 — shown as a bar with «➕ ضيف الناقص» (adds only what is missing) or «إخفاء»; never added by itself
 // 5) Medicated: «➕ الـ 8 ماركات» (Laroch posay … Oilatum, 1 each) and «➕ الاحتياطي» (Vichy, FILORGA, BEPANTHEN, Cerave)
-const SIDE39={Personal:'Personal · Personal Care · نهتم بعنايتك',Beauty:'Beauty · Beauty care · نهتم بجمالك',Baby:'Baby (Small) · Body care · نهتم بطفلك',Health:'Health · Health care · نهتم بصحتك'};
+const SIDE39={Personal:'Personal · Personal Care · نهتم بعنايتك',Beauty:'Beauty · Beauty care · نهتم بجمالك',Baby:'Baby (Small) · Baby Care · نهتم بطفلك',Health:'Health · Health care · نهتم بصحتك'};
 const egSec39=nm=>{const m=/^(Personal|Beauty|Baby|Health)\b/.exec(String(nm||''));return m?m[1]:''};
 const rid39=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // ---- 1) side by section colour

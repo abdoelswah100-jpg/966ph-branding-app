@@ -26,7 +26,7 @@ function prep70Lines(mo,src){const out=[];
   const z=ep?egZ70(x.t.z(r,x.s),ep,''):x.t.z(r,x.s);out.push({p,t:x.t,r,tid:x.t.id,i:x.i,ep,z,sec:r.sec||'',tgt:reg,done:Math.min(reg,pjG(r,ep))})})}));
  const ord=new Map(p70Ph(mo).map((p,j)=>[p.id,j]));out.sort((a,b)=>(ord.get(a.p.id)-ord.get(b.p.id)));return out}
 // End gandola part line: «name · هيدر 61×22» instead of the whole gondola text
-const egZ70=(z,ep,size)=>String(z).replace(/\s·\sHeader\s[\s\S]*$/,'')+' · '+(EGPN[ep]||ep)+(size?' '+size:'');
+let egZ70=(z,ep,size)=>String(z).replace(/\s·\sHeader\s[\s\S]*$/,'')+' · '+(EGPN[ep]||ep)+(size?' '+size:'');
 const pc70=(d,t)=>t?Math.round(100*d/t):100;
 const bar70=(d,t)=>`<span class="pg70"><span class="pg"><i style="width:${pc70(d,t)}%"></i></span><b>${pc70(d,t)}%</b></span>`;
 
@@ -48,7 +48,7 @@ prepHtml=function(){const ms=months().reverse(),mo=V.pm||V.xm||MN(),src=V.pq||'w
   const TY=[...new Set(A.map(x=>x.t.n))];
   TY.forEach(tn=>{const B=A.filter(x=>x.t.n==tn),bt=B.reduce((a,x)=>a+x.tgt,0),bd=B.reduce((a,x)=>a+x.done,0),V2=B.filter(x=>!hide||x.done<x.tgt);
    h+=`<div class="ty70"><b>${esc(tn)}</b>${bar70(bd,bt)}<small>${bd}/${bt}</small></div>`+(V2.length?V2.map(x=>{const r=x.r,sc=x.sec,c=sc&&COL[sc]?COL[sc]:'',dt=sc?String(x.z).replace(sc+' · ',''):x.z,id=`${p.id}:${x.tid}:${x.i}:${x.ep||'-'}`,st=x.done>=x.tgt?'ok':x.done>0?'pt':'no',rg=src=='wh'?pjrG(r,x.ep):0;
-    return `<div class="ppr tk-${st}"><span class="ppn"><small class="ppt" style="${c?bgc(c):''}">${esc(sc||x.t.n)}</small><span class="ppx">${esc(dt)}${wh66LocOf(x.t,r,p.sh)}</span>${rg?`<small class="hint">✓ اتسجل مستلم ${rg}</small>`:''}</span><span class="pps"><button class="np" data-pp70="${id}:-1"${x.done<=Math.max(rg,src=='all'?+r.r||0:0)?' disabled':''} aria-label="ناقص">−</button><b>${x.done}<small>/${x.tgt}</small></b><button class="np" data-pp70="${id}:1"${x.done>=x.tgt?' disabled':''} aria-label="زائد">+</button><button class="np tkf" data-pp70="${id}:all"${x.done>=x.tgt?' disabled':''}>✓</button></span></div>`}).join(''):'<p class="em">✓ اتجهز</p>')});
+    return `<div class="ppr tk-${st}"><span class="ppn"><small class="ppt" style="${c?bgc(c):''}">${esc(sc||x.t.n)}</small>${typeof mtB72=='function'?mtB72(mt72(x.z)):''}<span class="ppx">${esc(dt)}${wh66LocOf(x.t,r,p.sh)}</span>${pjG(r,x.ep)>x.tgt?`<b class="x72">زيادة +${pjG(r,x.ep)-x.tgt}</b>`:''}${rg?`<small class="hint">✓ اتسجل مستلم ${rg}</small>`:''}</span><span class="pps"><button class="np" data-pp70="${id}:-1"${x.done<=Math.max(rg,src=='all'?+r.r||0:0)?' disabled':''} aria-label="ناقص">−</button><b>${Math.max(x.done,pjG(r,x.ep))}<small>/${x.tgt}</small></b><button class="np" data-pp70="${id}:1" aria-label="زائد">+</button><button class="np tkf" data-pp70="${id}:all"${x.done>=x.tgt?' disabled':''}>✓</button></span></div>`}).join(''):'<p class="em">✓ اتجهز</p>')});
   if(reg)h+=`<div class="tt"><button data-pp70r="${p.id}">📥 سجّل المتجهز كمستلم — صيدلية ${esc(p.no)}</button></div>`;
   h+='</details>'});
  if(!all.length)h+=`<p class="em">${src=='wh'?'مفيش حاجة تتجهز من المخزن للصيدليات دي.':'مفيش بنود في الشهر ده.'}</p>`;return h};

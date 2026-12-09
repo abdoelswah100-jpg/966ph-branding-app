@@ -688,3 +688,10 @@ main img,main svg,main video{max-width:100%}
 .ppr{flex-wrap:wrap}.ppn{flex:1 1 170px}.ppr.g70 .ppn{flex:1 1 100%}.ppr.g70 .pps{margin-inline-start:auto}
 .d67{white-space:nowrap}
 .ppx{unicode-bidi:plaintext;text-align:start}
+/* 0.7.2 */
+.mt72{display:inline-block;border-radius:8px;padding:1px 8px;margin:0 4px;font-weight:800;font-size:.8em;white-space:nowrap;border:1px solid transparent}
+.mt-bl{background:#F6C445;color:#2a2100}.mt-st{background:#2F6FD6;color:#fff}.mt-fm{background:#8A8F98;color:#fff}.mt-ac{background:#1FA7A0;color:#fff}.mt-mg{background:#7B4FD0;color:#fff}.mt-cv,.mt-fx{background:#C46A2E;color:#fff}
+.x72{color:#E08A00;white-space:nowrap}
+.eg72{border:1px solid var(--bd,#ccc);border-radius:12px;padding:8px;margin:10px 0}.eg72h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}.eg72n{flex:1 1 100%}
+.eg72p{border-top:1px dashed var(--bd,#ccc);padding-top:6px}
+.mt72{align-self:flex-start;width:auto;max-width:max-content}

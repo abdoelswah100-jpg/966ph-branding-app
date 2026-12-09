@@ -31,7 +31,10 @@ avlData=function(mo){const st={};WU().forEach(x=>{if(cncIs65(x))return;const k=x
    P2.forEach(y=>{let nd=need,pcs=need*y.f;
     // 0.7.0: an End gandola part already taken alone (wx) is not counted again
     if(y.ep&&x.t.id=='eg'){const rem=Math.max(0,qn(r)-Math.max(+r.r||0,+r.wf||0));pcs=Math.max(0,Math.round(y.f*rem-egX(r,y.ep)+1e-9));nd=Math.ceil(pcs/y.f-1e-9)}
-    if(!nd)return;const have=Math.min(nd,Math.floor((whStQ(st,y)+1e-9)/y.f));if(have)take(y,Math.min(pcs,have*y.f));R.push(Object.assign({t:x.t,z,lab:P2.length>1?y.ty+(y.nm?' · '+y.nm:''):'',size:y.size,need:nd,have,sec:r.sec||'',ep:y.ep||'',f:y.f},ref))})});
+    if(!nd)return;
+    // 0.7.2: End gandola parts are counted in PIECES (a side of one gondola = 2 pieces), so the warehouse odd piece is not lost
+    if(y.ep&&x.t.id=='eg'){const hp=Math.min(pcs,Math.floor(whStQ(st,y)+1e-9));if(hp)take(y,hp);R.push(Object.assign({t:x.t,z,lab:P2.length>1?y.ty+(y.nm?' · '+y.nm:''):'',size:y.size,need:pcs,have:hp,pc:1,sec:r.sec||'',ep:y.ep,f:y.f},ref));return}
+    const have=Math.min(nd,Math.floor((whStQ(st,y)+1e-9)/y.f));if(have)take(y,Math.min(pcs,have*y.f));R.push(Object.assign({t:x.t,z,lab:P2.length>1?y.ty+(y.nm?' · '+y.nm:''):'',size:y.size,need:nd,have,sec:r.sec||'',ep:y.ep||'',f:y.f},ref))})});
   if(R.length)out.push({p,R,need:R.reduce((a,x)=>a+x.need,0),have:R.reduce((a,x)=>a+x.have,0)})});
  return out};
 
