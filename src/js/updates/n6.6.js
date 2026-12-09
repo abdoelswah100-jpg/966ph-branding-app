@@ -90,7 +90,7 @@ function po66Xlsx(root,O){O=O||{};const {out,imgs}=po66Model(root),W=[28,22,34,1
   else if(b.t=='note'&&!seenph){note(b.txt,S.intro);r++}
   else if(b.t=='ph'){seenph=true;const m=b.txt.match(/صيدلية\s*(\S+)/);ns(m?'صيدلية '+m[1]:b.txt.split(' — ')[0].trim().slice(0,31));band(b.txt.replace('▪','').trim(),S.band,30);r++}
   else if(b.t=='h'){band(b.txt,S.head,26)}
-  else if(b.t=='table'){const hd=b.rows[0]&&b.rows[0].cells[0].th?b.rows[0].cells.map(c=>c.txt.trim()):[],cc=hd.indexOf('العدد');if(hd.length&&!cur.cw){let ci=0;cur.cw=[];b.rows[0].cells.forEach(c=>{const t=c.txt.trim();for(let k=0;k<c.span;k++){cur.cw[ci]=t=='×'?4:/ارتفاع$/.test(t)||t=='عرض'?9:(ci<7?W[ci]:12);ci++}})}let first=null,lst=null;
+  else if(b.t=='table'){const hd=b.rows[0]&&b.rows[0].cells[0].th?b.rows[0].cells.map(c=>c.txt.trim()):[],cc=hd.indexOf('العدد');if(hd.length){let ci=0;cur.cw=cur.cw||[];b.rows[0].cells.forEach(c=>{const t=c.txt.trim();for(let k=0;k<c.span;k++){const w=t=='×'?4:/ارتفاع$/.test(t)||t=='عرض'?9:/^(العدد|المطلوب|جهزت|باقي|الإجمالي|في المخزن|الناقص|تطلب)$/.test(t)?10:(ci<7?W[ci]:12);cur.cw[ci]=Math.max(cur.cw[ci]||0,w);ci++}})}let first=null,lst=null;
    b.rows.forEach(row=>{let col=0;const hasImg=row.cells.some(c=>c.img!=null);let lines=1;
     row.cells.forEach(c=>{const t=c.txt;let s,v=t;if(c.th)s=S.th;else{if(isn(t))v=+t;if(row.tot)s=S.tot;else if(c.bg){const fg=c.fg?c.fg.slice(1):(lum(c.bg.slice(1))<.28?'FFFFFF':'111111');s=st(font(1,11,fg),fill(c.bg.slice(1)),al('center','center',1),1)}else s=c.img!=null?S.tdi:isn(t)?S.tdn:S.td}
      set(r,col,v,s);for(let k=1;k<c.span;k++)set(r,col+k,'',s);merge(r,col,col+c.span-1);

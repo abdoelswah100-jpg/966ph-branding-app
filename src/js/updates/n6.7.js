@@ -27,13 +27,16 @@ avlData=function(mo){const st={};WU().forEach(x=>{if(cncIs65(x))return;const k=x
  const take=(y,n)=>{const l=take1(whKey0(y),n),f=eg66Fb(y);if(l>1e-9&&f)take1(whKey0(f),l)};
  const P=DB.ph.filter(p=>p.mo==mo&&p.st!='مكتملة').sort((a,b)=>String(a.ds||'9999').localeCompare(String(b.ds||'9999'))||pSort(a,b)),out=[];
  P.forEach(p=>{const R=[];prepRows(p).forEach(x=>{const r=x.r,need=r.cx?0:Math.max(0,qn(r)-(+r.r||0));if(!need)return;const P2=(whParts(x.t,r,p.sh)||[]).filter(y=>!y.pk&&y.f>0);
-   const z=x.t.z(r,x.s);if(!P2.length){R.push({t:x.t,z,lab:'',need,have:0,sec:r.sec||''});return}
-   P2.forEach(y=>{const have=Math.min(need,Math.floor((whStQ(st,y)+1e-9)/y.f));if(have)take(y,have*y.f);R.push({t:x.t,z,lab:P2.length>1?y.ty+(y.nm?' · '+y.nm:''):'',size:y.size,need,have,sec:r.sec||''})})});
+   const z=x.t.z(r,x.s),ref={r,tid:x.t.id,i:x.i};if(!P2.length){R.push(Object.assign({t:x.t,z,lab:'',need,have:0,sec:r.sec||'',ep:''},ref));return}
+   P2.forEach(y=>{let nd=need,pcs=need*y.f;
+    // 0.7.0: an End gandola part already taken alone (wx) is not counted again
+    if(y.ep&&x.t.id=='eg'){const rem=Math.max(0,qn(r)-Math.max(+r.r||0,+r.wf||0));pcs=Math.max(0,Math.round(y.f*rem-egX(r,y.ep)+1e-9));nd=Math.ceil(pcs/y.f-1e-9)}
+    if(!nd)return;const have=Math.min(nd,Math.floor((whStQ(st,y)+1e-9)/y.f));if(have)take(y,Math.min(pcs,have*y.f));R.push(Object.assign({t:x.t,z,lab:P2.length>1?y.ty+(y.nm?' · '+y.nm:''):'',size:y.size,need:nd,have,sec:r.sec||'',ep:y.ep||'',f:y.f},ref))})});
   if(R.length)out.push({p,R,need:R.reduce((a,x)=>a+x.need,0),have:R.reduce((a,x)=>a+x.have,0)})});
  return out};
 
 // (3) «السحب من المخزن»: per ad type, a table per pharmacy (start-date order) of what comes from the warehouse + totals per name
-function pull67El(mo){const D=avlData(mo),P=D.map(o=>o.p),T={},order=[],e2=s=>esc(String(s==null?'':s));
+function pull67El(mo){const D=avlData(mo).filter(o=>!V.s70_pull||V.s70_pull.includes(o.p.id)),P=D.map(o=>o.p),T={},order=[],e2=s=>esc(String(s==null?'':s));
  const secOf=x=>x.sec||String(x.z||'').split(' · ')[0].replace(/\s*\(.*\)\s*/,'').trim();
  D.forEach(o=>o.R.forEach(x=>{if(!x.have)return;const tn=x.t.n;if(!T[tn]){T[tn]=[];order.push(tn)}T[tn].push(Object.assign({no:o.p.no,sec2:secOf(x)},x))}));
  let h=`<div class="ph"><b>السحب من المخزن · شهر ${e2(mo)}</b><small>${P.map(p=>p.no).join(' ← ')} · بالترتيب بتاريخ البدء · ${fd(nowIso())}</small></div><div class="x66k">لكل نوع دعاية جدول واحد: كل مسمى وعدده لكل صيدلية من المخزن والإجمالي، ونوع الرف فوق رقم الصيدلية. المخزن متوزع بالترتيب ومفيش قطعة محسوبة مرتين. حساب بس، مفيش سحب.</div>`;
@@ -97,7 +100,7 @@ function d67split(root){root.querySelectorAll('table').forEach(tb=>{const R=[...
   [0,1,2].forEach(k=>{const p=v(k);C[iA+k].innerHTML=p[0];C2[iA+k].innerHTML=p.slice(1).join('<br>')});
   const m=C[iM].innerHTML,mp=m.split(/<br\s*\/?>/i);
   if(mp.length>1){C[iM].innerHTML=mp[0];C2[iM].innerHTML=mp.slice(1).join('<br>')}else{C[iM].innerHTML=m.replace(/Header\s*\/\s*Side/,'Header');C2[iM].innerHTML=m.replace(/Header\s*\/\s*Side/,'Side')}
-  C2[iH].innerHTML=sc.innerHTML;C2[iS].remove();sc.remove();
+  r2.classList.add('d67p2');C2[iH].innerHTML=sc.innerHTML;C2[iS].remove();sc.remove();
   C2.forEach((c,i)=>{if(i!=iM&&!(i>=iA&&i<=iA+2)&&i!=iH&&i!=iS){c.innerHTML='';c.style.borderTop='none'}});C.forEach((c,i)=>{if(i!=iM&&!(i>=iA&&i<=iA+2)&&i!=iH)c.style.borderBottom='none'});
   r.after(r2)});
  sTh.remove()});return root}

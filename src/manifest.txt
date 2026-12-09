@@ -80,6 +80,7 @@ js/updates/n6.4.js
 js/updates/n6.5.js
 js/updates/n6.6.js
 js/updates/n6.7.js
+js/updates/n7.0.js
 js/app/extras-v1.5.js
 js/app/users.js
 js/app/pdf-and-start.js

@@ -17,7 +17,12 @@ async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);
  const fits=()=>body.offsetHeight<=MAX;
  const carry=()=>{const pv=body.lastElementChild;if(pv&&pv.tagName=='H3'&&body.children.length>1){body.removeChild(pv);return pv}return null};
  np();
- for(const blk of [...src.children]){body.appendChild(blk);if(fits())continue;body.removeChild(blk);
+ // 0.7.0: print-shop files (data-pgph): every pharmacy (h3.nqp) starts a new page; a pharmacy that runs over gets «(تكملة)» on top of the next page
+ const PB=!!src.querySelector('[data-pgph]');let curPh='';const np0=np;
+ const npC=()=>{np0();if(PB&&curPh){const h=document.createElement('h3');h.className='nqp nqc';h.textContent=curPh+' (تكملة)';body.appendChild(h)}};
+ for(const blk of [...src.children]){
+  if(PB&&blk.tagName=='H3'&&blk.classList.contains('nqp')){curPh=blk.textContent.replace(/^[▪•\s]+/,'').trim();if(body.children.length)np0()}
+  body.appendChild(blk);if(fits())continue;body.removeChild(blk);
   const tb=blk.tagName=='TABLE'?blk:(blk.children.length==1&&blk.firstElementChild.tagName=='TABLE'?blk.firstElementChild:null);
   if(tb&&tb.tBodies.length){const head=tb.tHead;let rows=[...tb.tBodies].flatMap(b=>[...b.rows]);const hr=!head&&rows[0]&&[...rows[0].cells].every(c=>c.tagName=='TH')?rows[0]:null,n0=hr?1:0;if(hr)rows=rows.slice(1);
    const mk=()=>{const t=tb.cloneNode(false);if(head)t.appendChild(head.cloneNode(true));const bd=document.createElement('tbody');if(hr)bd.appendChild(hr.cloneNode(true));t.appendChild(bd);let el=t;if(blk!==tb){el=blk.cloneNode(false);el.appendChild(t)}return{el,bd}};
@@ -25,9 +30,11 @@ async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);
    for(const r of rows){cur.bd.appendChild(r);if(fits())continue;
     if(cur.bd.rows.length==n0+1&&body.children.length==1)continue;
     cur.bd.removeChild(r);
-    if(cur.bd.rows.length<=n0){body.removeChild(cur.el);const c=carry();np();if(c)body.appendChild(c)}else np();
-    cur=mk();body.appendChild(cur.el);cur.bd.appendChild(r)}
-  }else{if(body.children.length){const c=carry();np();if(c)body.appendChild(c)}body.appendChild(blk)}}
+    // a Side row (d67p2) never starts a page without its Header row
+    let mv=[r];if(r.classList.contains('d67p2')&&cur.bd.rows.length>n0+1){const pv=cur.bd.rows[cur.bd.rows.length-1];cur.bd.removeChild(pv);mv=[pv,r]}
+    if(cur.bd.rows.length<=n0){body.removeChild(cur.el);const c=carry();(c&&c.classList.contains("nqp")?np0:npC)();if(c)body.appendChild(c)}else npC();
+    cur=mk();body.appendChild(cur.el);mv.forEach(x=>cur.bd.appendChild(x))}
+  }else{if(body.children.length){const c=carry();(c&&c.classList.contains("nqp")?np0:npC)();if(c)body.appendChild(c)}body.appendChild(blk)}}
  const tt=esc(ttl||pdfTitle()),dt=new Date().toLocaleDateString('en-GB');
  pages.forEach((pg,i)=>{const f=document.createElement('div');f.className='pdfft';f.innerHTML=tr(`<span>${tt} · ${dt}</span><span>صفحة ${i+1} من ${pages.length}</span>`);pg.appendChild(f)});
  return{host,pages}}
