@@ -1,7 +1,7 @@
 // ---------- PDF ----------
 const A4W=794,A4H=1123,PPAD=30,PFOOT=28;
 function pdfTitle(){if(V.v=='all'&&V.am!='ph')return 'تجميع كل الصيدليات — '+((V.q&&V.q.mo)||'كل الشهور');const p=curP();return (p?'صيدلية '+p.no+' — ':'')+({print:'ملخص للطباعة',mgmt:'تقرير تنفيذ للإدارة',ck:'Checklist الاستلام'}[V.sm]||'')}
-function pdfClone(src){const c=(src||$('#rp')).cloneNode(true);c.querySelectorAll('details').forEach(d=>d.setAttribute('open',''));c.querySelectorAll('.np,.hint').forEach(e=>e.remove());
+function pdfClone(src){const c=(src||$('#rp')).cloneNode(true);if(typeof d67words=='function'){d67cols(c);d67words(c)}c.querySelectorAll('details').forEach(d=>d.setAttribute('open',''));c.querySelectorAll('.np,.hint').forEach(e=>e.remove());
  c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
  c.querySelectorAll('table').forEach(t=>{const h=t.rows[0];if(!h)return;const l=h.cells[h.cells.length-1];if(l&&l.tagName=='TH'&&l.textContent.trim()=='إجراء')[...t.rows].forEach(r=>{if(r.cells.length)r.deleteCell(r.cells.length-1)})});
  c.querySelectorAll('.fm,button,script').forEach(e=>e.remove());
