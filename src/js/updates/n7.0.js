@@ -16,14 +16,14 @@ const secOf70=x=>x.sec||String(x.z||'').split(' · ')[0].replace(/\s*\(.*\)\s*/,
 // ---- checklist lines: {p,t,r,tid,i,ep,z,sec,tgt,done}
 function prep70Lines(mo,src){const out=[];
  if(src=='all'){p70Ph(mo).forEach(p=>prepRows(p).forEach(x=>{const r=x.r;if(r.cx)return;const q=qn(r);if(!q)return;
-   out.push({p,t:x.t,r,tid:x.t.id,i:x.i,ep:'',z:x.t.z(r,x.s),sec:r.sec||'',tgt:q,done:Math.min(q,Math.max(pjG(r),+r.r||0))})}));return out}
+   out.push({p,t:x.t,r,tid:x.t.id,i:x.i,ep:'',z:x.t.z(r,x.s)+sh76(rsh(r,x.s)),sec:r.sec||'',tgt:q,done:Math.min(q,Math.max(pjG(r),+r.r||0))})}));return out}
  const D=avlData(mo),seen=new Set();
  D.forEach(o=>{const G=new Map();o.R.forEach(x=>{if(!x.r)return;const k=x.tid+':'+x.i+':'+(x.ep||'');let g=G.get(k);
    if(!g){g={p:o.p,t:x.t,r:x.r,tid:x.tid,i:x.i,ep:x.ep||'',z:x.ep?egZ70(x.z,x.ep,x.size):x.z,sec:x.sec,have:x.have};G.set(k,g)}else g.have=Math.min(g.have,x.have)});
   G.forEach((g,k)=>{seen.add(o.p.id+':'+k);const reg=pjrG(g.r,g.ep);g.tgt=g.have+reg;if(g.tgt>0){g.done=Math.min(g.tgt,pjG(g.r,g.ep));out.push(g)}})});
  // rows already registered from here and fully covered (no longer in the warehouse plan) stay in the list as done
  p70Ph(mo).forEach(p=>prepRows(p).forEach(x=>{const r=x.r;Object.keys(r.pjr||{}).forEach(ep=>{const reg=pjrG(r,ep);if(!reg||seen.has(p.id+':'+x.t.id+':'+x.i+':'+ep))return;
-  const z=ep?egZ70(x.t.z(r,x.s),ep,''):x.t.z(r,x.s);out.push({p,t:x.t,r,tid:x.t.id,i:x.i,ep,z,sec:r.sec||'',tgt:reg,done:Math.min(reg,pjG(r,ep))})})}));
+  const z0=x.t.z(r,x.s)+sh76(rsh(r,x.s)),z=ep?egZ70(z0,ep,''):z0;out.push({p,t:x.t,r,tid:x.t.id,i:x.i,ep,z,sec:r.sec||'',tgt:reg,done:Math.min(reg,pjG(r,ep))})})}));
  const ord=new Map(p70Ph(mo).map((p,j)=>[p.id,j]));out.sort((a,b)=>(ord.get(a.p.id)-ord.get(b.p.id)));return out}
 // End gandola part line: «name · هيدر 61×22» instead of the whole gondola text
 let egZ70=(z,ep,size)=>String(z).replace(/\s·\sHeader\s[\s\S]*$/,'')+' · '+(EGPN[ep]||ep)+(size?' '+size:'');

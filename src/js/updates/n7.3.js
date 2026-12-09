@@ -71,7 +71,7 @@ const f73k=s=>'f73_'+String(s).replace(/[^\w؀-ۿ]+/g,'_').slice(0,80);
 function fold73(h){// a finished line (class tk-ok with the counter) → thin line unless opened
  const d=document.createElement('div');d.innerHTML=h;
  d.querySelectorAll('.ppr.tk-ok').forEach(el=>{const b=el.querySelector('[data-pg70],[data-pp70]');if(!b)return;const key=f73k((b.dataset.pg70?'g':'p')+(el.querySelector('.ppx')||el).textContent+(b.dataset.pp70||''));if(V.op[key])return el.insertAdjacentHTML('beforeend',`<button class="f73x" data-f73="${key}">⌃ صغّر</button>`);
-  const nm=(el.querySelector('.ppn b')?el.querySelector('.ppn b').textContent+' ':'')+((el.querySelector('.ppx')||{}).textContent||''),mt=el.querySelector('.mt72'),sm=el.querySelector('.pps small'),num=el.querySelector('.pps input,.pps b');
+  const nm=(el.querySelector('.ppn b')?el.querySelector('.ppn b').textContent+' ':'')+((el.querySelector('.ppx')||{}).textContent||''),mt={outerHTML:[...el.querySelectorAll('.sh76,.mt72')].map(e=>e.outerHTML).join('')},sm=el.querySelector('.pps small'),num=el.querySelector('.pps input,.pps b');
   el.outerHTML=`<div class="f73" data-f73="${key}"><span>✓</span>${mt?mt.outerHTML:''}<span class="f73n">${esc(nm.trim())}</span><b>${num?(num.value||num.textContent):''}${sm?sm.textContent:''}</b></div>`});
  // a gondola card with every part finished → one line
  d.querySelectorAll('.eg72').forEach(c=>{if(c.querySelector('.ppr'))return;const nm=(c.querySelector('.eg72h .ppx')||{}).textContent||'',key=f73k('c'+nm+(c.querySelector('.eg72n')||{}).textContent);if(V.op[key])return;

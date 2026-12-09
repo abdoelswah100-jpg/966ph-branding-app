@@ -20,7 +20,7 @@ let mtB72=m=>m?`<small class="mt72 mt-${m[1]}">${esc(m[0])}</small>`:'';
 // part of an End gandola row text: name · هيدر 61×22 · باك لايت
 function egPart72(z,ep){const s=String(z||''),nm=s.replace(/\s·\sHeader\s[\s\S]*$/,'').replace(/\s·\s*$/,''),W={h:'Header',s:'Side',a:'Side Acrylic'}[ep]||'',re=new RegExp(W+'\\s+([\\d.]+×[\\d.]+)(?:\\s*سم)?\\s*(?:\\(([^)]*)\\))?'),m=s.match(re);
  return {nm,size:m?m[1]:'',mat:m&&m[2]?m[2].trim():(ep=='a'?'أكريليك':'')}}
-egZ70=function(z,ep,size){const q=egPart72(z,ep);return q.nm+' · '+(EGPN[ep]||ep)+' '+(size||q.size)+(q.mat?' · '+q.mat:'')};
+egZ70=function(z,ep,size){const q=egPart72(z,ep),sf=(String(z).match(/ · (يوناني|أوكراني|تركي قديم)$/)||[''])[0];return q.nm+' · '+(EGPN[ep]||ep)+' '+(size||q.size)+(q.mat?' · '+q.mat:'')+sf};
 
 // old marks on End gandola parts were in gondolas → pieces (keeps the progress)
 function pj72Conv(p){(p.rows.eg||[]).forEach(r=>{if(r.pjv==2||!(r.pj||r.pjr))return;const ks=Object.keys(Object.assign({},r.pj,r.pjr)).filter(k=>k);if(!ks.length){r.pjv=2;return}
@@ -69,7 +69,7 @@ function eg72Order(G){const C=[];
  C.sort((a,b)=>(a.hmat=='باك لايت'?0:1)-(b.hmat=='باك لايت'?0:1)||si(a.sec)-si(b.sec)||String(a.nm).localeCompare(String(b.nm)));return C}
 function cnt72(g,j,src,lo){const st=g.done>=g.tgt?'ok':g.done>0?'pt':'no',show=g.done+g.extra;
  return `<span class="pps"><button class="np" data-pg70="${j}:-1"${show<=lo?' disabled':''} aria-label="ناقص">−</button><input class="g70n" type="number" inputmode="decimal" step="any" min="${lo}" value="${show}" data-pg70n="${j}"><small>/${g.tgt}${g.t&&g.t.id=='rl'?' م':''}</small><button class="np" data-pg70="${j}:1" aria-label="زائد">+</button><button class="np tkf" data-pg70="${j}:all"${g.done>=g.tgt?' disabled':''}>✓</button></span>`}
-function chips72(g){const by={};g.L.forEach(x=>{const b=(by[x.p.no]=by[x.p.no]||[0,0,0]);b[0]=wq(b[0]+x.tgt);b[1]=wq(b[1]+x.done);b[2]=wq(b[2]+Math.max(0,pjG(x.r,x.ep)-x.tgt))});
+function chips72(g){const by={};g.L.forEach(x=>{const kn=x.p.no+((String(x.z).match(/ · (يوناني|أوكراني|تركي قديم)$/)||[])[1]?' '+String(x.z).match(/ · (يوناني|أوكراني|تركي قديم)$/)[1]:''),b=(by[kn]=by[kn]||[0,0,0]);b[0]=wq(b[0]+x.tgt);b[1]=wq(b[1]+x.done);b[2]=wq(b[2]+Math.max(0,pjG(x.r,x.ep)-x.tgt))});
  return `<span class="g70p">${Object.keys(by).map(n=>`<small class="${by[n][1]>=by[n][0]?'ok':''}"><bdi>${esc(n)}</bdi>: <bdi>${by[n][1]}/${by[n][0]}</bdi>${by[n][2]?` <b class="x72">+${by[n][2]}</b>`:''}</small>`).join('')}</span>`}
 grp70Html=function(L,P,src,hide){const G=grp70(L,P);PG70=G;let h='';const TY=[...new Set(G.map(g=>g.t.n))],lo=g=>g.L.reduce((a,x)=>a+(src=='wh'?pjrG(x.r,x.ep):Math.min(x.tgt,+x.r.r||0)),0);
  TY.forEach(tn=>{const B=G.filter(g=>g.t.n==tn),bt=wq(B.reduce((a,g)=>a+g.tgt,0)),bd=wq(B.reduce((a,g)=>a+g.done,0)),bx=B.reduce((a,g)=>a+g.extra,0);

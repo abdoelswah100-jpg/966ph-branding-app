@@ -27,7 +27,7 @@ avlData=function(mo){const st={};WU().forEach(x=>{if(cncIs65(x))return;const k=x
  const take=(y,n)=>{const l=take1(whKey0(y),n),f=eg66Fb(y);if(l>1e-9&&f)take1(whKey0(f),l)};
  const P=DB.ph.filter(p=>p.mo==mo&&p.st!='مكتملة').sort((a,b)=>String(a.ds||'9999').localeCompare(String(b.ds||'9999'))||pSort(a,b)),out=[];
  P.forEach(p=>{const R=[];prepRows(p).forEach(x=>{const r=x.r,need=r.cx?0:Math.max(0,qn(r)-(+r.r||0));if(!need)return;const P2=(whParts(x.t,r,p.sh)||[]).filter(y=>!y.pk&&y.f>0);
-   const z=x.t.z(r,x.s),ref={r,tid:x.t.id,i:x.i};if(!P2.length){R.push(Object.assign({t:x.t,z,lab:'',need,have:0,sec:r.sec||'',ep:''},ref));return}
+   const z=x.t.z(r,x.s)+sh76(rsh(r,x.s)),ref={r,tid:x.t.id,i:x.i};if(!P2.length){R.push(Object.assign({t:x.t,z,lab:'',need,have:0,sec:r.sec||'',ep:''},ref));return}
    P2.forEach(y=>{let nd=need,pcs=need*y.f;
     // 0.7.0: an End gandola part already taken alone (wx) is not counted again
     if(y.ep&&x.t.id=='eg'){const rem=Math.max(0,qn(r)-Math.max(+r.r||0,+r.wf||0));pcs=Math.max(0,Math.round(y.f*rem-egX(r,y.ep)+1e-9));nd=Math.ceil(pcs/y.f-1e-9)}
