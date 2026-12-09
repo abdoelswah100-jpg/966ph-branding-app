@@ -66,7 +66,7 @@ function po66Model(root){const out=[],imgs=[],ik=s=>{let k=imgs.indexOf(s);if(k<
  [...root.children].forEach(c=>{if(c.classList.contains('sc')){const t=c.querySelector('table');if(!t)return;out.push({t:'table',rows:[...t.rows].map(r=>({tot:r.classList.contains('tot'),cells:[...r.cells].map(d=>{const im=d.querySelector('img'),sm=d.querySelector('small');return {th:d.tagName=='TH',txt:im&&sm?tx(sm):tx(d),bg:sty(d,'background'),fg:sty(d,'color'),img:im?ik(im.getAttribute('src')):null,span:d.colSpan||1}})}))})}
   else if(c.tagName=='H3')out.push({t:c.classList.contains('nqp')?'ph':'h',txt:tx(c)});else if(c.classList.contains('ttot'))out.push({t:'tot',txt:[...c.children].map(tx).join(' : ')});
   else if(c.classList.contains('ph'))out.push({t:'title',txt:tx(c)});else{const t=tx(c);if(t)out.push({t:'note',txt:t,cls:c.className||''})}});return {out,imgs}}
-function po66Xlsx(root){const {out,imgs}=po66Model(root),W=[28,22,34,18,14,14,30],NS='http://schemas.openxmlformats.org';
+function po66Xlsx(root,O){O=O||{};const {out,imgs}=po66Model(root),W=[28,22,34,18,14,14,30],NS='http://schemas.openxmlformats.org';
  const lum=h=>{const n=parseInt(h,16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
  const SS=[],sk={},st=(font,fill,al,bd)=>{const k=[font,fill,al,bd].join('~');if(sk[k]==null){sk[k]=SS.length;SS.push({font,fill,al,bd})}return sk[k]};
  const FONTS=[],fk={},font=(b,sz,c)=>{const k=[b,sz,c].join('|');if(fk[k]==null){fk[k]=FONTS.length;FONTS.push(`<font>${b?'<b/>':''}<sz val="${sz}"/><color rgb="FF${c}"/><name val="Arial"/></font>`)}return fk[k]};
@@ -84,11 +84,11 @@ function po66Xlsx(root){const {out,imgs}=po66Model(root),W=[28,22,34,18,14,14,30
  const merge=(rr,c1,c2)=>{if(c2>c1)cur.mg.push([rr,c1,rr,c2])};
  const band=(t,s,h)=>{set(r,0,t,s);for(let k=1;k<7;k++)set(r,k,'',s);merge(r,0,6);cur.ht[r]=h;r++};
  const note=(t,s)=>{band(t,s,Math.max(20,16*Math.ceil(t.length/130)+6))};
- ns('الرولات');
+ ns(O.first||'الرولات');
  out.forEach((b,bi)=>{const nx=(out[bi+1]||{t:'end'}).t;
   if(b.t=='title'){band(b.txt.replace(/\n/g,' · '),S.band,30)}
   else if(b.t=='note'&&!seenph){note(b.txt,S.intro);r++}
-  else if(b.t=='ph'){seenph=true;const m=b.txt.match(/صيدلية\s*(\S+)/);ns('صيدلية '+(m?m[1]:sheets.length));band(b.txt.replace('▪','').trim(),S.band,30);r++}
+  else if(b.t=='ph'){seenph=true;const m=b.txt.match(/صيدلية\s*(\S+)/);ns(m?'صيدلية '+m[1]:b.txt.split(' — ')[0].trim().slice(0,31));band(b.txt.replace('▪','').trim(),S.band,30);r++}
   else if(b.t=='h'){band(b.txt,S.head,26)}
   else if(b.t=='table'){const hd=b.rows[0]&&b.rows[0].cells[0].th?b.rows[0].cells.map(c=>c.txt.trim()):[],cc=hd.indexOf('العدد');let first=null,lst=null;
    b.rows.forEach(row=>{let col=0;const hasImg=row.cells.some(c=>c.img!=null);let lines=1;
