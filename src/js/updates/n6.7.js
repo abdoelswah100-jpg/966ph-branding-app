@@ -78,4 +78,26 @@ function d67cols(root){if(!root||!root.querySelectorAll)return root;
    if(a!=b){c.colSpan+=(only?2:3);return}
    const v=V.get(r)||[],j=k=>v.map(x=>esc(x[k])).join('<br>'),H=mk('td',j(0),'font-weight:700'),X=mk('td',v.map(()=>'×').join('<br>'),'color:#8A93A3'),W=mk('td',j(1),'font-weight:700');
    if(only){c.replaceWith(H);H.after(X,W)}else c.after(H,X,W)})}});
- return root}
+ d67split(root);return root}
+
+// 0.6.8 (Abdullah, «حل 2»): a gandola / Medicated row with a Header and a Side size becomes two rows:
+// المسمى | الجزء | ارتفاع | × | عرض | العدد — Header row with its count, Side row with its count (name shown once)
+function d67split(root){root.querySelectorAll('table').forEach(tb=>{const R=[...tb.rows],hr=R.find(r=>r.cells[0]&&r.cells[0].tagName=='TH'&&[...r.cells].some(c=>c.textContent.trim()=='ارتفاع'));if(!hr)return;
+ const T=[...hr.cells].map(c=>c.textContent.trim()),iH=T.findIndex(t=>/^Header/.test(t)),iS=T.findIndex(t=>/^Side/.test(t)),iA=T.indexOf('ارتفاع');if(iH<0||iS<0||iA<1||[...hr.cells].some(c=>c.colSpan>1))return;
+ const iM=iA-1,pos=r=>{let x=0;return [...r.cells].map(c=>{const a=x;x+=c.colSpan||1;return [c,a,x-1]})},n=t=>+String(t).replace(/[^\d.]/g,'')||0;
+ hr.cells[iM].textContent='الجزء';hr.cells[iH].textContent='العدد';const sTh=hr.cells[iS];
+ R.forEach(r=>{if(r==hr||!r.cells.length)return;const P=pos(r),simple=P.every(([c,a,b])=>a==b)&&r.cells.length==T.length;
+  if(!simple){// totals row: Header n · Side n in one cell
+   const h=P.find(([c,a,b])=>a<=iH&&iH<=b),s=P.find(([c,a,b])=>a<=iS&&iS<=b);if(h&&s&&h[0]!=s[0]&&h[1]==h[2]&&s[1]==s[2]){const hv=h[0].textContent.trim(),sv=s[0].textContent.trim();h[0].textContent=[hv&&'Header '+hv,sv&&'Side '+sv].filter(Boolean).join(' · ');s[0].remove()}
+   else if(h&&s&&h[0]==s[0])h[0].colSpan-=1;return}
+  const C=[...r.cells],hc=C[iH],sc=C[iS],v=k=>C[iA+k].innerHTML.split(/<br\s*\/?>/i),vh=v(0);
+  if(vh.length<2){// one size: one count
+   const ht=hc.textContent.trim(),st=sc.textContent.trim();if(!ht&&st)hc.innerHTML=sc.innerHTML;sc.remove();return}
+  const r2=r.cloneNode(true),C2=[...r2.cells];
+  [0,1,2].forEach(k=>{const p=v(k);C[iA+k].innerHTML=p[0];C2[iA+k].innerHTML=p.slice(1).join('<br>')});
+  const m=C[iM].innerHTML,mp=m.split(/<br\s*\/?>/i);
+  if(mp.length>1){C[iM].innerHTML=mp[0];C2[iM].innerHTML=mp.slice(1).join('<br>')}else{C[iM].innerHTML=m.replace(/Header\s*\/\s*Side/,'Header');C2[iM].innerHTML=m.replace(/Header\s*\/\s*Side/,'Side')}
+  C2[iH].innerHTML=sc.innerHTML;C2[iS].remove();sc.remove();
+  C2.forEach((c,i)=>{if(i!=iM&&!(i>=iA&&i<=iA+2)&&i!=iH&&i!=iS){c.innerHTML='';c.style.borderTop='none'}});C.forEach((c,i)=>{if(i!=iM&&!(i>=iA&&i<=iA+2)&&i!=iH)c.style.borderBottom='none'});
+  r.after(r2)});
+ sTh.remove()});return root}
