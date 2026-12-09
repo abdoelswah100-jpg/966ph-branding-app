@@ -60,7 +60,7 @@ grp70=function(L,P){const ord=new Map(P.map((p,j)=>[p.id,j])),G=new Map();
  L.forEach(x=>{let k,g;
   if(x.tid=='eg'&&x.ep){const q=egPart72(x.rz||x.z0||x.z,x.ep);k='eg¦'+x.z;g=G.get(k);if(!g){g={t:x.t,sec:x.sec||secOf70(x),z:x.z,eg:1,ep:x.ep,nm:q.nm,size:q.size,mat:q.mat,L:[]};G.set(k,g)}}
   else{k=x.t.n+'¦'+x.sec+'¦'+x.z;g=G.get(k);if(!g){g={t:x.t,sec:x.sec,z:x.z,L:[]};G.set(k,g)}}g.L.push(x)});
- const o=[...G.values()];o.forEach(g=>{g.L.sort((a,b)=>ord.get(a.p.id)-ord.get(b.p.id));g.tgt=g.L.reduce((a,x)=>a+x.tgt,0);g.done=g.L.reduce((a,x)=>a+x.done,0);g.extra=g.L.reduce((a,x)=>a+Math.max(0,pjG(x.r,x.ep)-x.tgt),0);g.mt=mt72(g.eg?g.mat:g.z)});return o};
+ const o=[...G.values()];o.forEach(g=>{g.L.sort((a,b)=>ord.get(a.p.id)-ord.get(b.p.id));g.tgt=wq(g.L.reduce((a,x)=>a+x.tgt,0));g.done=wq(g.L.reduce((a,x)=>a+x.done,0));g.extra=wq(g.L.reduce((a,x)=>a+Math.max(0,pjG(x.r,x.ep)-x.tgt),0));g.mt=mt72(g.eg?g.mat:g.z)});return o};
 // gondolas: header backlight first, then the rest (old Turkish sticker headers) — by section, then name; header before side
 function eg72Order(G){const C=[];
  G.filter(g=>g.eg).forEach(g=>{let c=C.find(c=>c.nm==g.nm&&g.L.some(x=>c.rows.has(x.p.id+':'+x.i)));if(!c){c={nm:g.nm,sec:g.sec,parts:[],rows:new Set()};C.push(c)}c.parts.push(g);g.L.forEach(x=>c.rows.add(x.p.id+':'+x.i))});
@@ -68,12 +68,12 @@ function eg72Order(G){const C=[];
  C.forEach(c=>{c.parts.sort((a,b)=>'hsa'.indexOf(a.ep)-'hsa'.indexOf(b.ep));const h=c.parts.find(g=>g.ep=='h');c.hmat=h?h.mat:'';c.sec=c.sec||String(c.nm).split(' · ')[0].replace(/\s*\(.*\)\s*/,'')});
  C.sort((a,b)=>(a.hmat=='باك لايت'?0:1)-(b.hmat=='باك لايت'?0:1)||si(a.sec)-si(b.sec)||String(a.nm).localeCompare(String(b.nm)));return C}
 function cnt72(g,j,src,lo){const st=g.done>=g.tgt?'ok':g.done>0?'pt':'no',show=g.done+g.extra;
- return `<span class="pps"><button class="np" data-pg70="${j}:-1"${show<=lo?' disabled':''} aria-label="ناقص">−</button><input class="g70n" type="number" inputmode="numeric" min="${lo}" value="${show}" data-pg70n="${j}"><small>/${g.tgt}</small><button class="np" data-pg70="${j}:1" aria-label="زائد">+</button><button class="np tkf" data-pg70="${j}:all"${g.done>=g.tgt?' disabled':''}>✓</button></span>`}
+ return `<span class="pps"><button class="np" data-pg70="${j}:-1"${show<=lo?' disabled':''} aria-label="ناقص">−</button><input class="g70n" type="number" inputmode="decimal" step="any" min="${lo}" value="${show}" data-pg70n="${j}"><small>/${g.tgt}${g.t&&g.t.id=='rl'?' م':''}</small><button class="np" data-pg70="${j}:1" aria-label="زائد">+</button><button class="np tkf" data-pg70="${j}:all"${g.done>=g.tgt?' disabled':''}>✓</button></span>`}
 function chips72(g){const by={};g.L.forEach(x=>{const b=(by[x.p.no]=by[x.p.no]||[0,0,0]);b[0]+=x.tgt;b[1]+=x.done;b[2]+=Math.max(0,pjG(x.r,x.ep)-x.tgt)});
  return `<span class="g70p">${Object.keys(by).map(n=>`<small class="${by[n][1]>=by[n][0]?'ok':''}"><bdi>${esc(n)}</bdi>: <bdi>${by[n][1]}/${by[n][0]}</bdi>${by[n][2]?` <b class="x72">+${by[n][2]}</b>`:''}</small>`).join('')}</span>`}
 grp70Html=function(L,P,src,hide){const G=grp70(L,P);PG70=G;let h='';const TY=[...new Set(G.map(g=>g.t.n))],lo=g=>g.L.reduce((a,x)=>a+(src=='wh'?pjrG(x.r,x.ep):Math.min(x.tgt,+x.r.r||0)),0);
  TY.forEach(tn=>{const B=G.filter(g=>g.t.n==tn),bt=B.reduce((a,g)=>a+g.tgt,0),bd=B.reduce((a,g)=>a+g.done,0),bx=B.reduce((a,g)=>a+g.extra,0);
-  h+=`<div class="wcard"><div class="ty70"><b>${esc(tn)}</b>${bar70(bd,bt)}<small>${bd}/${bt} قطعة${bx?` · <b class="x72">زيادة +${bx}</b>`:''}</small></div>`;
+  h+=`<div class="wcard"><div class="ty70"><b>${esc(tn)}</b>${bar70(bd,bt)}<small>${bd}/${bt} ${tn=='🧻 الرولات'?'م':'قطعة'}${bx?` · <b class="x72">زيادة +${bx}</b>`:''}</small></div>`;
   const egs=B.filter(g=>g.eg),rest=B.filter(g=>!g.eg);
   if(egs.length){h+=`<p class="hint">كل جندولة كارت: عدد الجندولات لكل صيدلية، وتحتها الهيدر والسايد <b>بالقطعة</b> (سايد الجندولة الواحدة = قطعتين). الأول الهيدر الباك لايت، وبعدين التركي القديم.</p>`;
    eg72Order(egs).forEach(c=>{const col=COL[c.sec]||'',gn={};c.parts[0].L.forEach(x=>{gn[x.p.no]=(gn[x.p.no]||0)+Math.max(0,qn(x.r)-Math.max(+x.r.r||0,+x.r.wf||0))});const tg=Object.values(gn).reduce((a,b)=>a+b,0),vis=c.parts.filter(g=>!hide||g.done<g.tgt);if(!vis.length&&hide)return;
@@ -89,7 +89,7 @@ const _prep70Lines72b=prep70Lines;prep70Lines=function(mo,src){const L=_prep70Li
   L.forEach(x=>{if(x.tid=='eg'&&x.ep){const q=m.get(x.p.id+':'+x.i+':'+x.ep);if(q){x.np72=q.n+pjrG(x.r,x.ep);x.rz=q.z}}})}return L};
 
 // ---------- (2) extras that are not on the list (mark only): stored on the first pharmacy of the month (p.px72) so they sync
-const px72All=mo=>p70Ph(mo).flatMap(p=>(p.px72||[]).map(e=>Object.assign({p},e)));
+let px72All=mo=>p70Ph(mo).flatMap(p=>(p.px72||[]).map(e=>Object.assign({p},e)));
 function px72Html(mo){const E=px72All(mo),W=(DB.wh||[]).map((w,i)=>({w,i})).filter(o=>(+o.w.qty||0)>0),ty=[...new Set(W.map(o=>o.w.ty))];
  let h=`<div class="wcard"><h3>➕ زيادة مش في اللستة (علامة بس)</h3><p class="sub">صنف خدته معاك زيادة ومش مطلوب لأي صيدلية (مثال: هيدر غسول الفم). <b>علامة بس</b>: مش بيتخصم من المخزن ومش بيتسجل لصيدلية. ولو خدت من صنف موجود في اللستة أكتر من المطلوب، زوّد عداده فوق المطلوب وهيتكتب «زيادة».</p>`;
  if(E.length)h+=E.map(e=>`<div class="ppr tk-ok"><span class="ppn">${mtB72(mt72(e.nm))}<span class="ppx">${esc(e.ty)} · ${esc(e.nm)}${e.sz?' · '+esc(e.sz):''}</span><small class="hint">${fd(e.at)}</small></span><span class="pps"><button class="np" data-px72="${e.p.id}:${e.k}:-1">−</button><b>${e.q}</b><button class="np" data-px72="${e.p.id}:${e.k}:1">+</button><button class="np" data-px72="${e.p.id}:${e.k}:x" aria-label="امسح">🗑</button></span></div>`).join('');
