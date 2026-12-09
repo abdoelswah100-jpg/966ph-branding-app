@@ -31,7 +31,7 @@ const pc70=(d,t)=>t?Math.round(100*d/t):100;
 const bar70=(d,t)=>`<span class="pg70"><span class="pg"><i style="width:${pc70(d,t)}%"></i></span><b>${pc70(d,t)}%</b></span>`;
 
 prepHtml=function(){const ms=months().reverse(),mo=V.pm||V.xm||MN(),src=V.pq||'wh',grp=V.pg70!='ph',F=V.pf||'',hide=V.p0===true,P0=p70Ph(mo),P=s70Sel('prep',P0),ids=new Set(P.map(p=>p.id));
- const all=prep70Lines(mo,src).filter(x=>ids.has(x.p.id)),tys=[...new Set(all.map(x=>x.t.n))],L=all.filter(x=>!F||x.t.n==F),T=L.reduce((a,x)=>a+x.tgt,0),Dn=L.reduce((a,x)=>a+x.done,0);
+ const all=prep70Lines(mo,src).filter(x=>ids.has(x.p.id)),tys=[...new Set(all.map(x=>x.t.n))],L=all.filter(x=>!F||x.t.n==F),Lp=L.filter(x=>!x.rl),Lr=L.filter(x=>x.rl),T=Lp.reduce((a,x)=>a+x.tgt,0),Dn=Lp.reduce((a,x)=>a+x.done,0),RT=wq(Lr.reduce((a,x)=>a+x.tgt,0)),RD=wq(Lr.reduce((a,x)=>a+x.done,0));
  const canReg=src=='wh'&&L.some(x=>pjG(x.r,x.ep)>pjrG(x.r,x.ep));
  let h=`<div class="wcard"><h2>${ic('check')}قائمة التجهيز</h2><p class="sub">علّم اللي جهزته (− + ✓). العلامة <b>مش بتسجل مستلم</b> ومش بتغيّر التقارير ولا المخزن. لما تخلص دوس «سجّل المتجهز كمستلم» (في «من المخزن فقط») ويتسجل مستلم ويتخصم من المخزن.</p>
  <label>الشهر<select id="ppm">${ms.map(m=>`<option${m==mo?' selected':''}>${m}</option>`).join('')}</select></label>
@@ -40,13 +40,13 @@ prepHtml=function(){const ms=months().reverse(),mo=V.pm||V.xm||MN(),src=V.pq||'w
  ${s70Html('prep',P0)}
  <div class="rtchips">${['',...tys].map(n=>`<button class="${n==F?'pr':''}" data-ppf="${esc(n)||'*'}">${n?esc(n):'الكل'}</button>`).join('')}</div>
  <label class="chk"><input type="checkbox" id="pph"${hide?' checked':''}> الباقي فقط (اخفي اللي اتجهز)</label>
- <div class="pgw">${bar70(Dn,T)}<small>جهزت <b>${Dn}</b> من ${T} قطعة · فاضل ${T-Dn}</small></div>
+ <div class="pgw">${bar70(Dn,T)}<small>جهزت <b>${Dn}</b> من ${T} قطعة · فاضل ${T-Dn}${RT?` · 🧻 الرولات: ${RD} من ${RT} م`:''}</small></div>
  <div class="tt">${canReg?`<button class="pr" data-pp70r="*">📥 سجّل المتجهز كمستلم (${P.length==P0.length?'كل الصيدليات':P.length+' صيدلية'})</button>`:''}<button data-pp70x="p">${ic('share')}PDF</button><button data-pp70x="x">Excel</button></div>${src=='all'?'<small class="hint">التسجيل كمستلم من «من المخزن فقط».</small>':''}</div>`;
  if(grp){h+=grp70Html(L,P,src,hide);if(!all.length)h+=`<p class="em">${src=='wh'?'مفيش حاجة تتجهز من المخزن للصيدليات دي.':'مفيش بنود في الشهر ده.'}</p>`;return h}
- P.forEach(p=>{const A=L.filter(x=>x.p.id==p.id);if(!A.length)return;const t=A.reduce((a,x)=>a+x.tgt,0),d=A.reduce((a,x)=>a+x.done,0),reg=src=='wh'&&A.some(x=>pjG(x.r,x.ep)>pjrG(x.r,x.ep)),open=V.op['p70_'+p.id]!=null?V.op['p70_'+p.id]:P.length<4;
+ P.forEach(p=>{const A=L.filter(x=>x.p.id==p.id);if(!A.length)return;const t=A.filter(x=>!x.rl).reduce((a,x)=>a+x.tgt,0),d=A.filter(x=>!x.rl).reduce((a,x)=>a+x.done,0),reg=src=='wh'&&A.some(x=>pjG(x.r,x.ep)>pjrG(x.r,x.ep)),open=V.op['p70_'+p.id]!=null?V.op['p70_'+p.id]:P.length<4;
   h+=`<details class="wcard ppw" data-id="p70_${p.id}"${open?' open':''}><summary><b>${PL(p)}</b>${bar70(d,t)}<small>${d>=t?'✓ كله اتجهز':'فاضل '+(t-d)+' من '+t}</small></summary>`;
   const TY=[...new Set(A.map(x=>x.t.n))];
-  TY.forEach(tn=>{const B=A.filter(x=>x.t.n==tn),bt=B.reduce((a,x)=>a+x.tgt,0),bd=B.reduce((a,x)=>a+x.done,0),V2=B.filter(x=>!hide||x.done<x.tgt);
+  TY.forEach(tn=>{const B=A.filter(x=>x.t.n==tn),bt=wq(B.reduce((a,x)=>a+x.tgt,0)),bd=wq(B.reduce((a,x)=>a+x.done,0)),V2=B.filter(x=>!hide||x.done<x.tgt);
    h+=`<div class="ty70"><b>${esc(tn)}</b>${bar70(bd,bt)}<small>${bd}/${bt}</small></div>`+(V2.length?V2.map(x=>{const r=x.r,sc=x.sec,c=sc&&COL[sc]?COL[sc]:'',dt=sc?String(x.z).replace(sc+' · ',''):x.z,id=`${p.id}:${x.tid}:${x.i}:${x.ep||'-'}`,st=x.done>=x.tgt?'ok':x.done>0?'pt':'no',rg=src=='wh'?pjrG(r,x.ep):0;
     return `<div class="ppr tk-${st}"><span class="ppn"><small class="ppt" style="${c?bgc(c):''}">${esc(sc||x.t.n)}</small>${typeof mtB72=='function'?mtB72(mt72(x.z)):''}<span class="ppx">${esc(dt)}${wh66LocOf(x.t,r,p.sh)}</span>${pjG(r,x.ep)>x.tgt?`<b class="x72">زيادة +${pjG(r,x.ep)-x.tgt}</b>`:''}${rg?`<small class="hint">✓ اتسجل مستلم ${rg}</small>`:''}</span><span class="pps"><button class="np" data-pp70="${id}:-1"${x.done<=Math.max(rg,src=='all'?+r.r||0:0)?' disabled':''} aria-label="ناقص">−</button><b>${Math.max(x.done,pjG(r,x.ep))}<small>/${x.tgt}</small></b><button class="np" data-pp70="${id}:1" aria-label="زائد">+</button><button class="np tkf" data-pp70="${id}:all"${x.done>=x.tgt?' disabled':''}>✓</button></span></div>`}).join(''):'<p class="em">✓ اتجهز</p>')});
   if(reg)h+=`<div class="tt"><button data-pp70r="${p.id}">📥 سجّل المتجهز كمستلم — صيدلية ${esc(p.no)}</button></div>`;
@@ -78,7 +78,7 @@ function prep70Reg(key){const mo=V.pm||V.xm||MN(),P=key=='*'?s70Sel('prep',p70Ph
 
 // PDF / Excel of the checklist
 function prep70El(){const mo=V.pm||V.xm||MN(),src=V.pq||'wh',F=V.pf||'',P=s70Sel('prep',p70Ph(mo)),ids=new Set(P.map(p=>p.id)),L=prep70Lines(mo,src).filter(x=>ids.has(x.p.id)&&(!F||x.t.n==F)),e2=s=>esc(String(s==null?'':s));
- const T=L.reduce((a,x)=>a+x.tgt,0),D=L.reduce((a,x)=>a+x.done,0);
+ const T=L.filter(x=>!x.rl).reduce((a,x)=>a+x.tgt,0),D=L.filter(x=>!x.rl).reduce((a,x)=>a+x.done,0);
  let h=`<div class="ph"><b>قائمة التجهيز · شهر ${e2(mo)} · ${src=='wh'?'من المخزن':'الكل'}</b><small>${P.map(p=>p.no).join(' ← ')} · ${fd(nowIso())} · جهزت ${D} من ${T} (${pc70(D,T)}%)</small></div>`;
  P.forEach(p=>{const A=L.filter(x=>x.p.id==p.id);if(!A.length)return;const t=A.reduce((a,x)=>a+x.tgt,0),d=A.reduce((a,x)=>a+x.done,0);
   h+=`<h3 class="nqp">صيدلية ${e2(p.no)} · ${e2(SH[p.sh]||'')}${p.name?' · '+e2(p.name):''} — ${pc70(d,t)}%</h3>`;
@@ -133,7 +133,7 @@ function grp70(L,P){const ord=new Map(P.map((p,j)=>[p.id,j])),G=new Map();
  L.forEach(x=>{const k=x.t.n+'¦'+x.sec+'¦'+x.z;let g=G.get(k);if(!g){g={t:x.t,sec:x.sec,z:x.z,L:[]};G.set(k,g)}g.L.push(x)});
  const o=[...G.values()];o.forEach(g=>{g.L.sort((a,b)=>ord.get(a.p.id)-ord.get(b.p.id));g.tgt=g.L.reduce((a,x)=>a+x.tgt,0);g.done=g.L.reduce((a,x)=>a+x.done,0)});return o}
 function grp70Html(L,P,src,hide){const G=grp70(L,P);PG70=G;let h='';const TY=[...new Set(G.map(g=>g.t.n))];
- TY.forEach(tn=>{const B=G.filter(g=>g.t.n==tn),bt=B.reduce((a,g)=>a+g.tgt,0),bd=B.reduce((a,g)=>a+g.done,0),V2=B.filter(g=>!hide||g.done<g.tgt);
+ TY.forEach(tn=>{const B=G.filter(g=>g.t.n==tn),bt=wq(B.reduce((a,g)=>a+g.tgt,0)),bd=wq(B.reduce((a,g)=>a+g.done,0)),V2=B.filter(g=>!hide||g.done<g.tgt);
   h+=`<div class="wcard"><div class="ty70"><b>${esc(tn)}</b>${bar70(bd,bt)}<small>${bd}/${bt}</small></div>`+(V2.length?V2.map(g=>{const j=G.indexOf(g),sc=g.sec,c=sc&&COL[sc]?COL[sc]:'',dt=sc?String(g.z).replace(sc+' · ',''):g.z,st=g.done>=g.tgt?'ok':g.done>0?'pt':'no',
     lo=g.L.reduce((a,x)=>a+(src=='wh'?pjrG(x.r,x.ep):(+x.r.r||0)),0),by={};g.L.forEach(x=>{by[x.p.no]=(by[x.p.no]||[0,0]);by[x.p.no][0]+=x.tgt;by[x.p.no][1]+=x.done});
     return `<div class="ppr g70 tk-${st}"><span class="ppn"><small class="ppt" style="${c?bgc(c):''}">${esc(sc||g.t.n)}</small><span class="ppx">${esc(dt)}</span><span class="g70p">${Object.keys(by).map(n=>`<small class="${by[n][1]>=by[n][0]?'ok':''}"><bdi>${esc(n)}</bdi>: <bdi>${by[n][1]}/${by[n][0]}</bdi></small>`).join('')}</span></span><span class="pps"><button class="np" data-pg70="${j}:-1"${g.done<=lo?' disabled':''} aria-label="ناقص">−</button><input class="g70n" type="number" inputmode="numeric" min="${lo}" max="${g.tgt}" value="${g.done}" data-pg70n="${j}"><small>/${g.tgt}</small><button class="np" data-pg70="${j}:1"${g.done>=g.tgt?' disabled':''} aria-label="زائد">+</button><button class="np tkf" data-pg70="${j}:all"${g.done>=g.tgt?' disabled':''}>✓</button></span></div>`}).join(''):'<p class="em">✓ اتجهز</p>')+'</div>'});
