@@ -110,7 +110,7 @@ async function gdlWrite(manual){try{if(!GDH||!DB.ph.length||!await gdlPerm(manua
  gdU(x=>{x.lw=nowIso();x.lwd=TD();x.ed=0});gdRender();if(manual)toastT('✓ اتكتب '+n+' في فولدر Drive')}catch(e){console.warn(e);if(manual)alert('⚠ ما قدرتش أكتب في الفولدر: '+(e.message||e))}}
 // ---- screen
 function gdHtml0(nat){const o=gdS(),L=V.gdl;
- if(nat)return `<div class="wcard"><h2>☁️ Google Drive</h2>${gdLine(0)}<p class="sub">بيرفع على فولدر «${GDF}» في Drive بتاعك. التطبيق بيشوف الملفات اللي هو رفعها بس (صلاحية drive.file).</p>
+ if(nat)return `<div class="wcard"><h2>☁️ Google Drive</h2>${gdLine(0)}<p class="sub">بيرفع على فولدر «${GDF}» في Drive بتاعك. التطبيق بيشوف الملفات اللي هو رفعها فقط (صلاحية drive.file).</p>
  ${!DA()?'<div class="ywarn">النسخة دي من التطبيق مافيهاش ربط Google. حدّث لـ v2.9 أو أحدث.</div>':`<div class="tt">${o.on&&!o.need?`<button data-gdup="day">${ic('upload')}ارفع دلوقتي</button><button data-gdup="full">${ic('upload')}ارفع نسخة كاملة بالصور</button>`:`<button class="pr" data-gdlogin="1">${ic('lock')}${o.on?'تسجيل الدخول تاني':'ربط حساب Google'}</button>`}</div>`}
  ${o.on?`<label class="chk"><input type="checkbox" id="gdon" checked> الرفع التلقائي شغال</label>`:''}</div>
  <div class="wcard"><h3>المواعيد</h3><small>• نسخة يومية (البيانات من غير صور): أول مرة تفتح التطبيق في اليوم + كل 30 تعديل.<br>• نسخة كاملة بالصور والمرفقات كل:</small><label>عدد الأيام بين النسخ الكاملة<input type="number" inputmode="numeric" min="1" max="30" id="gdfn" value="${gdN()}"></label>

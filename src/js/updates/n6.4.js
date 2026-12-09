@@ -47,7 +47,7 @@ function wiAnnotate64(){
  const top=el.querySelector(':scope > small > b.wimpbad');if(!top)return;const nB=Object.values(bad).reduce((a,b)=>a+b,0);
  const w=document.createElement('span');
  if(nA){const a=mk('wimpok','✓ '+nA+' صنف اسمه أو مقاسه الكبير هيتفتح لوحده وهيتسحب عادي.');w.appendChild(a)}
- if(nB){if(nA)w.appendChild(document.createElement('br'));w.appendChild(mk('wimpbad','⚠ '+nB+' صنف مش مطابق: هيتضافوا للمخزن بس مش هيتسحبوا لأي صيدلية.'));Object.keys(bad).forEach(k=>{w.appendChild(document.createElement('br'));w.appendChild(document.createTextNode('• '+k+' ('+bad[k]+')'))})}
+ if(nB){if(nA)w.appendChild(document.createElement('br'));w.appendChild(mk('wimpbad','⚠ '+nB+' صنف مش مطابق: هيتضافوا للمخزن لكن مش هيتسحبوا لأي صيدلية.'));Object.keys(bad).forEach(k=>{w.appendChild(document.createElement('br'));w.appendChild(document.createTextNode('• '+k+' ('+bad[k]+')'))})}
  top.replaceWith(w)}
 const _whImpOpen64=whImpOpen;
 whImpOpen=function(q,fn){const r=_whImpOpen64.apply(this,arguments);try{if(!q||q.kind=='966-warehouse')wiAnnotate64()}catch(e){console.error(e)}return r};

@@ -42,7 +42,7 @@ function rcvImpOpen(q,fn){if(!q||!Array.isArray(q.ph)||!q.ph.length)return alert
   ${li(o.short,'rim-sh','❌ ناقص ')}${li(o.over,'rim-ov','➕ زيادة ')}${li(o.xs,'rim-xs','📦 مش مطلوب ← المخزن ')}${li(o.wait,'rim-w','⏳ ')}
   ${o.p&&!o.short.length&&!o.over.length&&!o.xs.length?'<div class="cnpi"><b>✓</b><span>كله مستلم بالظبط</span></div>':''}`).join('')}</div>
  <div class="cshr"><button class="pr" data-rimgo="1">${ic('check')}سجّل الاستلام</button><button data-cshx="1">إلغاء</button></div></div>`;document.body.appendChild(el)}
-function rimGo(){if(!RIMP)return;const {q,fn}=RIMP,dt=q.dt||TD();for(const z of q.ph){const p=rimPh(z);if(p&&!uEditP(p))return toastT('👁 صيدلية '+z.no+' للعرض بس')}
+function rimGo(){if(!RIMP)return;const {q,fn}=RIMP,dt=q.dt||TD();for(const z of q.ph){const p=rimPh(z);if(p&&!uEditP(p))return toastT('👁 صيدلية '+z.no+' للعرض فقط')}
  try{snapLater('قبل ملف استلام · '+fn,JSON.stringify(dbOut()))}catch(e){}
  const bid=rid(),U=[];let a=0,w=0,k=0;
  q.ph.forEach(z=>{const p=rimPh(z);const ids=p?new Map((p.rcv||[]).map(e=>[e.id,e.n])):null;
@@ -55,7 +55,7 @@ function rimGo(){if(!RIMP)return;const {q,fn}=RIMP,dt=q.dt||TD();for(const z of 
  const p0=rimPh(q.ph[0]);goV({v:'rcv',p:p0?p0.id:V.p,rn:String(q.ph[0].no||''),rd:dt,op:{},dr:{},q:V.q});
  toastT([a?`✓ ${a} بند اتسجل مستلم`:'',w?`📦 ${w} بند مش مطلوب راح المخزن`:'',k?`⏳ ${k} بند مستني تسجيل الصيدلية`:''].filter(Boolean).join(' · ')||'مفيش بنود')}
 // undo the last receive file (only what that file added)
-function rimUndo(){const L=DB.cfg.rimLast;if(!L)return;if(!confirm('تتراجع عن ملف الاستلام «'+L.fn+'»؟\nالمستلم اللي الملف ده سجّله بس هيتشال، واللي راح المخزن هيترجع.'))return;
+function rimUndo(){const L=DB.cfg.rimLast;if(!L)return;if(!confirm('تتراجع عن ملف الاستلام «'+L.fn+'»؟\nالمستلم اللي الملف ده سجّله فقط هيتشال، واللي راح المخزن هيترجع.'))return;
  try{snapLater('قبل التراجع عن ملف استلام · '+L.fn,JSON.stringify(dbOut()))}catch(e){}let n=0;
  L.U.forEach(u=>{if(u.q){const i=RQ().findIndex(x=>x.id==u.q);if(i>=0){RQ().splice(i,1);n++}return}
   const p=DB.ph.find(x=>x.id==u.p);if(!p)return;const e=(p.rcv||[]).find(x=>x.id==u.e);if(!e)return;

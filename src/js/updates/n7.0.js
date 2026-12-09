@@ -33,15 +33,15 @@ const bar70=(d,t)=>`<span class="pg70"><span class="pg"><i style="width:${pc70(d
 prepHtml=function(){const ms=months().reverse(),mo=V.pm||V.xm||MN(),src=V.pq||'wh',grp=V.pg70!='ph',F=V.pf||'',hide=V.p0===true,P0=p70Ph(mo),P=s70Sel('prep',P0),ids=new Set(P.map(p=>p.id));
  const all=prep70Lines(mo,src).filter(x=>ids.has(x.p.id)),tys=[...new Set(all.map(x=>x.t.n))],L=all.filter(x=>!F||x.t.n==F),T=L.reduce((a,x)=>a+x.tgt,0),Dn=L.reduce((a,x)=>a+x.done,0);
  const canReg=src=='wh'&&L.some(x=>pjG(x.r,x.ep)>pjrG(x.r,x.ep));
- let h=`<div class="wcard"><h2>${ic('check')}قائمة التجهيز</h2><p class="sub">علّم اللي جهزته (− + ✓). العلامة <b>مش بتسجل مستلم</b> ومش بتغيّر التقارير ولا المخزن. لما تخلص دوس «سجّل المتجهز كمستلم» (في «من المخزن بس») ويتسجل مستلم ويتخصم من المخزن.</p>
+ let h=`<div class="wcard"><h2>${ic('check')}قائمة التجهيز</h2><p class="sub">علّم اللي جهزته (− + ✓). العلامة <b>مش بتسجل مستلم</b> ومش بتغيّر التقارير ولا المخزن. لما تخلص دوس «سجّل المتجهز كمستلم» (في «من المخزن فقط») ويتسجل مستلم ويتخصم من المخزن.</p>
  <label>الشهر<select id="ppm">${ms.map(m=>`<option${m==mo?' selected':''}>${m}</option>`).join('')}</select></label>
- <div class="rtchips"><button class="${src=='wh'?'pr':''}" data-pq="wh">من المخزن بس</button><button class="${src=='all'?'pr':''}" data-pq="all">الكل (مخزن + طباعة)</button></div>
+ <div class="rtchips"><button class="${src=='wh'?'pr':''}" data-pq="wh">من المخزن فقط</button><button class="${src=='all'?'pr':''}" data-pq="all">الكل (مخزن + طباعة)</button></div>
  <div class="rtchips"><button class="${grp?'pr':''}" data-pg70v="grp">مجمّع (البند الواحد لكل الصيدليات)</button><button class="${grp?'':'pr'}" data-pg70v="ph">صيدلية صيدلية</button></div>
  ${s70Html('prep',P0)}
  <div class="rtchips">${['',...tys].map(n=>`<button class="${n==F?'pr':''}" data-ppf="${esc(n)||'*'}">${n?esc(n):'الكل'}</button>`).join('')}</div>
- <label class="chk"><input type="checkbox" id="pph"${hide?' checked':''}> الباقي بس (اخفي اللي اتجهز)</label>
+ <label class="chk"><input type="checkbox" id="pph"${hide?' checked':''}> الباقي فقط (اخفي اللي اتجهز)</label>
  <div class="pgw">${bar70(Dn,T)}<small>جهزت <b>${Dn}</b> من ${T} قطعة · فاضل ${T-Dn}</small></div>
- <div class="tt">${canReg?`<button class="pr" data-pp70r="*">📥 سجّل المتجهز كمستلم (${P.length==P0.length?'كل الصيدليات':P.length+' صيدلية'})</button>`:''}<button data-pp70x="p">${ic('share')}PDF</button><button data-pp70x="x">Excel</button></div>${src=='all'?'<small class="hint">التسجيل كمستلم من «من المخزن بس».</small>':''}</div>`;
+ <div class="tt">${canReg?`<button class="pr" data-pp70r="*">📥 سجّل المتجهز كمستلم (${P.length==P0.length?'كل الصيدليات':P.length+' صيدلية'})</button>`:''}<button data-pp70x="p">${ic('share')}PDF</button><button data-pp70x="x">Excel</button></div>${src=='all'?'<small class="hint">التسجيل كمستلم من «من المخزن فقط».</small>':''}</div>`;
  if(grp){h+=grp70Html(L,P,src,hide);if(!all.length)h+=`<p class="em">${src=='wh'?'مفيش حاجة تتجهز من المخزن للصيدليات دي.':'مفيش بنود في الشهر ده.'}</p>`;return h}
  P.forEach(p=>{const A=L.filter(x=>x.p.id==p.id);if(!A.length)return;const t=A.reduce((a,x)=>a+x.tgt,0),d=A.reduce((a,x)=>a+x.done,0),reg=src=='wh'&&A.some(x=>pjG(x.r,x.ep)>pjrG(x.r,x.ep)),open=V.op['p70_'+p.id]!=null?V.op['p70_'+p.id]:P.length<4;
   h+=`<details class="wcard ppw" data-id="p70_${p.id}"${open?' open':''}><summary><b>${PL(p)}</b>${bar70(d,t)}<small>${d>=t?'✓ كله اتجهز':'فاضل '+(t-d)+' من '+t}</small></summary>`;

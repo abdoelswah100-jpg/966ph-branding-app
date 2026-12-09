@@ -109,7 +109,7 @@ function render0(){const a=$('#app');cfg();
  if(V.v=='xr'){a.innerHTML=hdr(`<button data-go="${V.xr.pid}">‹ الصيدلية</button>`,'قراءة ملف Excel')+`<main>${xrHtml()}</main>`;return}
  if(V.v=='atb'){a.innerHTML=hdr('<button data-tab="bk">‹ النسخ</button>','إرفاق ملفات')+`<main>${atbHtml()}</main>`;return}
  if(V.v=='imp'){a.innerHTML=hdr('<button data-tab="bk">‹ النسخ</button>','استيراد صيدليات')+`<main>${imHtml()}</main>`;return}
- if(V.v=='lang'){const en=isEN();a.innerHTML=hdr(backBtn(),'اللغة / Language')+`<main><div class="wcard"><h2>${ic('globe')}اللغة / Language</h2><p class="sub">لغة الواجهة والتقارير وملفات PDF و Excel</p><div class="lgo"><button data-lang="ar" class="${en?'':'on'}"><span lang="ar">العربية</span><small>Arabic</small></button><button data-lang="en" class="${en?'on':''}"><span>English</span><small>إنجليزي</small></button></div><small class="hint">البيانات نفسها بتتحفظ زي ما هي، والترجمة للعرض والتقارير بس. الكلام الجديد اللي بتكتبه بإيدك (ملاحظات، أسماء جديدة) بيفضل زي ما اتكتب.</small></div></main>`;return}
+ if(V.v=='lang'){const en=isEN();a.innerHTML=hdr(backBtn(),'اللغة / Language')+`<main><div class="wcard"><h2>${ic('globe')}اللغة / Language</h2><p class="sub">لغة الواجهة والتقارير وملفات PDF و Excel</p><div class="lgo"><button data-lang="ar" class="${en?'':'on'}"><span lang="ar">العربية</span><small>Arabic</small></button><button data-lang="en" class="${en?'on':''}"><span>English</span><small>إنجليزي</small></button></div><small class="hint">البيانات نفسها بتتحفظ زي ما هي، والترجمة للعرض والتقارير فقط. الكلام الجديد اللي بتكتبه بإيدك (ملاحظات، أسماء جديدة) بيفضل زي ما اتكتب.</small></div></main>`;return}
  if(V.v=='look'){a.innerHTML=hdr(backBtn(),'الشكل')+`<main>${lookHtml()}</main>`;return}
  const p=curP();if(p){p.sup=p.sup||'عبدالله السواح';p.co=p.co||'عمال الشركة';p.mod=p.mod||'براندنج جديد'}
  if(V.v=='all'&&V.am=='ph'){const PS=DB.ph.slice().sort((x,y)=>(y.mo||'').localeCompare(x.mo||'')||pSort(x,y));let q=curP();if(!q&&PS.length){q=PS[0];V.p=q.id}V.sm=V.sm||'print';const m=V.sm=='mgmt',c=V.sm=='ck';
@@ -296,7 +296,7 @@ document.addEventListener('change',e=>{const x=e.target;
  if(x.id=='mosel'){V.mo=x.value;V.mf='';render();return}
  if(x.id=='rvst'){const q=curP();if(q){q.st=x.value;sv();render();if(q.st=='مكتملة')setTimeout(()=>whOffer(q,true),50)}return}
  if(x.id=='imgx'){const f=x.files[0];x.value='';if(!f)return;if(!/\.xlsx$/i.test(f.name))return alert('اختار ملف Excel (.xlsx)');imrOpen(f);return}
- if(x.id=='img1'){const f=x.files[0];x.value='';if(!f||!V.im1)return;const u=b2u(f,f.type),[W0,H0]=IMGSZ(V.im1);fitImg(u,W0,H0).then(r=>{URL.revokeObjectURL(u);if(!r)return alert('تعذّر قراءة الصورة');IMG[nk(V.im1)]=r;imgSave().then(ok=>{render();toastT(ok?'✓ اتثبتت الصورة الجديدة':'⚠ الصورة اتعرضت بس ما اتحفظتش على الجهاز')})});return}
+ if(x.id=='img1'){const f=x.files[0];x.value='';if(!f||!V.im1)return;const u=b2u(f,f.type),[W0,H0]=IMGSZ(V.im1);fitImg(u,W0,H0).then(r=>{URL.revokeObjectURL(u);if(!r)return alert('تعذّر قراءة الصورة');IMG[nk(V.im1)]=r;imgSave().then(ok=>{render();toastT(ok?'✓ اتثبتت الصورة الجديدة':'⚠ الصورة اتعرضت لكن ما اتحفظتش على الجهاز')})});return}
  if(x.id=='imonly'){V.imo=x.checked;render();return}
  if(x.dataset.imr!=null){V.imr.items[+x.dataset.imr].nm=x.value;V.imr.items[+x.dataset.imr].chk=false;render();return}
  if(x.dataset.xr){const[i,k]=x.dataset.xr.split(':'),it=V.xr.items[+i];if(k=='inc')it.inc=x.checked;else if(k=='q')it.q=+x.value||0;else it[k]=x.value;if(k=='nm'){it.bad=!x.value;it.ask=false}if(k=='sz'||k=='len'||k=='sec')it.ask=false;render();return}
@@ -324,7 +324,7 @@ document.addEventListener('change',e=>{const x=e.target;
  if(x.id=='pmod'){if(V.v=='ph'||V.v=='qe'){const p_=curP(),ch_=abModCh(p_,p_.mod,x.value);p_.mod=x.value;sv();if(ch_){render();toastT('✓ لوحات الأكريليك اتظبطت على «'+x.value+'»')}}}
  else if(x.id=='trans'){const q=curP();q.trans=Math.max(0,+x.value||0);sv()}
  else if(x.id=='fs'||x.id=='fm'){V.q[x.id=='fs'?'st':'mo']=x.value;V.fl=true;render()}
- else if(x.id=='cst'){const q=curP();q.st=x.value;sv();if(q.st=='مكتملة')setTimeout(()=>whOffer(q,true),50);else if(q.whAt)toastT('⚠ الصيدلية دي اترحّل فائضها للمخزن قبل كده. لو اتعدلت، اضغط «إنهاء الصيدلية» تاني علشان يترحّل الفرق بس.')}
+ else if(x.id=='cst'){const q=curP();q.st=x.value;sv();if(q.st=='مكتملة')setTimeout(()=>whOffer(q,true),50);else if(q.whAt)toastT('⚠ الصيدلية دي اترحّل فائضها للمخزن قبل كده. لو اتعدلت، اضغط «إنهاء الصيدلية» تاني علشان يترحّل الفرق فقط.')}
  else if(x.id=='cmo'){curP().mo=x.value;sv()}
  else if(x.id=='cds'){curP().ds=x.value;sv()}
  else if(x.id=='cde'){curP().de=x.value;sv()}

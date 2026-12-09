@@ -51,7 +51,7 @@ const _render0_24=render0;render0=function(){const r=_render0_24.apply(this,argu
 const capStock=()=>wq(WU().filter(x=>x.ty==CPNM).reduce((a,x)=>a+(+x.qty||0),0));
 const capNeed=p=>Math.max(0,capN(p,'q')-capN(p,'x'));
 const _capHtml24=capHtml;capHtml=function(p){const h=_capHtml24(p);if(!h)return h;const nd=capNeed(p),st=capStock();return h+`<div class="${nd>st?'alr':'ph'}"><small>${CPNM} في المخزن: <b>${st}</b> · فاضل يتركب هنا: <b>${nd}</b>${nd>st?` · ⚠ ناقص <b>${wq(nd-st)}</b> — وفّرها`:''}</small></div>`};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-whfrom]');if(!b)return;const tid=b.dataset.whfrom.split(':')[0];if(!CAPS.some(c=>c[0]==tid))return;setTimeout(()=>{const p=curP();if(!p)return;const nd=capNeed(p),st=capStock();if(nd>st)alert(`⚠ ${CPNM}: الصيدلية دي محتاجة ${nd}، وفي المخزن ${st} بس.\nناقص ${wq(nd-st)} — وفّرها قبل التركيب.`)},400)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-whfrom]');if(!b)return;const tid=b.dataset.whfrom.split(':')[0];if(!CAPS.some(c=>c[0]==tid))return;setTimeout(()=>{const p=curP();if(!p)return;const nd=capNeed(p),st=capStock();if(nd>st)alert(`⚠ ${CPNM}: الصيدلية دي محتاجة ${nd}، وفي المخزن ${st} فقط.\nناقص ${wq(nd-st)} — وفّرها قبل التركيب.`)},400)},true);
 // ---- clicks
 const _v24Click24=v24Click;v24Click=function(d,b){
  if(d.swo){const[t,i]=d.swo.split(':');swOpen(t,i);return 1}if(d.swu){const[t,i]=d.swu.split(':');swUndo(t,i);return 1}

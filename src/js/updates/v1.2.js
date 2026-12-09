@@ -39,8 +39,8 @@ whImpOpen=function(q,fn){const L=(q.items||[]).map(whImpNorm).filter(x=>x.ty&&x.
  el.innerHTML=`<div class="cshb"><b>📥 استيراد ${L.length} صنف للمخزن</b><small>${esc(WIMP.fn)}${q.note?' · '+esc(q.note):''}. الأصناف بتتضاف على الرصيد الحالي، ومفيش حاجة بتتمسح. البرنامج بياخد نقطة استرجاع قبل الإضافة، وتقدر تتراجع عن آخر استيراد من «إضافة للمخزن».
  ${pv?`<br><b class="wimpdup">⚠ الملف ده اتستورد قبل كده يوم ${esc(fd(pv.at))}${pv.note?' ('+esc(String(pv.note).replace('استيراد من ملف · ',''))+')':''}. لو ضفته تاني الرصيد هيتضاعف.</b>`:''}
  ${NF?`<br><b class="winew">✎ ${NF} اسم اتصحح لاسم البرنامج (مسافات أو نقط أو حروف كبيرة).</b>`:''}
- ${nn.length?`<br><b class="winew">🆕 ${nn.length} اسم جديد مش في البرنامج: ${nn.map(esc).join('، ')}. هيتضافوا للمخزن، بس مش هيتسحبوا لصيدلية غير لما تضيف الاسم.</b>`:''}
- ${NB?'<br><b class="wimpbad">⚠ '+NB+' صنف مش مطابق لأسماء ومقاسات البرنامج: هيتضافوا، بس مش هيتسحبوا لأي صيدلية. راجعهم قبل الإضافة.</b>':''}</small>
+ ${nn.length?`<br><b class="winew">🆕 ${nn.length} اسم جديد مش في البرنامج: ${nn.map(esc).join('، ')}. هيتضافوا للمخزن، لكن مش هيتسحبوا لصيدلية غير لما تضيف الاسم.</b>`:''}
+ ${NB?'<br><b class="wimpbad">⚠ '+NB+' صنف مش مطابق لأسماء ومقاسات البرنامج: هيتضافوا، لكن مش هيتسحبوا لأي صيدلية. راجعهم قبل الإضافة.</b>':''}</small>
  ${nn.length?`<div class="cshr"><button data-wixn="1">➕ ضيف ${nn.length==1?'الاسم الجديد':nn.length+' أسماء جديدة'} للبرنامج</button></div>`:''}
  <div class="cnpl">${L.map(x=>{const e=WU().find(y=>whKey(y)==whKey(x)),nw=wiNew(x);return `<div class="cnpi"><b>+${wq(x.qty)}</b><span>${esc(x.ty)}${x.nm?' · '+esc(x.nm):''}${x.sec?' · '+esc(x.sec):''}<small>${esc(x.size||'—')}${x.real?' (فعلي '+esc(x.real)+')':''} · ${esc(x.mat||'—')} · ${x.sh>=0?SH[x.sh]:'مشترك'}${x.old?' · 🕰 تصميم قديم':''}${x.rol?' · 🖨 رولاند':''}${e?' · الرصيد دلوقتي '+wq(e.qty):' · صنف جديد'}${x.fx?' · ✎ كان «'+esc(x.fx)+'»':''}${whImpOk(x)?'':nw?'<b class="winew"> · 🆕 اسم جديد</b>':'<b class="wimpbad"> · ⚠ مش مطابق — مش هيتسحب</b>'}</small></span></div>`}).join('')}</div>
  <div class="cshr"><button class="${pv?'':'pr'}" data-whimgo="1">${ic('check')}${pv?'ضيفهم تاني (الرصيد هيتضاعف)':'ضيفهم للمخزن'}</button><button data-cshx="1">إلغاء</button></div></div>`;document.body.appendChild(el)};
@@ -58,7 +58,7 @@ function wiUndo(){const o=wiLast();if(!o)return;const m={};o.L.forEach(u=>{m[u.i
  Object.keys(m).forEach(id=>{const x=W.find(y=>String(y.id)==String(id));if(!x){short.push('صنف اتمسح');return}const d=Math.min(m[id],Math.max(0,+x.qty||0));if(d<m[id]-1e-9)short.push((x.nm||x.ty)+' (اتخصم '+wq(d)+' من '+m[id]+')');
   if(d>0){whAdd(x,-d,'out','undo:'+o.wi,'تراجع عن استيراد · '+o.fn);n++}if(x.wi==o.wi&&!(+x.qty>0))W.splice(W.indexOf(x),1)});
  DB.cfg.wiU=wiUnd().concat(o.wi).slice(-50);sv();snd('ok');render();toastT('✓ اتلغى استيراد «'+o.fn+'»');
- if(short.length)setTimeout(()=>alert('فيه أصناف اتسحب منها بعد الاستيراد، فاتخصم الموجود بس:\n'+short.join('\n')),300)}
+ if(short.length)setTimeout(()=>alert('فيه أصناف اتسحب منها بعد الاستيراد، فاتخصم الموجود فقط:\n'+short.join('\n')),300)}
 const _whaHtml12=whaHtml;whaHtml=function(){const h=_whaHtml12(),o=wiLast();if(!o)return h;
  return h.replace('<input type="file" id="whimpin"',`<button class="lnk" data-wiundo="1">↩ تراجع عن آخر استيراد جرد المخزن: ${esc(o.fn)} · ${esc(fd(o.at))} (${o.n} صنف · ${o.q}) ›</button><input type="file" id="whimpin"`)};
 const _v37Click12=v37Click;v37Click=function(d,b){if(d.wixn){wiAddNames();return 1}if(d.wiundo){wiUndo();return 1}return _v37Click12(d,b)};

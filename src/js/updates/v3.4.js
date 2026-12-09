@@ -7,7 +7,7 @@ function cShOpen(mode){cShClose();const n=cNpN(),el=document.createElement('div'
  el.innerHTML=`<div class="cshb"><b>${mode=='share'?'مشاركة':'حفظ'} — عهدة شهر ${cMoLab(CU().cur)}</b>
  <button class="pr" data-cxl="${mode}">${ic('sheet')}Excel العهدة</button><button class="pr" data-cpdf="${mode}">${ic('file')}PDF العهدة</button>
  <button class="pr" data-cnpk="${mode}:all">${ic('layers')}العهدة كاملة: Excel + PDF + فواتير بدون ورقي (${n})</button>
- <button data-cnpk="${mode}:np">${ic('img')}فواتير بدون ورقي بس (${n})</button>
+ <button data-cnpk="${mode}:np">${ic('img')}فواتير بدون ورقي فقط (${n})</button>
  <button data-capx="${mode}">${ic('img')}صور كل الفواتير PDF</button>
  <button data-cshx="1">إلغاء</button></div>`;document.body.appendChild(el)}
 function cNpOpen(mode,kind){const L=cMo().items.filter(x=>!x.qt);CNP={mode,kind,sel:new Set(L.filter(cNp).map(x=>x.id))};cNpDraw()}
@@ -51,7 +51,7 @@ function cDlOpen(re){cShClose();const C=CU(),k=C.cur,M=C.m[k],L=M.items.filter(x
  <div class="cdls"><span>عدد الفواتير <b>${L.length}</b></span><span>الإجمالي <b class="c-exp">${f2(cTot(M))}</b></span><span>المتبقي <b class="c-rem">${f2(r)}</b></span><span>بدون فاتورة ورقية <b>${np.length}</b></span></div>
  ${miss.length?`<div class="alr"><small>⚠ فواتير بدون ورقي ومفيهاش صورة ولا PDF: ${miss.join('، ')}</small></div>`:''}${Q?`<div class="alr"><small>⚠ فيه ${Q} عرض سعر مستني فاتورة.</small></div>`:''}
  <small>هيتحفظ: Excel العهدة + PDF العهدة + فواتير بدون ورقي (${np.length})، ومكتوب فيهم تاريخ التسليم.</small>
- ${re?(M.dl&&M.dl.nx&&C.m[M.dl.nx]?`<small>لو المتبقي اتغيّر هسألك تحدّث رصيد بداية ${cMoLab(M.dl.nx)}.</small>`:''):`<div class="cdln"><b>العهدة الجديدة: شهر ${cMoLab(nk)}</b>${ex?`<small>⚠ شهر ${cMoLab(nk)} فيه فواتير. هيتغيّر رصيد بدايته بس.</small>`:''}
+ ${re?(M.dl&&M.dl.nx&&C.m[M.dl.nx]?`<small>لو المتبقي اتغيّر هسألك تحدّث رصيد بداية ${cMoLab(M.dl.nx)}.</small>`:''):`<div class="cdln"><b>العهدة الجديدة: شهر ${cMoLab(nk)}</b>${ex?`<small>⚠ شهر ${cMoLab(nk)} فيه فواتير. هيتغيّر رصيد بدايته فقط.</small>`:''}
  <label class="chk"><input type="radio" name="cdlo" value="${r}"${sg==r?' checked':''}> ابدأ بالمتبقي <b>${f2(r)}</b></label><label class="chk"><input type="radio" name="cdlo" value="${C.cfg.base}"${sg==r?'':' checked'}> ابدأ بالعهدة كاملة <b>${f2(C.cfg.base)}</b></label><label class="chk"><input type="radio" name="cdlo" value="v"> مبلغ تاني <input type="number" inputmode="decimal" id="cdlv" style="max-width:130px"></label>
  <small>${r>C.cfg.min?`المتبقي أكتر من ${f2(C.cfg.min)}، فالاقتراح يبدأ بالمتبقي.`:`المتبقي أقل من ${f2(C.cfg.min)}، فالاقتراح يبدأ بالعهدة كاملة.`}</small></div>`}
  <div class="cshr c3"><button class="pr" data-cdgo="share">${re?'إعادة التسليم':'تسليم'} ومشاركة</button><button class="pr" data-cdgo="save">${re?'إعادة التسليم':'تسليم'} وحفظ</button><button data-cshx="1">إلغاء</button></div></div>`;document.body.appendChild(el)}
@@ -110,7 +110,7 @@ function whoHtml(){const d=whoD(),k=d.k,S=whoSz(k,d.sh),sel=(id,L,v,lab)=>`<labe
  ${['saf','bwh','bfh'].includes(k)?sel('sh',SH.map((x,i)=>[i,x]),d.sh,'نوع الرفوف'):`<p class="sub">نوع الرفوف: <b>${SH[d.sh]}</b></p>`}
  ${k=='saw'?sel('sec',S4.concat(['Pharmacy']),d.sec,'القسم'):k=='saf'||k=='egs'?sel('sec',S4,d.sec,'القسم'):''}
  ${['saf','saw','egs'].includes(k)&&(OSN[d.sec]||[]).length?sel('nm2',[['','— بدون مسمى —']].concat(OSN[d.sec]),osOk(d)?d.nm2:'','المسمى (اختياري — بيظهر بصورته)'):''}
- ${k=='egs'?'<p class="sub">سايد الجندولة بيمشي للجندولة الصغيرة والكبيرة (الفرق في الهيدر بس).</p>':''}
+ ${k=='egs'?'<p class="sub">سايد الجندولة بيمشي للجندولة الصغيرة والكبيرة (الفرق في الهيدر فقط).</p>':''}
  ${k[0]=='b'?'':sel('mt',['أكريليك + ستيكر','ستيكر فقط'],d.mt,'الخامة')}
  ${sel('sz',S.concat(k[0]=='b'?[]:[[WOSOLO,'مقاس قديم لوحده (اكتبه) — مش بيتعرض على الصيدليات']]),d.sz,'المقاس (سم)')}
  ${d.sz==WOSOLO?`<label>المقاس القديم (سم)<input data-wo="solo" placeholder="مثلاً 35×125" value="${esc(d.solo||'')}"></label>`:`<label>المقاس الفعلي (اختياري)<input data-wo="real" placeholder="مثلاً 118.5×30" value="${esc(d.real||'')}"><small class="autot">لو المقاس الحقيقي مختلف شوية عن المقاس اللي فوق. بيظهر جنبه في المخزن.</small></label>`}
