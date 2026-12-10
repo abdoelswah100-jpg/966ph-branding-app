@@ -710,3 +710,8 @@ main img,main svg,main video{max-width:100%}
 .sh76{display:inline-block;align-self:flex-start;border-radius:8px;padding:1px 8px;margin:0 4px;font-weight:800;font-size:.8em;white-space:nowrap}
 .sh76-gr{background:#D32F2F;color:#fff}.sh76-ua{background:#6A1B9A;color:#fff}.sh76-ot{background:transparent;color:inherit;border:1px solid currentColor;opacity:.75}
 .ppr .ppn{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px}.ppr .ppn>.ppx,.ppr .ppn>.g70p,.ppr .ppn>.hint{flex:1 1 100%}
+/* 0.7.7 */
+.d77o{width:100%;margin:8px 0}.d77i{width:100%;text-align:start;background:transparent;color:inherit;font:inherit;cursor:pointer}.d77i>b{margin-inline-start:auto;font-size:1.1em}
+.d77sel{border:2px solid var(--ac,#C9A227)}.req77{color:#E08A00;font-weight:800}
+#q77,#d77q{width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:10px}
+.r77 small{display:block}
