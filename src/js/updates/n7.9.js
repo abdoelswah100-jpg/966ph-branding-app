@@ -5,6 +5,8 @@
 const AR=/[؀-ۿ]/;
 if(navigator.share){const S=navigator.share.bind(navigator);navigator.share=function(d){try{if(d&&d.files&&d.files.some(f=>f&&AR.test(f.name||'')))d=Object.assign({},d,{files:d.files.map(f=>f&&AR.test(f.name||'')?new File([f],fnEn(f.name),{type:f.type}):f)})}catch(e){}return S(d)}}
 try{const D=Object.getOwnPropertyDescriptor(HTMLAnchorElement.prototype,'download');if(D&&D.set)Object.defineProperty(HTMLAnchorElement.prototype,'download',{configurable:true,enumerable:D.enumerable,get:D.get,set(v){D.set.call(this,fnEn(v))}})}catch(e){}
+// laptop print dialog (Save as PDF) takes its file name from the page title: use the same English name the app uses for its other exports
+try{const _pr=window.print.bind(window);window.print=function(){const t=document.title;try{document.title=fnEn(fname())}catch(e){}const back=()=>{document.title=t};window.addEventListener('afterprint',back,{once:true});try{return _pr()}finally{setTimeout(back,60000)}}}catch(e){}
 // 2) maintenance statement: jobs of pharmacies still in progress (جاري) are listed with «لم تنفذ بعد», in the exported PDF/Excel only
 const MP={on:0};
 function pend(){const C=MU(),o=[];DB.ph.filter(p=>isMnt(p)&&p.st=='جاري').forEach(p=>{try{const c=JSON.parse(JSON.stringify(p));c.st='مكتملة';Object.values(c.rows||{}).forEach(a=>(a||[]).forEach(r=>{r.x=+r.q||1}));(mntLines(c)||[]).forEach(x=>{if(x.src&&C.items.some(i=>i.src==x.src))return;o.push(Object.assign({},x,{id:'pend:'+p.id+':'+o.length,at:p.modAt||'',ct:x.ct||p.ct||'',note:(x.note?x.note+' · ':'')+'لم تنفذ بعد',pend:1}))})}catch(e){console.error(e)}});return o}
