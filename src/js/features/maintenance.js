@@ -7,7 +7,7 @@ function MU(){const c=DB.mnt=DB.mnt||{};c.items=c.items||[];c.cfg=Object.assign(
 const mQ=dt=>{const y=String(dt).slice(0,4),m=+String(dt).slice(5,7)||1;return y+'-Q'+Math.ceil(m/3)};
 const mQm=q=>{const n=+q.slice(-1);return [n*3-2,n*3-1,n*3]};
 const mQLab=q=>{const n=+q.slice(-1),M=mQm(q);return `الربع ${['','الأول','الثاني','الثالث','الرابع'][n]} ${q.slice(0,4)} (${M.map(m=>MMON[m]).join(' + ')})`};
-const mList=q=>MU().items.filter(x=>mQ(x.dt)==q).sort((a,b)=>(a.dt||'').localeCompare(b.dt||'')||(a.at||'').localeCompare(b.at||''));
+let mList=q=>MU().items.filter(x=>mQ(x.dt)==q).sort((a,b)=>(a.dt||'').localeCompare(b.dt||'')||(a.at||'').localeCompare(b.at||''));
 const mStmt=x=>[x.work,x.det||(x.ad&&x.ad!='أخرى'?x.ad:''),x.sz?'مقاس '+x.sz:'',(+x.q||1)>1?'عدد '+x.q:''].filter(Boolean).join(' ');
 function mPh(no){return DB.ph.filter(p=>String(p.no)==String(no)).sort((a,b)=>(b.mo||'').localeCompare(a.mo||''))[0]||null}
 function mSize(ad,no){const p=mPh(no),s=p&&SH[p.sh]?p.sh:null;try{if(s==null)return '';if(ad=='Floor Header'){const v=SZ('fh.s')[s];return v?String(v):''}if(ad=='Medicated')return String(SZ('md.h')||'');if(ad=='Wall Header'){const v=SZ('wh.h')[s];return v?v+'×100':''}}catch(e){}return ''}
