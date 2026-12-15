@@ -17,6 +17,8 @@ for k, n in (('__LOGO_DATA_URI__', None), ('/*__BIMG__*/{}', 1), ('/*__FONT_FACE
     if n and s.count(k) != n: sys.exit('placeholder count wrong: ' + k)
 jq = open(os.path.join(R, 'src/vendor/jsQR.js'), encoding='utf-8').read().replace('</script', '<\\/script')
 full = s.replace('__LOGO_DATA_URI__', logo).replace('/*__CDOCS__*/{}', '/*__CDOCS__*/' + cdocs).replace('/*__BIMG__*/{}', '/*__BIMG__*/' + bimg).replace('<script>/*__JSQR__*/</script>', '<script>/* jsQR 1.4.0 (Apache-2.0) https://github.com/cozmo/jsQR */\n' + jq + '</script>', 1)
+from pdfv_data import pdfv_js
+full = full.replace('<script>/*__PDFV__*/</script>', '<script>' + pdfv_js(os.path.join(R, 'src/vendor/pdfv')) + '</script>', 1)
 ver = re.search(r"VER='(v[\d.]+)'", s).group(1)
 s = s.replace('966Ph Branding __VER__', '966Ph Branding ' + ver)
 full = full.replace('966Ph Branding __VER__', '966Ph Branding ' + ver)
