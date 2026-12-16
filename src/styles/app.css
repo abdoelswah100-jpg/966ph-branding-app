@@ -728,3 +728,10 @@ body.ed78on{overflow:hidden}
 .pj78{display:grid;gap:4px}.pj78 small{display:block}.sh78o button{width:100%}
 .tm78 h4{margin:10px 0 4px}.tm78b,.pr78o{display:grid;gap:4px}.tm78b small,.pr78o small{display:block}
 .ed78 .fm>.tt{position:sticky;bottom:-14px;background:var(--c);padding:8px 0;z-index:1;margin-bottom:-14px}
+
+/* 0.8.0 */
+.j80 button.j80ok{opacity:.75}.j80 button[data-j80="top"]{font-weight:700}
+.mo80{flex-wrap:wrap;gap:6px;align-items:center}.mo80 button{padding:4px 10px;border-radius:14px}
+.ld80 small{display:block;margin:4px 0}
+.inv80 summary{display:flex;justify-content:space-between;gap:8px;align-items:center}.inv80 summary small{white-space:nowrap}
+.toast.un80{display:flex;gap:10px;align-items:center}
