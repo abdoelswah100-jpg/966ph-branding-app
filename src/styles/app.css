@@ -735,3 +735,6 @@ body.ed78on{overflow:hidden}
 .ld80 small{display:block;margin:4px 0}
 .inv80 summary{display:flex;justify-content:space-between;gap:8px;align-items:center}.inv80 summary small{white-space:nowrap}
 .toast.un80{display:flex;gap:10px;align-items:center}
+/* 0.8.2 */
+summary .tic:has(.pc82){flex-wrap:wrap}.pc82{display:block;flex-basis:100%;order:9;font-size:.72em;opacity:.8;font-weight:400;margin-top:2px}
+.sp82 small{display:block;margin:4px 0}
