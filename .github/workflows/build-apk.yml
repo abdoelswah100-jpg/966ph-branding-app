@@ -46,7 +46,7 @@ jobs:
       - name: Google Drive sign-in (DriveAuth plugin)
         run: |
           J=android/app/src/main/java/com/motors966/phbranding
-          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java $J/
+          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java android-src/ShareInPlugin.java $J/
           cat > $J/MainActivity.java <<'JEOF'
           package com.motors966.phbranding;
 
@@ -59,6 +59,7 @@ jobs:
                   registerPlugin(DriveAuthPlugin.class);
                   registerPlugin(PdfToolsPlugin.class);
                   registerPlugin(VisitLocPlugin.class);
+                  registerPlugin(ShareInPlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
@@ -92,6 +93,8 @@ jobs:
           sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' $M
           sed -i 's#</application>#    <service android:name=".VisitLocService" android:exported="false" android:foregroundServiceType="location" />\n    </application>#' $M
           grep -n "VisitLocService" $M
+          python3 -c "import sys;m=sys.argv[1];s=open(m).read();f=open('android-src/sharein-filters.xml').read();i=s.index('</activity>');open(m,'w').write(s[:i]+f+'        '+s[i:])" $M
+          grep -n "launchMode\|intent.action" $M
           grep -n "permission\|requestLegacy" $M
 
       - name: Sync web app
