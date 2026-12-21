@@ -18,7 +18,7 @@ import com.google.android.gms.auth.api.identity.Identity;
 import com.google.android.gms.common.api.Scope;
 import java.util.Collections;
 
-/** Google Drive access (drive.file only) through Google Play services Authorization API. No secret, no server. */
+/** Google Drive access (drive.file; drive.readonly on request for the Claude inbox, 0.8.5) through Google Play services Authorization API. No secret, no server. */
 @CapacitorPlugin(name = "DriveAuth")
 public class DriveAuthPlugin extends Plugin {
 
@@ -35,7 +35,9 @@ public class DriveAuthPlugin extends Plugin {
     @PluginMethod
     public void authorize(PluginCall call) {
         final boolean interactive = Boolean.TRUE.equals(call.getBoolean("interactive", false));
-        AuthorizationRequest req = AuthorizationRequest.builder().setRequestedScopes(Collections.singletonList(new Scope(SCOPE))).build();
+        String sc = call.getString("scope", SCOPE);
+        if (sc == null || sc.isEmpty()) sc = SCOPE;
+        AuthorizationRequest req = AuthorizationRequest.builder().setRequestedScopes(Collections.singletonList(new Scope(sc))).build();
         Identity.getAuthorizationClient(getActivity())
             .authorize(req)
             .addOnSuccessListener(r -> {
