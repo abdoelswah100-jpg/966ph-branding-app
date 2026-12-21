@@ -1,6 +1,7 @@
 // ---------- users, permissions and collecting the supervisors' files ----------
 // Organisational separation only: the data stays readable on the device (no encryption, no server).
-const USEED=[['u1','عماد المزين','مدير عام',[],'all','none','own',0],['u2','هيثم أمان','مدير ومحاسب الشركة',[],'all','none','all',0],['u3','محمد ثابت','مدير ومشرف المنطقة الشرقية',['الشرقية'],'all','region','own',0],['u4','عبدالله السواح','مشرف المنطقة الوسطى ومسؤول البرنامج',['الوسطى (الرياض)'],'all','all','all',1],['u5','مجدي عواد','مشرف المنطقة الغربية',['الغربية'],'own','region','own',0],['u6','سعيد المحمدي','مشرف المنطقة الجنوبية',['الجنوبية'],'own','region','own',0],['u7','محمد المحمدي','مشرف المنطقة الشمالية',['الشمالية'],'own','region','own',0]];
+// 0.8.6: team names come from the data (backups / setup files), not from the public code
+const USEED=[['u4','عبدالله السواح','مشرف المنطقة الوسطى ومسؤول البرنامج',['الوسطى (الرياض)'],'all','all','all',1]];
 const UST=['cust','mnt','wh','wlog','invs','qi','rcvq','req'],UKEY='u966';
 let HID=[],HIDDB=null,STO=null,UBASE=null;
 const uSess=()=>{try{return JSON.parse(localStorage.getItem(UKEY)||'{}')}catch(e){return{}}},uSessSet=o=>{try{localStorage.setItem(UKEY,JSON.stringify(Object.assign(uSess(),o)))}catch(e){}};

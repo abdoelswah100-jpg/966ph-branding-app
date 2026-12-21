@@ -759,3 +759,11 @@ summary .tic:has(.pc82){flex-wrap:wrap}.pc82{display:block;flex-basis:100%;order
 .ml85{display:flex;gap:6px;margin-top:4px}.ml85 a,.ml85 button{min-height:28px!important;padding:2px 8px!important;font-size:13px;border-radius:8px;background:#EEF3FA;border:1px solid #C9D6EA;text-decoration:none;box-shadow:none}
 .in85{display:grid;gap:6px;background:#E8F1FF;border:1px solid #9DB9E6;border-radius:12px;padding:10px;margin:8px 0;color:#12305C}.in85 small{display:block;color:#12305C}
 .in85r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.in85r span{overflow-wrap:anywhere;font-size:13px}.in85r button{min-height:34px;padding:2px 10px}
+/* 0.8.6 */
+.bnav button.t-rev{color:#E6ECF5}.bnav button.on{color:var(--amber)!important;background:rgba(255,179,1,.16)}
+.ckpi b.z86{color:inherit!important;opacity:.75}
+.own86{display:inline-block;margin:2px 4px 0 0;padding:1px 6px;border-radius:8px;background:#E0F2FE;color:#0C4A6E;font-weight:700}
+.own86f{display:grid;gap:6px}.own86f .tt button{min-height:34px;padding:2px 12px}
+.o86t td{vertical-align:top}.o86t small{display:block}
+.mh86{display:block;margin:6px 4px;color:var(--mut,#55657d);font-size:12.5px;line-height:1.5}
+.d86{min-height:36px!important;font-size:13px!important;padding:4px 10px!important;margin-top:16px;opacity:.9}

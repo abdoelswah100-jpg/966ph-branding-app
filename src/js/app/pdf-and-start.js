@@ -8,7 +8,7 @@ function pdfClone(src){const c=(src||$('#rp')).cloneNode(true);if(typeof d67word
  c.querySelectorAll('input,textarea,select').forEach(i=>{const e=document.createElement('span');if(i.type=='checkbox'){e.className='cbx'+(i.checked?' on':'');e.textContent=i.checked?'✓':''}else{e.textContent=(i.tagName=='SELECT'?(i.options[i.selectedIndex]||{}).text:i.value)||'—';e.style.cssText='color:#1B2430;font-weight:700;font-size:13px'+(i.tagName=='TEXTAREA'?';white-space:pre-wrap;display:block':'')}i.replaceWith(e)});
  c.querySelectorAll('.tt').forEach(e=>{if(!e.textContent.trim())e.remove()});
  return c}
-async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);
+async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);try{pdf86Split(src)}catch(e){console.warn('pdf86',e)}
  // the name chips are <img> with data: sources: wait until they are decoded, otherwise rows are measured at 0 height and the page overflows (rows cut at the bottom)
  await Promise.all([...src.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>0):0));
  const host=document.createElement('div');host.style.cssText='position:fixed;left:-30000px;top:0;width:'+A4W+'px';document.body.appendChild(host);
@@ -22,7 +22,9 @@ async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);
  const npC=()=>{np0();if(PB&&curPh){const h=document.createElement('h3');h.className='nqp nqc';h.textContent=curPh+' (تكملة)';body.appendChild(h)}};
  for(const blk of [...src.children]){
   if(PB&&blk.tagName=='H3'&&blk.classList.contains('nqp')){curPh=blk.textContent.replace(/^[▪•\s]+/,'').trim();if(body.children.length)np0()}
-  body.appendChild(blk);if(fits())continue;body.removeChild(blk);
+  body.appendChild(blk);if(fits())continue;const bh86=blk.offsetHeight;body.removeChild(blk);
+  // 0.8.6: a table that fits on a page of its own never splits: it moves whole to the next page (with its heading)
+  if(body.children.length&&bh86<=MAX-8){const c=carry();(c&&c.classList.contains('nqp')?np0:npC)();if(c)body.appendChild(c);body.appendChild(blk);if(fits())continue;body.removeChild(blk)}
   const tb=blk.tagName=='TABLE'?blk:(blk.children.length==1&&blk.firstElementChild.tagName=='TABLE'?blk.firstElementChild:null);
   if(tb&&tb.tBodies.length){const head=tb.tHead;let rows=[...tb.tBodies].flatMap(b=>[...b.rows]);const hr=!head&&rows[0]&&[...rows[0].cells].every(c=>c.tagName=='TH')?rows[0]:null,n0=hr?1:0;if(hr)rows=rows.slice(1);
    const mk=()=>{const t=tb.cloneNode(false);if(head)t.appendChild(head.cloneNode(true));const bd=document.createElement('tbody');if(hr)bd.appendChild(hr.cloneNode(true));t.appendChild(bd);let el=t;if(blk!==tb){el=blk.cloneNode(false);el.appendChild(t)}return{el,bd}};
@@ -31,7 +33,7 @@ async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);
     if(cur.bd.rows.length==n0+1&&body.children.length==1)continue;
     cur.bd.removeChild(r);
     // a Side row (d67p2) never starts a page without its Header row
-    let mv=[r];if(r.classList.contains('d67p2')&&cur.bd.rows.length>n0+1){const pv=cur.bd.rows[cur.bd.rows.length-1];cur.bd.removeChild(pv);mv=[pv,r]}
+    let mv=[r];if((r.classList.contains('d67p2')||r.classList.contains('tot'))&&cur.bd.rows.length>n0+1){const pv=cur.bd.rows[cur.bd.rows.length-1];cur.bd.removeChild(pv);mv=[pv,r]}
     if(cur.bd.rows.length<=n0){body.removeChild(cur.el);const c=carry();(c&&c.classList.contains("nqp")?np0:npC)();if(c)body.appendChild(c)}else npC();
     cur=mk();body.appendChild(cur.el);mv.forEach(x=>cur.bd.appendChild(x))}
   }else{if(body.children.length){const c=carry();(c&&c.classList.contains("nqp")?np0:npC)();if(c)body.appendChild(c)}body.appendChild(blk)}}
