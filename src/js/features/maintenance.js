@@ -1,6 +1,6 @@
 // ---------- maintenance (الصيانة): quarterly sheet, one line per job ----------
-const MW=['تركيب','إزالة وتركيب','تغيير','صيانة (إعادة لصق)','إعادة تركيب','تصنيع وتركيب','طباعة فقط'];
-const MWC={'تركيب':'DDF1E4','إزالة وتركيب':'DCEBFA','تغيير':'FFF4D1','صيانة (إعادة لصق)':'FDE7D9','إعادة تركيب':'E5E1F5','تصنيع وتركيب':'D6F0EF','طباعة فقط':'EFEFEF'};
+const MW=['تركيب','إزالة وتركيب','تغيير','صيانة (إعادة لصق)','إعادة تركيب','تصنيع وتركيب','طباعة فقط',MV89];
+const MWC={'تركيب':'DDF1E4','إزالة وتركيب':'DCEBFA','تغيير':'FFF4D1','صيانة (إعادة لصق)':'FDE7D9','إعادة تركيب':'E5E1F5','تصنيع وتركيب':'D6F0EF','طباعة فقط':'EFEFEF',[MV89]:'EADCF8'};
 const MMON=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const mAds=()=>[...new Set(T.filter(t=>t.id!='ga').flatMap(t=>t.id=='fr'?FRK.map(frAd):[t.n]).concat(['End gandola - Header','End gandola - Side','End gandola - Side Acrylic','Side Acrylic','أخرى']))];
 function MU(){const c=DB.mnt=DB.mnt||{};c.items=c.items||[];c.cfg=Object.assign({region:(DB.cust&&DB.cust.cfg&&DB.cust.cfg.region)||uRegTitle(),sup:U().nm||DB.cfg.dsup||'عبدالله السواح'},c.cfg||{});if(!c.cur)c.cur=mQ(TD());return c}
@@ -35,7 +35,7 @@ function medHtml(){const d=V.me;if(!d)return '';const nos=[...new Set(DB.ph.map(
  ${pic('b',d.imb,'صور قبل')}${pic('a',d.ima,'صور بعد')}<input type="file" id="mimg" accept="image/*" multiple hidden></div>
  <div class="tt"><button class="pr big" data-msave="1">${ic('check')}حفظ</button><button data-mcancel="1">إلغاء</button>${MU().items.some(x=>x.id==d.id)?`<button data-mdel="1" style="color:var(--rd)">${ic('trash')}مسح</button>`:''}</div></div>`}
 function mSave(){const d=V.me;if(!/^\d{4}-\d{2}-\d{2}$/.test(d.dt||''))return alert('اختار التاريخ');if(!String(d.ph).trim())return alert('اكتب رقم الصيدلية');if(!d.ad&&!String(d.det).trim())return alert('اختار نوع الدعاية أو اكتب التفاصيل');const q=Math.round(+d.q||0);if(!(q>0))return alert('اكتب العدد');
- const x=Object.assign({},d,{q,ph:String(d.ph).trim(),det:String(d.det||'').trim(),at:d.at||nowIso()});const C=MU(),i=C.items.findIndex(y=>y.id==x.id);if(i>=0)C.items[i]=x;else C.items.push(x);C.cur=mQ(x.dt);sv();snd('ok');if(i<0)whMntOffer(x);V.me=null;goV({v:'mnt',op:{},dr:{},q:V.q});toastT('✓ اتحفظت الصيانة')}
+ const x=Object.assign({},d,{q,ph:String(d.ph).trim(),det:String(d.det||'').trim(),at:d.at||nowIso()});const C=MU(),i=C.items.findIndex(y=>y.id==x.id);if(i>=0)C.items[i]=x;else C.items.push(x);C.cur=mQ(x.dt);sv();snd('ok');if(i<0&&x.work!=MV89)whMntOffer(x);V.me=null;goV({v:'mnt',op:{},dr:{},q:V.q});toastT('✓ اتحفظت الصيانة')}
 // ---- Excel (quarter, grouped by month) ----
 function mntXlsx(q){const C=MU(),L=mList(q),M=mQm(q);const W=xlW();const NAVY='0B1B33',GOLD='F2B705',ZEB='F5F7FA',MUTE='5B6B80',CARD='EEF2F7';
  const H=['م','التاريخ','رقم الصيدلية','المدينة','نوع العمل','نوع الدعاية','التفاصيل','المقاس (سم)','العدد','البيان (للمحاسب)','ملاحظات'];

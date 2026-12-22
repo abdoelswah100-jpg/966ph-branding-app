@@ -79,7 +79,7 @@ function sw84Open(pid,i){const p=ph83(pid),r=p&&(p.rows.eg||[])[+i];if(!r||!uEdi
  <label class="cnpi"><input type="checkbox" id="sw84a" checked><b>📦</b><span>الجديدة اتسحبت من المخزن<small>تتخصم من المخزن (هيدر وسايد)</small></span></label><label class="cnpi"><input type="checkbox" id="sw84b" checked><b>↩</b><span>القديمة رجعت المخزن<small>${esc(r.nm||'')} ترجع المخزن</small></span></label>
  <div class="cshr"><button class="pr" data-sw84go="${p.id}:${i}">✓ طبّق</button><button data-csx83="1">إلغاء</button></div>`)}
 function sw84Go(v){const[pid,i]=v.split(':'),p=ph83(pid),R=p&&p.rows.eg,r=R&&R[+i];if(!r)return;const t=T.find(x=>x.id=='eg'),nm=$('#sw84n').value,x=Math.min(qn(r),+r.x||0),n=Math.max(1,Math.min(x,Math.round(+$('#sw84q').value||1))),take=$('#sw84a').checked,back=$('#sw84b').checked,sh=rsh(r,p.sh);cShClose();
- try{snap('قبل تبديل جندولة · '+p.no)}catch(e){}const B=Object.assign({},r,{nm,q:n,r:n,x:n,_i:rid(),sw84:r.nm});['wf','wxh','wxs','wxa','wfpR','wfpL','rcv','sw','swf','cx','cxn','rt84'].forEach(k=>delete B[k]);
+ try{snap('قبل تبديل جندولة · '+p.no)}catch(e){}const B=Object.assign({},r,{nm,q:n,r:n,x:n,_i:rid(),sw84:r.nm});['wf','wxh','wxs','wxa','xxh','xxs','xxa','wfpR','wfpL','rcv','sw','swf','cx','cxn','rt84'].forEach(k=>delete B[k]);
  ['pR','pL'].forEach(k=>{if(r[k]!=null&&r[k]!==''){B[k]=n;r[k]=Math.max(0,(+r[k]||0)-n)}});['rpR','rpL','xpR','xpL'].forEach(k=>{if(r[k]!=null){B[k]=Math.min(n,+r[k]||0);r[k]=Math.max(0,(+r[k]||0)-B[k])}});
  const parts=row=>{try{return (whParts(t,Object.assign({},row,{q:n}),p.sh)||[]).filter(y=>!y.pk)}catch(e){return[]}};
  if(back)parts(r).forEach(y=>{const c=wq(n*(+y.f||0));if(c>0)whAdd(Object.assign({},y,{sh}),c,'in','ret','🔄 رجوع جندولة اتبدلت · صيدلية '+p.no)});

@@ -37,7 +37,7 @@ function swDraw(){cShClose();const p=DB.ph.find(x=>x.id==SWP.pid),t=T.find(x=>x.
 function swGo(){const miss=SWP.P.filter(o=>!o.v);if(miss.length)return alert('اختار لكل جزء ستيكر: اتركب (هالك) ولا ما اتركبش (يرجع المخزن)');
  const p=DB.ph.find(x=>x.id==SWP.pid),t=T.find(x=>x.id==SWP.tid),r=p.rows[SWP.tid][SWP.i];if(!r)return;snapLater('قبل تبديل بطلب العميل — صيدلية '+p.no,JSON.stringify(DB));
  const hk={};SWP.P.forEach(o=>{if(o.v=='hk')hk[o.k]=(hk[o.k]||0)+o.n});r.cx=1;r.sw={at:nowIso(),hk};const lab=t.z(r,p.sh);
- const nr=JSON.parse(JSON.stringify(r));['r','x','wf','wfpR','wfpL','wxs','wxh','rpR','rpL','cx','sw','hk','ck','rcv','swf','an_','_i'].forEach(k=>delete nr[k]);nr.swf=lab;
+ const nr=JSON.parse(JSON.stringify(r));['r','x','wf','wfpR','wfpL','wxs','wxh','xxh','xxs','xxa','rpR','rpL','cx','sw','hk','ck','rcv','swf','an_','_i'].forEach(k=>delete nr[k]);nr.swf=lab;
  cShClose();SWP=null;sv();V.dr[t.id]=nr;V.ed=null;V.op[t.id]=true;V.fo=V.fo||{};V.fo[t.id]=true;V.swFrom={tid:t.id,i:p.rows[t.id].indexOf(r)};render();toastT('✓ البند الأصلي اتعلّم «اتبدّل بطلب العميل». غيّر المسمى واحفظ البند الجديد');
  setTimeout(()=>{const f=document.querySelector('.fm [data-k="nm"],.fm select');if(f&&f.scrollIntoView)f.scrollIntoView({block:'center'})},80)}
 function swUndo(tid,i){const p=curP(),r=p&&(p.rows[tid]||[])[+i];if(!r||!r.sw)return;if(!confirm('إلغاء «تبديل بطلب العميل» للبند ده؟ (البند الجديد مش هيتمسح)'))return;delete r.sw;delete r.cx;sv();render()}

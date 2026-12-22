@@ -97,7 +97,7 @@ async function ex33Go(){if(!EX33)return;const k=EX33.k,ids=[...document.querySel
  if(W.length&&!confirm('⚠ قبل ما تبعت:\n'+W.join('\n')+'\n\nتكمل وتبعت؟'))return;const E=ex33El(k,P,EX33.mo);if(!E.rows.length)return alert('مفيش بنود للصيدليات دي');cShClose();
  return sharePdf({src:E.el,name:(k=='a'?'Acrylic letters order':'Print order')+' - '+EX33.mo,title:k=='a'?'تصنيع الأكريليك':'قسم الطباعة'})}
 // ---- 9) review before ordering + checked on the plan
-const fp33=a=>{const s=JSON.stringify((a||[]).map(r=>{const o={};Object.keys(r).sort().forEach(k=>{if(!['x','r','_i','hk','tmp','wf','wxh','wxs','wxa'].includes(k))o[k]=r[k]});return o}));let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return h};
+const fp33=a=>{const s=JSON.stringify((a||[]).map(r=>{const o={};Object.keys(r).sort().forEach(k=>{if(!['x','r','_i','hk','tmp','wf','wxh','wxs','wxa','xxh','xxs','xxa'].includes(k))o[k]=r[k]});return o}));let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return h};
 const ck33=p=>p.ck33=p.ck33||{};
 const ckTypes33=p=>TY(p).filter(t=>((p.rows||{})[t.id]||[]).some(r=>!r.cx));
 const rvOk33=(p,t)=>{const c=ck33(p)[t.id];return !!(c&&c.rv!=null&&c.rv===fp33(p.rows[t.id]))};

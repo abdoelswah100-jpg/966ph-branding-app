@@ -767,3 +767,9 @@ summary .tic:has(.pc82){flex-wrap:wrap}.pc82{display:block;flex-basis:100%;order
 .o86t td{vertical-align:top}.o86t small{display:block}
 .mh86{display:block;margin:6px 4px;color:var(--mut,#55657d);font-size:12.5px;line-height:1.5}
 .d86{min-height:36px!important;font-size:13px!important;padding:4px 10px!important;margin-top:16px;opacity:.9}
+/* 0.8.9 */
+.g89t input.sf{width:100%;box-sizing:border-box}.g89k{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.g89k button{min-height:36px;padding:4px 10px;font-size:13px}
+.g89{background:var(--c);border:1px solid var(--ln);border-inline-start:6px solid #ccc;border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:4px;overflow-wrap:anywhere}
+.g89h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}.g89h b{font-size:15.5px}.g89h span{display:flex;gap:4px;flex-wrap:wrap}.g89h i{font-style:normal;font-size:11.5px;font-weight:700;background:#E8F1FF;color:#12305C;border-radius:8px;padding:2px 7px}
+.g89a{font-weight:700}.g89 small{line-height:1.6}.g89 mark{background:#FFF3C4;color:#1B2430;border-radius:4px;padding:0 4px}.g89n{color:#8A5A00;font-weight:700}
+.tk89 td{background:rgba(255,179,1,.08)}

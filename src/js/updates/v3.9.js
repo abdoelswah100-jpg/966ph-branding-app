@@ -37,7 +37,7 @@ const osOk=d=>!!d.nm2&&(OSN[d.sec]||[]).includes(d.nm2),osImgD=d=>['saf','saw','
 
 // ---------- v3.9: catalog of every item the app knows (import check + export) ----------
 const TK3=[0,1,2];let WCK=null;
-function whCatalog(){const SKIP=['mw','xi','od','rsh','stt','egp','nt','xn'],O=new Map();
+function whCatalog(){const SKIP=['mw','esn','xi','od','rsh','stt','egp','nt','xn'],O=new Map();
  const types=T.filter(t=>!t.auto&&!WXT.includes(t.id)&&!['ws','al'].includes(t.id));
  for(let s=0;s<SH.length;s++)for(const t of types){if(t.only&&!t.only.includes(s))continue;const sels=t.f.filter(f=>f.o&&!SKIP.includes(f.k));let n=0;
   const go=(i,d)=>{if(n>8000)return;if(i==sels.length){n++;let P=[];try{P=whParts(t,Object.assign({q:1},d),s)}catch(e){}

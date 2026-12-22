@@ -248,7 +248,7 @@ function rcvXw(tt){const o=tt._rx,p=DB.ph.find(x=>x.id==o.pid);tt.remove();if(!p
 // the pharmacy for a number (the open one first, then the newest)
 function rcvPh(no){no=String(no||'').trim();if(!no)return null;const L=DB.ph.filter(p=>String(p.no||'').trim()==no);if(!L.length)return null;const c=L.find(p=>p.id==V.p);if(c)return c;return L.slice().sort((a,b)=>((a.st=='مكتملة')-(b.st=='مكتملة'))||String(b.mo||'').localeCompare(String(a.mo||''))||b.id-a.id)[0]}
 // same item = same type and the same choices (not the count, notes, old design, tahtit width, pocket counts)
-const RCX=['q','nt','od','tw','pR','pL','xi','xn','mw'];
+const RCX=['q','nt','od','tw','pR','pL','xi','xn','mw','esn'];
 function rcSig(t,y,sh){return JSON.stringify((t.f||[]).filter(f=>!RCX.includes(f.k)&&!(f.hide&&f.hide(y,sh))).map(f=>f.k=='rsh'?(!y.rsh||y.rsh==RSAME?'':y.rsh):f.k=='fhm'?fhmOf(y):f.k=='whm'?whmOf(y):String(y[f.k]??'')))}
 // received row y -> the requested rows of p (fills what is missing first, the extra stays on the last one)
 function rcvPut(p,t,y,dt){const g=rcSig(t,y,p.sh),C=(p.rows[t.id]||[]).filter(c=>rcSig(t,c,p.sh)==g);if(!C.length)return 0;const m=rcvSnap(p,C);

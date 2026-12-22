@@ -11,7 +11,7 @@ const TOOLS=()=>(D26().tools&&D26().tools.length?D26().tools:TOOLS0);
 const lines=t=>String(t||'').split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);
 const B0={CXR:CXR.slice(),MW:MW.slice(),FRK:FRK.slice(),ABN:ABN.slice(),CK:CK.slice(),RATIO:JSON.parse(JSON.stringify(RATIO)),VZ:Object.assign({},VZ,{h0:9}),ABI:ABI.slice()};
 const fill=(A,L)=>{A.length=0;L.forEach(x=>A.push(x))};
-function cfg26(){try{const c=D26();fill(CXR,c.cxr&&c.cxr.length?c.cxr:B0.CXR);fill(MW,c.mw&&c.mw.length?c.mw:B0.MW);fill(FRK,c.frk&&c.frk.length?c.frk:B0.FRK);fill(ABN,c.abn&&c.abn.length?c.abn:B0.ABN);
+function cfg26(){try{const c=D26();fill(CXR,c.cxr&&c.cxr.length?c.cxr:B0.CXR);fill(MW,c.mw&&c.mw.length?c.mw:B0.MW);if(!MW.includes(MV89))MW.push(MV89);fill(FRK,c.frk&&c.frk.length?c.frk:B0.FRK);fill(ABN,c.abn&&c.abn.length?c.abn:B0.ABN);
  fill(CK,c.ck&&c.ck.length?c.ck:B0.CK);CK.forEach(k=>{if(!CKC[k])CKC[k]='EFEFEF'});Object.keys(RATIO).forEach(k=>{if(!(k in B0.RATIO))delete RATIO[k]});Object.assign(RATIO,JSON.parse(JSON.stringify(B0.RATIO)),c.ratio||{});
  Object.assign(VZ,B0.VZ,c.vz||{});const ax=c.abx||[];fill(ABI,B0.ABI.concat(ax.map(x=>x.it).filter(it=>!B0.ABI.includes(it))));ax.forEach(x=>{SZD['abs.'+x.it]=(x.sz||'—')+'|'+(x.mat||'أكريليك')});
  if(!RLK.includes('سي ثرو'))RLK.splice(Math.max(0,RLK.indexOf('أخرى')),0,'سي ثرو')}catch(e){console.warn('cfg26',e)}}

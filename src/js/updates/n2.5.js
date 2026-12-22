@@ -61,14 +61,14 @@ swOpen=function(tid,i,nd){const p=curP(),t=T.find(x=>x.id==tid),r=p&&(p.rows[tid
 swGo=function(){const miss=SWP.P.filter(o=>!o.v);if(miss.length)return alert('اختار لكل جزء ستيكر: اتركب (هالك) ولا ما اتركبش (يرجع المخزن)');
  const p=DB.ph.find(x=>x.id==SWP.pid),t=T.find(x=>x.id==SWP.tid),r=p.rows[SWP.tid][SWP.i];if(!r)return;snapLater('قبل تبديل بطلب العميل — صيدلية '+p.no,JSON.stringify(DB));
  const hk={};SWP.P.forEach(o=>{if(o.v=='hk')hk[o.k]=(hk[o.k]||0)+o.n});r.cx=1;r.cxn=CXR[0];r.sw={at:nowIso(),hk};const lab=t.z(r,p.sh);
- const nr=JSON.parse(JSON.stringify(SWP.nd||r));['r','x','wf','wfpR','wfpL','wxs','wxh','wxa','rpR','rpL','xpR','xpL','cx','cxn','sw','hk','ck','rcv','swf','an_','_i','wo','rol','_su'].forEach(k=>delete nr[k]);nr.swf=lab;nr.xi='نعم';nr.xn=CXR[0];
+ const nr=JSON.parse(JSON.stringify(SWP.nd||r));['r','x','wf','wfpR','wfpL','wxs','wxh','wxa','xxh','xxs','xxa','rpR','rpL','xpR','xpL','cx','cxn','sw','hk','ck','rcv','swf','an_','_i','wo','rol','_su'].forEach(k=>delete nr[k]);nr.swf=lab;nr.xi='نعم';nr.xn=CXR[0];
  cShClose();SWP=null;p.modAt=nowIso();sv();V.dr[t.id]=nr;V.ed=null;V.op[t.id]=true;V.fo=V.fo||{};V.fo[t.id]=true;V.swF2={pid:p.id,tid:t.id,o:r,n:(p.rows[t.id]||[]).length};render();
  toastT('✓ الأصلي اتعلّم «'+CXL+' · '+CXR[0]+'». اختار البديل واضغط «إضافة»');setTimeout(()=>{const f=document.querySelector('[data-add="'+t.id+'"]');if(f&&f.scrollIntoView)f.scrollIntoView({block:'center'})},80)};
 swUndo=function(tid,i){const p=curP(),r=p&&(p.rows[tid]||[])[+i];if(!r||!r.sw)return;const to=r.sw.to;if(!confirm('إلغاء التبديل للبند ده؟ هيرجع بند عادي (مش «'+CXL+'»).'+(to?'\nالبديل «'+to+'» مش هيتمسح — امسحه بإيدك لو مش محتاجه.':'')))return;delete r.sw;delete r.cx;delete r.cxn;p.modAt=nowIso();sv();render()};
 const KEEP25=['cx','cxn','sw','swf','rcv','wxh','wxs','wxa','wo','rol','xpR','xpL'];
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-add]');if(!b||V.v!='ph')return;const p=curP(),tid=b.dataset.add,t=T.find(x=>x.id==tid);if(!p||!t)return;
  if(V.ed&&V.ed.t==tid){const L=p.rows[tid]||[],i=V.ed.i,o=L[i],d=V.dr[tid];if(!o)return;
-  const ign=['q','nt','xi','xn','hk','mw','_su','swf'],sig=y=>JSON.stringify(t.f.filter(f=>!ign.includes(f.k)).map(f=>y[f.k]==null?'':String(y[f.k])));
+  const ign=['q','nt','xi','xn','hk','mw','_su','swf'],sig=y=>JSON.stringify(t.f.filter(f=>!ign.includes(f.k)).map(f=>f.k=='esn'?egSd89(y):y[f.k]==null?'':String(y[f.k])));
   if(d&&(+o.r||0)>0&&!o.sw&&sig(o)!==sig(d)&&confirm(`القطعة القديمة «${t.z(o,p.sh)}» متسجلة مستلمة (${+o.r||0}).\n\nده تبديل بطلب العميل؟\n• موافق: القديمة تفضل «${CXL}» (اللي اتستلم منها يرجع المخزن)، والجديدة تتضاف بند لوحدها.\n• إلغاء: تعديل عادي للبند.`)){e.preventDefault();e.stopImmediatePropagation();const nd=JSON.parse(JSON.stringify(d));V.ed=null;V.dr[tid]={};swOpen(tid,i,nd);return}
   if(o.sw&&!confirm('البند ده متبدّل بطلب العميل. تعدّله برضه؟')){e.preventDefault();e.stopImmediatePropagation();return}
   setTimeout(()=>{const n=(p.rows[tid]||[])[i];if(n&&n!==o){KEEP25.forEach(k=>{if(o[k]!=null&&n[k]==null)n[k]=o[k]});sv()}},0);return}
@@ -96,7 +96,7 @@ function cpDraw(){cShClose();const p=DB.ph.find(x=>x.id==CPS.pid),L=cpLeft(p),el
  <small class="hint">أو «${CXL}» (بيتحسبوا في تقرير الإدارة واللي اتستلم منهم يرجع المخزن) — السبب:</small><div class="tt">${CXR.map(x=>`<button class="${CPS.v==x?'pr':''}" data-cpr="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <div class="cshr"><button data-cpx="cx">⏹ ${CXL}</button><button data-cpx="keep">سيبهم نواقص</button></div></div>`;document.body.appendChild(el)}
 function cpGo(k){const p=DB.ph.find(x=>x.id==CPS.pid);if(!p)return;const L=cpLeft(p);
- if(k=='all')L.forEach(x=>{const r=x.r,q=qn(r);if(!(x.t.id=='eg'&&egAO(r,x.s))){r.x=q;if((+r.r||0)<q)r.r=q}if(x.t.id=='eg'&&egSub(r,x.s))SDS.forEach(([sd])=>{const n=egN(r,x.s,sd);r['xp'+sd]=n;if((+r['rp'+sd]||0)<n)r['rp'+sd]=n})});
+ if(k=='all')L.forEach(x=>{const r=x.r,q=qn(r);if(!(x.t.id=='eg'&&egAO(r,x.s))){r.x=q;if((+r.r||0)<q&&!mv89(r))r.r=q}if(x.t.id=='eg'&&egSub(r,x.s))SDS.forEach(([sd])=>{const n=egN(r,x.s,sd);r['xp'+sd]=n;if((+r['rp'+sd]||0)<n)r['rp'+sd]=n})});
  if(k=='cx')L.forEach(x=>{x.r.cx=1;x.r.cxn=CPS.v||CXR[1]});
  if(k!='keep'){p.modAt=nowIso();sv()}const a=CPS.auto;CPS={ok:p.id};cShClose();render();whOffer(p,a)}
 // ---- 8) screw caps never below zero

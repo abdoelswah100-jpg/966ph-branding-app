@@ -1898,5 +1898,19 @@
 "إزالة وتركيب للأكريليك الموجود؟": "Remove and reinstall the existing acrylic?",
 "الهيدر": "Header",
 "السايد": "Side",
-"الهيدر والسايد": "Header and side"
+"الهيدر والسايد": "Header and side",
+"دليل المسميات": "Signs guide",
+"نقل لوحة": "Move a sign",
+"نقل لوحات": "Moved signs",
+"زي الهيدر": "Same as the header",
+"مسمى السايد": "Side name",
+"هيدر لوحده": "Header only",
+"سايد لوحده": "Side only",
+"سايد أكريليك لوحده": "Side acrylic only",
+"متركب من غير باقي الجندولة": "installed without the rest of the gondola",
+"ماجنتيك": "Magnetic",
+"التصميم السابق": "Previous design",
+"اكتب اسم المنتج أو الماركة ويطلعلك مسمى اللوحة. شغال من غير نت.": "Type a product or brand to get the sign name. Works offline.",
+"بص على أغلب المنتجات في الباي، مش منتج واحد. المقاس بييجي من نوع رفوف الصيدلية. الجندولة بتاخد مسمى قسم الرف اللي هي في طرفه.": "Look at most products in the bay, not one. The size comes from the pharmacy shelf type. A gondola takes the section of the shelf it ends.",
+"كل المسميات": "All signs"
 }
