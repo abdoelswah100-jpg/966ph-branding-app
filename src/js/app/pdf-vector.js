@@ -59,8 +59,8 @@ function pvDoc(ttl){const D={sh:[],pages:[],imgs:[],icache:new Map(),gs:new Map(
   const kids=[];
   for(const p of D.pages){const pn=nid(),cn=nid();kids.push(pn);
    const xo='<< '+[...p.xo].map(n=>`/${n} ${iref[+n.slice(1)]} 0 R`).join(' ')+' >>';
-   put(pn,`<< /Type /Page /Parent ${pgs} 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font ${fdict} /XObject ${xo} /ExtGState ${gsd} /Shading << ${D.sh.join(' ')} >> >> /Contents ${cn} 0 R >>`);
-   await stream(cn,'<<',E.encode(p.ops));objs[objs.length-1].dict+=' >>'}
+   put(pn,`<< /Type /Page /Parent ${pgs} 0 R /MediaBox [0 0 ${D.a5?'419.53 595.28':'595.28 841.89'}] /Resources << /Font ${fdict} /XObject ${xo} /ExtGState ${gsd} /Shading << ${D.sh.join(' ')} >> >> /Contents ${cn} 0 R >>`);
+   await stream(cn,'<<',E.encode(D.a5?'q 0.70476 0 0 0.70706 0 0 cm\n'+p.ops+'\nQ':p.ops));objs[objs.length-1].dict+=' >>'}
   put(cat,`<< /Type /Catalog /Pages ${pgs} 0 R >>`);put(pgs,`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`);
   const u16=s=>'<FEFF'+[...String(s||'')].map(ch=>{const c=ch.codePointAt(0);const h=x=>x.toString(16).padStart(4,'0');if(c<0x10000)return h(c);const v=c-0x10000;return h(0xD800+(v>>10))+h(0xDC00+(v&1023))}).join('')+'>';
   put(info,`<< /Title ${u16(D.ttl)} /Producer ${u16('966Ph Branding '+(typeof VER!='undefined'?VER:''))} >>`);
@@ -204,6 +204,6 @@ async function pvRaster(src,ttl){PV.last='raster';const L=await pdfLayout(src,tt
 buildPdf=async function(src,ttl){
  try{await pvInit()}catch(e){console.warn('vector PDF off:',e);return pvRaster(src,ttl)}
  const H=document.documentElement;H.classList.add('pvon');let L=null;
- try{L=await pdfLayout(src,ttl);const D=pvDoc(ttl||(typeof pdfTitle=='function'?pdfTitle():''));for(const pg of L.pages)await pvPage(pg,D);PV.last='vector';return await D.out()}
+ try{L=await pdfLayout(src,ttl);const D=pvDoc(ttl||(typeof pdfTitle=='function'?pdfTitle():''));D.a5=!!(src&&src.dataset&&src.dataset.a5);for(const pg of L.pages)await pvPage(pg,D);PV.last='vector';return await D.out()}
  catch(e){console.error('vector PDF failed, using picture PDF',e);if(L){L.host.remove();L=null}H.classList.remove('pvon');return pvRaster(src,ttl)}
  finally{if(L)L.host.remove();H.classList.remove('pvon')}};
