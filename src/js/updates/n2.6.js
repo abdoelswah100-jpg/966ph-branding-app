@@ -70,7 +70,7 @@ function chkList(){const o=[],add=(g,t,go,x)=>o.push({g,t,go,x});
  rlShort().forEach(x=>add('الرولات','رول '+x.s+': المحتاج '+x.need+' م والمخزن '+x.st+' م — ناقص '+x.miss+' م','wh'));
  if(capStock()<0)add('المخزن',CPNM+' رصيده سالب','wh');
  DB.ph.forEach(p=>{const L=PL(p);
-  ckRows(p).forEach(x=>{if((+x.r.x||0)>(+x.r.r||0))add('متنفذ أكتر من المستلم',L+' · '+x.t.n+' · '+x.t.z(x.r,p.sh)+' (متنفذ '+x.r.x+' / مستلم '+(+x.r.r||0)+')',p.id)});
+  ckRows(p).forEach(x=>{if((+x.r.x||0)>(+x.r.r||0)&&!(x.t.id=='ab'&&(stD(x.r.stt)=='تركيب فقط'||isNl84(x.r)))&&!mv89(x.r)&&!pf85(x.r))add('متنفذ أكتر من المستلم',L+' · '+x.t.n+' · '+x.t.z(x.r,p.sh)+' (متنفذ '+x.r.x+' / مستلم '+(+x.r.r||0)+')',p.id)});
   if(p.st!='مكتملة'){const t=tkProg(p,'x');if(t.n&&t.d>=t.n)add('كل البنود اتنفذت ولسه مش مكتملة',L+' · '+p.st,p.id)}
   if(p.st=='مكتملة'&&whPlan(p).some(x=>x.dl))add('فائض ما اترحّلش للمخزن',L,p.id);
   try{if(alerts(p).length)add('تنبيهات في البنود',L+' · '+alerts(p).length+' تنبيه',p.id)}catch(e){}
@@ -81,7 +81,7 @@ function chkList(){const o=[],add=(g,t,go,x)=>o.push({g,t,go,x});
 const chkN=()=>{try{return chkList().length}catch(e){return 0}};
 function chkHtml(){const L=chkList(),G={};L.forEach(x=>(G[x.g]=G[x.g]||[]).push(x));const H=HOLDL().length;
  let h=`<div class="wcard"><h2>🔍 فحص البيانات</h2><p class="sub">${L.length?L.length+' حاجة محتاجة مراجعة. دوس على أي سطر يوديك مكانه.':'✅ كله تمام — مفيش حاجة محتاجة مراجعة.'}${H?' · ⏸ '+H+' صيدلية تحت الانتظار (مش محسوبين)':''}</p></div>`;
- Object.keys(G).forEach(g=>{h+=`<details class="wcard" data-id="ck_${g}"${V.op['ck_'+g]!==false?' open':''}><summary><b>${esc(g)}</b><i>${G[g].length}</i></summary>${G[g].map(x=>`<div class="rw"><span>${esc(x.t)}</span><div class="bt"><button ${x.go=='wh'?'data-mgo="wh"':'data-go="'+x.go+'"'}>افتح ›</button></div></div>`).join('')}</details>`});return h}
+ Object.keys(G).forEach(g=>{h+=`<details class="wcard" data-id="ck_${g}"${V.op['ck_'+g]!==false?' open':''}><summary><b>${esc(g)}</b><i>${G[g].length}</i></summary>${G[g].map(function R(x){return x.sub?`<details class="ck91"><summary>${esc(x.t)}</summary>${x.sub.map(R).join('')}</details>`:`<div class="rw"><span>${esc(x.t)}</span><div class="bt"><button ${x.go=='wh'||x.go=='cust'?'data-mgo="'+x.go+'"':'data-go="'+x.go+'"'}>افتح ›</button></div></div>`}).join('')}</details>`});return h}
 // ---- 6) car load list
 const addD=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
 function ldPh(d){return DB.ph.filter(p=>p.st!='مكتملة'&&p.ds&&p.de&&p.ds<=d&&d<=p.de).sort(pSort)}
