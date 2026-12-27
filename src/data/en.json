@@ -2879,5 +2879,18 @@
 "صيدليات الصيانة في تاب": "the maintenance pharmacies are in the tab",
 "القطعة": "Piece",
 "كل القطع اتسحبت من المخزن للصيدلية دي": "All the pieces were taken from stock for this pharmacy",
-"كل قطع": "All pieces"
+"كل قطع": "All pieces",
+"شكل الواجهة": "Interface look",
+"ناعم (بارز)": "Soft (raised)",
+"الأسبوع اللي فات": "Last week",
+"الأسبوع الجاي": "Next week",
+"مفيش شغل في اليوم ده": "No work on this day",
+"✓ مكتملة": "✓ Completed",
+"أحد": "Sun",
+"اثنين": "Mon",
+"ثلاثاء": "Tue",
+"أربعاء": "Wed",
+"خميس": "Thu",
+"جمعة": "Fri",
+"سبت": "Sat"
 }

@@ -89,7 +89,7 @@ const _prepHtml73=prepHtml;prepHtml=function(){let h=_prepHtml73();h=fold73(h);
 const _px72Html73=px72Html;px72Html=function(mo){return _px72Html73(mo).replace('<div class="wcard"><h3>➕','<div class="wcard px72w"><h3>➕')};
 px72All=function(mo){return DB.ph.filter(p=>p.mo==mo).flatMap(p=>(p.px72||[]).map(e=>Object.assign({p},e)))};
 const _v24Click73=v24Click;v24Click=function(d,b){
- if(d.j73){const el=document.getElementById(d.j73);if(el){const top=el.getBoundingClientRect().top+scrollY-((document.querySelector('.j73')||{}).offsetHeight||0)-80;scrollTo(0,top)}return 1}
+ if(d.j73){const el=document.getElementById(d.j73);if(el){const top=el.getBoundingClientRect().top+scrollY-((document.querySelector('.j73')||{}).offsetHeight||0)-((document.querySelector('header')||{}).offsetHeight||72)-8;scrollTo(0,top)}return 1}
  if(d.f73){V.op[d.f73]=!V.op[d.f73];const y=scrollY;render();scrollTo(0,y);return 1}
  if(d.rl73r){rl73Ret(d.rl73r,false);return 1}
  if(d.rl73w){if(confirm('تسجّل الباقي هالك (مش راجع للمخزن)؟'))rl73Ret(d.rl73w,true);return 1}

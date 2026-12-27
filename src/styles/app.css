@@ -703,7 +703,7 @@ main img,main svg,main video{max-width:100%}
 .f73x{font-size:.8em;padding:2px 8px;margin-top:4px}
 .rl73 .tt{align-items:center;flex-wrap:wrap}
 .j73{width:100%;max-width:calc(100vw - 16px);box-sizing:border-box;min-width:0}
-.j73{top:72px;z-index:19}
+.j73{top:var(--hh100,72px)!important;z-index:1}
 .f73,.ppr,.eg72{max-width:100%;box-sizing:border-box;min-width:0}.f73{overflow:hidden}
 .mt-rl{background:#C2185B;color:#fff}button.f73{width:100%;text-align:start;background:transparent;color:inherit;font:inherit}
 /* 0.7.6 */
@@ -823,3 +823,52 @@ header .hmb.on96{outline:2px solid #F5B301;outline-offset:-2px}.hmenu button.on9
 /* 0.9.9 narrow screens (300 px, English) */
 .wcard.inv80,.wcard.ld78{min-width:0;display:block}.ld78 .sc{overflow-x:auto;max-width:100%}.inv80 .sc{overflow-x:auto;max-width:100%}.inv80>*{min-width:0}
 @media(max-width:330px){.ttot b{min-width:0;overflow-wrap:anywhere}.ttot{flex-wrap:wrap}main .wcard{min-width:0;max-width:100%}main .wcard:has(>.stb){grid-template-columns:minmax(0,1fr)}.inv80 table{font-size:12px}.inv80 th,.inv80 td{padding-inline:4px}.hcard .hc-row{min-width:0;flex-wrap:wrap}.wcard .stb,.wcard h2,.wcard .sub{min-width:0;overflow-wrap:anywhere}}
+/* ================= 1.0.0 the week on the home screen (both looks) ================= */
+.wk1h{display:flex;align-items:center;gap:10px}.wk1h>div{flex:1}.wk1h>div b{display:block;font-size:18px}.wk1h>div small{color:var(--mu)}.wk1h strong{font-size:40px;line-height:1;font-weight:800}
+.wk1r{display:flex;align-items:center;gap:4px}.wk1a{flex:none;width:30px;min-height:62px;padding:0;justify-content:center;font-size:20px;font-weight:800}
+.wk1t{position:relative;flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--ln);border-radius:18px;padding:5px 0;background:var(--c2)}
+.wk1t button{position:relative;display:grid;justify-items:center;align-content:center;gap:0;border:0;background:none!important;box-shadow:none!important;padding:4px 0;min-height:62px;line-height:1.3;color:var(--tx)}
+.wk1t small{font-size:10.5px;font-weight:700;color:var(--mu)}.wk1t b{font-size:17px}.wk1t .td b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}.wk1t i{display:flex;gap:2px;height:14px;align-items:center;font-style:normal}.wk1t u{width:6px;height:6px;border-radius:9px;background:#C27A00}.wk1t u.ok{background:#1D8A50}.wk1t em{font-style:normal;font-size:10.5px;font-weight:800;background:#C27A00;color:#fff;border-radius:9px;padding:0 5px;line-height:14px}
+.wk1t .puck{position:absolute;top:5px;bottom:5px;width:calc(100% / 7);padding:0 2px}.wk1t .puck::before{content:"";display:block;height:100%;border-radius:14px;background:var(--pb)}html:not([data-ui=soft]) .wk1t button.on{background:var(--pb)!important;border-radius:14px}html:not([data-ui=soft]) .wk1t .on :is(b,small){color:#fff}html:not([data-ui=soft]) .wk1t .puck{display:none}
+.wk1p{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:start;align-items:center;padding:10px 14px;min-height:48px}.wk1p b{font-size:17px}.wk1p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu);font-size:14px}.wk1p em{font-style:normal;font-weight:800;font-size:14px}.wk1p .wk1b{grid-column:1/-1;height:9px;border-radius:9px;background:var(--ln)}.wk1b i{display:block;height:100%;border-radius:9px;background:#C27A00}.wk1e{color:var(--mu)}
+@media(max-width:330px){.wk1t small{font-size:8.5px}.wk1a{width:22px}.wk1t b{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.wk1t .puck{animation:puck100 .22s ease-out}@keyframes puck100{from{transform:scale(.8)}}}
+/* ================= 1.0.0 the soft look: one surface, raised and pressed. Screen only; #rp and .pdfpg keep the report colours ================= */
+:root{--c0:var(--c);--c20:var(--c2);--ln0:var(--ln);--sh0:var(--sh);--tx0:var(--tx);--mu0:var(--mu)}
+@media screen{
+html[data-ui=soft]{--sfc:#E0E6EF;--sd:#A3B1C8;--sl:#FFFFFF;--sln:rgba(18,48,92,.13);--smu:#475267;--sac:#12305C}
+html[data-ui=soft][data-th=dark]{--sfc:#1D2636;--sd:#0B101A;--sl:#33425B;--sln:rgba(255,255,255,.10);--smu:#FFFFFF;--sac:#FFD257}
+}
+@media screen and (prefers-color-scheme:dark){html[data-ui=soft]:not([data-th=light]){--sfc:#1D2636;--sd:#0B101A;--sl:#33425B;--sln:rgba(255,255,255,.10);--smu:#D3DBE8;--sac:#FFD257}}
+@media screen{
+html[data-ui=soft] body{background:var(--sfc)}
+html[data-ui=soft] :is(#app,.cshb,.hmenu,.nmov){--bg:var(--sfc);--c:var(--sfc);--c2:var(--sfc);--ln:var(--sln);--mu:var(--smu);--up:7px 7px 15px var(--sd),-6px -6px 14px var(--sl);--up2:4px 4px 9px var(--sd),-3px -3px 8px var(--sl);--in:inset 4px 4px 9px var(--sd),inset -4px -4px 9px var(--sl);--sh:var(--up2);--sh-lg:var(--up);--rad:20px;--rad-sm:14px}
+/* header and bottom bar */
+html[data-ui=soft] #app>header{border-radius:0 0 24px 24px;box-shadow:0 8px 18px var(--sd)}
+html[data-ui=soft] .bnav{background:var(--sfc);border-radius:24px 24px 0 0;box-shadow:0 -7px 18px var(--sd),inset 0 2px 0 var(--sl)}
+html[data-ui=soft] .bnav button,html[data-ui=soft] .bnav button.t-rev,html[data-ui=soft] .bnav button.t-calc{color:var(--smu)}
+html[data-ui=soft] .bnav button.on{color:var(--sac)!important;background:var(--sfc);box-shadow:inset 4px 4px 8px var(--sd),inset -3px -3px 7px var(--sl)}html[data-ui=soft] .bnav button.on::before{display:none}
+/* raised */
+html[data-ui=soft] main :is(.wcard,.pcard,.ph,.ac,.phead,.icard,.mg>summary,details:not(.mg):not(.alr)):where(:not(#rp *)){box-shadow:var(--up);border-radius:22px}
+html[data-ui=soft] main :is(.wcard,.pcard,.phead,details) :is(details:not(.mg):not(.alr),.icard,.wcard,.pcard):where(:not(#rp *)){box-shadow:var(--up2);border-radius:18px}
+html[data-ui=soft] main :is(.whc,.bsec,.usr,.xrow,.mrow,.g89,.xri,.ilc,.sxw,.kp>div,.woim):where(:not(#rp *)){box-shadow:var(--up2);border-radius:16px}
+html[data-ui=soft] :is(main,.cshb,.nmov) button:where(:not(#rp *):not(table *):not(.rw *):not(.lnk)){box-shadow:var(--up2);border-radius:14px}
+html[data-ui=soft] :is(main,.cshb) button:where(:not(#rp *):not(table *):not(.lnk)):active{box-shadow:var(--in);transform:none}
+html[data-ui=soft] main .rw .s95 button{box-shadow:var(--up2)}
+html[data-ui=soft] main table button{box-shadow:0 2px 4px rgba(10,26,50,.28)}
+/* pressed: fields, tracks, counters, the chosen option */
+html[data-ui=soft] :is(main,.cshb,.nmov) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea):where(:not(#rp *):not(table *)){box-shadow:var(--in);border-radius:14px}
+html[data-ui=soft] main :is(.tb96,.stb,.whst,.fm,.tkh,.k91 div,.ckpi div,.cdls span,.rw>.s95,.wk1t,.wk1b,.ustb,.tkbar):where(:not(#rp *)){box-shadow:var(--in);border-radius:16px}
+html[data-ui=soft] main .tb96{padding:6px}html[data-ui=soft] main .tb96 button{box-shadow:none;background:none}html[data-ui=soft] main .tb96 button.on{background:var(--sfc);color:var(--sac);box-shadow:var(--up2)}
+html[data-ui=soft] main .wk1b{background:var(--sfc)}html[data-ui=soft] .wk1t .puck::before{background:var(--sfc);box-shadow:var(--up2)}html[data-ui=soft] .wk1t .on b{color:var(--sac)}
+/* explicit colours stay explicit */
+html[data-ui=soft] :is(main,.cshb) button:is(.pr,.b-navy,.b-green,.b-violet,.b-blue,.b-amber,.hc-add):where(:not(#rp *):not(table *)){box-shadow:4px 5px 10px var(--sd),-3px -3px 8px var(--sl)}
+html[data-ui=soft] main button.b-soft{background:var(--sfc);color:var(--tx)}
+html[data-ui=soft] main .hcard{background:var(--sfc);color:var(--tx);border:1px solid var(--ln);border-radius:22px;box-shadow:var(--up)}html[data-ui=soft] main .hcard small{color:var(--smu)}html[data-ui=soft] main .hc-ib{background:var(--sfc);color:var(--sac);border-color:var(--ln)}
+html[data-ui=soft] main :is(.alr,.ct>div,.mt>div):where(:not(#rp *)){border-radius:16px;box-shadow:var(--up2)}
+html[data-ui=soft] .hmenu{box-shadow:0 14px 34px var(--sd);border-radius:22px}html[data-ui=soft] .cshb{border-radius:26px 26px 0 0}
+html[data-ui=soft] main .sc:where(:not(#rp *)){border-radius:14px;box-shadow:var(--up2)}
+html[data-ui=soft] main details.pinfo:where(:not(#rp *)){padding:12px 14px}
+html[data-ui=soft] main :is(.whg,.ck91,.pr91>details,.phead .pinfo){box-shadow:none!important;border-radius:0;padding:0}html[data-ui=soft] main .whg>summary{box-shadow:var(--up2);border-radius:16px;padding:12px 14px;background:var(--sfc)}
+html[data-ui=soft] #rp{--c:var(--c0);--c2:var(--c20);--ln:var(--ln0);--sh:var(--sh0);--mu:var(--mu0)}
+}
