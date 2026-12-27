@@ -1,0 +1,144 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install packages
+        run: npm install --no-audit --no-fund --legacy-peer-deps --loglevel=error 2>&1 | tee npm-install.log; test ${PIPESTATUS[0]} -eq 0
+        shell: bash
+
+      - name: Download Cairo font
+        run: |
+          mkdir -p www/fonts
+          curl -fsSL -o www/fonts/Cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" || echo "Cairo font download failed, device font will be used"
+
+      - name: Trial app identity (any branch except main)
+        if: github.ref_name != 'main'
+        run: |
+          node -e "const f='capacitor.config.json',c=require('./'+f);c.appId+='.test';c.appName='966Ph تجريبي';require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          sed -i '0,/<head>/s##<head><script>window.T966=1</script>#' www/index.html
+          test "$(grep -o 'window.T966=1' www/index.html | wc -l)" = "1"
+          cat capacitor.config.json
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Google Drive sign-in (DriveAuth plugin)
+        run: |
+          J=android/app/src/main/java/com/motors966/phbranding
+          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java android-src/ShareInPlugin.java $J/
+          cat > $J/MainActivity.java <<'JEOF'
+          package com.motors966.phbranding;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(DriveAuthPlugin.class);
+                  registerPlugin(PdfToolsPlugin.class);
+                  registerPlugin(VisitLocPlugin.class);
+                  registerPlugin(ShareInPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          JEOF
+          sed -i 's/^          //' $J/MainActivity.java
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.android.gms:play-services-auth:21.2.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"/' android/app/build.gradle
+          cat $J/MainActivity.java
+          X=android/app/src/main/res/xml/file_paths.xml; cat $X || true
+          grep -q "cache-path" $X || sed -i 's#</paths>#    <cache-path name="cache966" path="." />\n</paths>#' $X
+          cat $X; grep -n "fileprovider" android/app/src/main/AndroidManifest.xml
+          grep -n "play-services-auth" android/app/build.gradle
+
+      - name: Icons and splash screens
+        run: |
+          BG="#0A1F7A"; if [ "${{ github.ref_name }}" != "main" ]; then BG="#F28C05"; fi
+          npx @capacitor/assets generate --android --iconBackgroundColor "$BG" --iconBackgroundColorDark "$BG" --splashBackgroundColor "#061233" --splashBackgroundColorDark "#061233"
+
+      - name: Version, permissions and storage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VN=$(node -p "require('./package.json').appVersion")
+          VC=$(node -p "require('./package.json').versionCode")
+          if [ "${{ github.ref_name }}" != "main" ]; then VN="$VN-test.${{ github.run_number }}"; fi
+          TAG="$VN"; if gh release view "$VN" >/dev/null 2>&1; then TAG="$VN-r$VC"; fi
+          echo "TAG=$TAG" >> $GITHUB_ENV
+          echo "VN=$VN" >> $GITHUB_ENV
+          sed -i -E "s/versionCode [0-9]+/versionCode $VC/; s/versionName \"[^\"]*\"/versionName \"$VN\"/" android/app/build.gradle
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.USE_BIOMETRIC" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.FLASHLIGHT" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />#' $M
+          sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' $M
+          sed -i 's#</application>#    <service android:name=".VisitLocService" android:exported="false" android:foregroundServiceType="location" />\n    </application>#' $M
+          grep -n "VisitLocService" $M
+          python3 -c "import sys;m=sys.argv[1];s=open(m).read();f=open('android-src/sharein-filters.xml').read();i=s.index('</activity>');open(m,'w').write(s[:i]+f+'        '+s[i:])" $M
+          grep -n "launchMode\|intent.action" $M
+          grep -n "permission\|requestLegacy" $M
+
+      - name: Sync web app
+        run: npx cap sync android
+
+      - name: Build release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Sign APK
+        env:
+          KS_PASS_SECRET: ${{ secrets.KS_PASS }}
+          KS_B64_SECRET: ${{ secrets.KS_B64 }}
+        run: |
+          # the signing key lives only in GitHub Secrets (KS_B64, KS_PASS)
+          if [ -z "$KS_B64_SECRET" ] || [ -z "$KS_PASS_SECRET" ]; then echo "::error::KS_B64 / KS_PASS are missing in GitHub Secrets"; exit 1; fi
+          KS="$RUNNER_TEMP/release.jks"; printf '%s' "$KS_B64_SECRET" | tr -d '[:space:]' | base64 -d > "$KS"; KS_PASS="$(printf '%s' "$KS_PASS_SECRET" | tr -d '[:space:]')"
+          echo "signing key source: secrets"
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks "$KS" --ks-key-alias 966ph --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --out "966Ph-Branding-$VN.apk" aligned.apk
+          $BT/apksigner verify --print-certs "966Ph-Branding-$VN.apk" | head -3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 966Ph-Branding-${{ env.VN }}
+          path: 966Ph-Branding-${{ env.VN }}.apk
+
+      - name: Upload log on failure
+        if: failure()
+        run: |
+          cat npm-install.log > build-debug.txt 2>/dev/null || true
+          ls -la >> build-debug.txt
+          gh release delete debug-log -y --cleanup-tag 2>/dev/null || true
+          gh release create debug-log build-debug.txt --title "debug log" --notes "build failure log" --prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: 966Ph Branding ${{ env.VN }}
+          files: 966Ph-Branding-${{ env.VN }}.apk
+          prerelease: ${{ github.ref_name != 'main' }}

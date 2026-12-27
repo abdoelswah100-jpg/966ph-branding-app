@@ -1,0 +1,14 @@
+node_modules/
+android/
+www/fonts/
+*.apk
+dist/
+tests/fixtures/
+tests/s*/
+__pycache__/
+.pw/
+src/data/cdocs.json
+*.jks.b64
+keystore/
+*.jks
+*.keystore
