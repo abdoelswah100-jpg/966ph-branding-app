@@ -39,7 +39,7 @@ const _gdMerge94=gdMerge;gdMerge=function(q,why){if(!q||!Array.isArray(q.ph))thr
   sySave94()}
  res.hold94=hold.length;delete DB.sb94;delete DB.did94;return res};
 const _gdApply94=gdApply;gdApply=async function(q,mode,why){await syLoad94;const rep=mode=='replace'||!DB.ph.length,sb=q.sb94,did=q.did94;if(rep){delete q.sb94;delete q.did94}const r=await _gdApply94.apply(this,arguments);
- if(rep&&did!=did94){SY94.base={};DB.ph.forEach(p=>SY94.base[p.id]=p.modAt||BASE);SY94.pend=[];sySave94()}
+ if(rep&&did!=did94){SY94.base={};DB.ph.forEach(p=>SY94.base[p.id]=p.modAt||BASE);SY94.pend=[];delete SY94.wf;delete SY94.wbad;sySave94()}
  const n=!rep&&SY94.log[0]&&Date.now()-new Date(SY94.log[0].at)<4000?SY94.log[0].hold.length:0;return r+(n?' · ⚠ '+n+' مستنية قرارك':'')};
 // the decision: the chosen version becomes the newest one, and the other device takes it at its next sync
 function pick94(lid,w){const i=SY94.pend.findIndex(x=>String(x.lid)==String(lid)),o=SY94.pend[i];if(!o)return;let j=DB.ph.findIndex(p=>p.id==o.lid),A=DB.ph;if(j<0&&typeof HID!='undefined'){A=HID;j=HID.findIndex(p=>p.id==o.lid)}if(j<0){SY94.pend.splice(i,1);sySave94();return render()}

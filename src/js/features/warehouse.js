@@ -228,7 +228,8 @@ const RCS={rcv:'استلام من الطباعة',xs:'مش مطلوب → الم
 function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function RQ(){return DB.rcvq=DB.rcvq||[]}
 function rcvRows(p){const L=[];Object.keys(p.rows||{}).forEach(tid=>{const a=p.rows[tid];if(Array.isArray(a))a.forEach(r=>{if(r&&typeof r=='object')L.push([tid,r])})});return L}
-function rcvIds(p){const u=new Set();rcvRows(p).forEach(([,r])=>{if(!r._i||u.has(r._i))r._i=rid();u.add(r._i)})}
+// 0.9.7: an old row without an id gets the same id on every device (from its content), so two devices never look different because of it
+function rcvIds(p){const u=new Set();rcvRows(p).forEach(([tid,r])=>{if(!r._i||u.has(r._i)){const o=Object.assign({},r);delete o._i;const h=fullHash([p.no,p.mo,p.modAt||'',tid,syncN(o)]);let n=0;do r._i='d'+h+(n?'-'+n:'');while(u.has(r._i)&&++n)}u.add(r._i)})}
 function migRCV(p){if(p.m20)return;p.rcv=p.rcv||[];rcvIds(p);rcvRows(p).forEach(([tid,r])=>{[['',r.r],['R',r.rpR],['L',r.rpL]].forEach(([sd,v])=>{v=+v||0;if(v>0)p.rcv.push({id:rid(),dt:p.ckd||'',at:'',tid,rid:r._i,sd,n:v,src:'old'})})});p.m20=1}
 const tOf=(p,tid)=>T.find(x=>x.id==tid)||TY(p).find(x=>x.id==tid);
 function rcvZ(p,tid,r,sd){const t=tOf(p,tid);if(!t)return tid;let z='';try{z=t.z(r,p.sh)}catch(e){}return t.n+': '+z+(sd?' · Side Acrylic Pocket '+(sd=='R'?'يمين':'يسار'):'')}

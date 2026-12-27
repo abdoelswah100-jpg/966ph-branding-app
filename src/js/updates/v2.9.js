@@ -15,8 +15,10 @@ const gdMb=n=>n>0?(n/1048576<0.1?'<0.1':(n/1048576).toFixed(1))+' MB':'';
 // ---- section stamps: which store changed last (for the merge)
 const SECK=()=>UST;let SECH=null,SECT=0;
 function secHash(v){const t=JSON.stringify(v===undefined?null:v);let h=0;for(let i=0;i<t.length;i+=7)h=(h*31+t.charCodeAt(i))|0;return t.length+':'+h}
+// 0.9.7: secHash reads one letter of every 7, so a one digit change could stay on one device; fullHash reads all. Old stored values are converted without a new stamp
+function fullHash(v){const t=JSON.stringify(v===undefined?null:v);let h=0,g=7;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h=(h*31+c)|0;g=(g*33^c)|0}return 'f'+t.length+':'+h+':'+g}
 function secStamp(){if(!DB)return;const id=STO||'';if(!SECH){try{SECH=JSON.parse(localStorage.getItem('gdsh')||'{}')||{}}catch(e){SECH={}}}const at=DB.cfg.sat=DB.cfg.sat||{};let ch=0;
- SECK().forEach(k=>{const h=secHash(DB[k]),key=id+'.'+k;if(SECH[key]!==undefined&&SECH[key]!==h){at[k]=nowIso();ch=1}SECH[key]=h});try{localStorage.setItem('gdsh',JSON.stringify(SECH))}catch(e){}return ch}
+ SECK().forEach(k=>{const h=fullHash(DB[k]),key=id+'.'+k,o=SECH[key];if(o!==undefined&&o!==h&&!(o[0]!='f'&&o===secHash(DB[k]))){at[k]=nowIso();ch=1}SECH[key]=h});try{localStorage.setItem('gdsh',JSON.stringify(SECH))}catch(e){}return ch}
 function secLater(){clearTimeout(SECT);SECT=setTimeout(secStamp,1500)}
 // ---- what goes up
 function gdDay(){secStamp();const o=dbOut();return Object.assign({},o,{ver:VER,at:nowIso(),device:DB.cfg.dev||(CAPN()?'موبايل':'لاب توب'),cfg:Object.assign({},o.cfg,{ue:0})})}
