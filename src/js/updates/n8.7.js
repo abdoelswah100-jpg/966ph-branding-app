@@ -17,6 +17,6 @@ if(typeof FPX!='undefined'&&!FPX.includes('rlx'))FPX.push('rlx');
 rl37Sync=function(p){if(!p||!p.rows)return 0;let n=0;(p.rows.fh||[]).forEach(r=>{const old=rsh(r,p.sh)==2;const v=old?0:r.rlx=='نعم'?1:r.rlx=='لا'?0:(rlSec37(p,r.sec)?1:0);if((r.rlm?1:0)!==v){if(v)r.rlm=1;else delete r.rlm;n++}});return n};
 
 // ---------- (3) «لم تبدأ» → «جاري» on the start day ----------
-function st87Auto(){let n=0;const td=TD();(DB.ph||[]).forEach(p=>{if(p&&p.st==ST[0]&&/^\d{4}-\d{2}-\d{2}$/.test(p.ds||'')&&p.ds<=td){p.st=ST[1];p.st87=td;p.modAt=nowIso();n++}});return n}
+function st87Auto(){let n=0;const td=TD();(DB.ph||[]).forEach(p=>{if(p&&p.st==ST[0]&&/^\d{4}-\d{2}-\d{2}$/.test(p.ds||'')&&p.ds<=td){p.st=ST[1];p.st87=td;n++}});return n}
 
 const _render087=render0;render0=function(){try{saw87Cfg();let n=st87Auto();(DB.ph||[]).forEach(p=>{if(p&&p.rows&&(p.rows.fh||[]).some(r=>r.rlx))n+=rl37Sync(p)});if(n)sv()}catch(e){console.warn('n87',e)}return _render087.apply(this,arguments)};

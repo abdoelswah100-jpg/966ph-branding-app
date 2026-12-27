@@ -276,7 +276,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  else if(d.sync){V.v='sync';render()}
  else if(d.oldm){document.querySelectorAll('#hl details').forEach(x=>x.open=true);const h=document.querySelector('#hl');if(h&&h.scrollIntoView)h.scrollIntoView()}
  else if(b.id=='syex'){sav(syncName(),JSON.stringify(syncPayload()),'application/json').then(ok=>{if(ok){DB.cfg.lx=nowIso();sv();render()}})}
- else if(d.snr){const x=snaps()[+d.snr];if(x&&confirm('استرجاع النسخة المحفوظة بتاريخ '+fd(x.at)+' ('+x.why+')؟ ستستبدل البيانات الحالية.')){snap('قبل الاسترجاع');DB=JSON.parse(x.db);norm();sv();V={v:V.v=='bk'?'bk':'sync',op:{},dr:{},q:V.q};render();toastT('✓ تم الاسترجاع')}}
+ else if(d.snr){snr94(+d.snr)}
  else if(d.cfk){const[i,m]=d.cfk.split(':'),c=V.sy.conf[+i];if(!c)return;if(m=='m'){c.l.modAt=nowIso()}else if(m=='i'){c.z.id=c.l.id;DB.ph[DB.ph.indexOf(c.l)]=c.z}else{const z=c.z;z.id=Date.now()+(+i);z.name=(z.name?z.name+' ':'')+'(نسخة واردة)';z.modAt=nowIso();DB.ph.push(z)}V.sy.conf.splice(+i,1);sv();render()}
  else if(d.sm){V.sm=d.sm;render()}
  else if(d.am){V.am=d.am;if(d.am=='ph'&&!V.sm)V.sm='print';render()}
@@ -331,7 +331,7 @@ document.addEventListener('change',e=>{const x=e.target;
  else if(x.id=='cds'){curP().ds=x.value;sv()}
  else if(x.id=='cde'){curP().de=x.value;sv()}
  else if(x.id=='chs'){curP().sh=+x.value;V.dr={};V.ed=null;sv();render()}
- else if(x.id=='rst'){const f=x.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const q=JSON.parse(rd.result);if(!q||!Array.isArray(q.ph))throw 0;if(!confirm('سيتم استبدال كل البيانات الحالية ('+DB.ph.length+' صيدلية) بالنسخة ('+q.ph.length+' صيدلية'+(q.ver?' · من إصدار '+q.ver:'')+(q.at?' · بتاريخ '+fd(q.at):'')+'). متابعة؟'))return;delete q.ver;delete q.at;snap('قبل استعادة نسخة احتياطية');const EXR={imgs:q._imgs,files:q._files,photos:q._photos};delete q._imgs;delete q._files;delete q._photos;DB=q;norm();restoreExtras(EXR);V={v:'home',op:{},dr:{},q:{t:'',st:'',mo:''}};sv();render();alert('تمت الاستعادة')}catch(e){alert('ملف نسخة احتياطية غير صالح')}};rd.readAsText(f)}
+ else if(x.id=='rst'){const f=x.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const q=JSON.parse(rd.result);if(!q||!Array.isArray(q.ph))throw 0;rst94(q)}catch(e){alert('ملف نسخة احتياطية غير صالح')}};rd.readAsText(f)}
  else if(x.id=='imp'){const f=x.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const q=JSON.parse(rd.result);if(q&&q.kind==SKIND){doSync(q);return}if(q&&q.kind=='966-warehouse'){whImpOpen(q,f.name);return}if(q&&q.kind=='966-receive'){rcvImpOpen(q,f.name);return}if(q&&q.kind=='966-places'){plcImpOpen(q);return}if(q&&q.kind=='966-hold'){holdImp(q);return}if(q&&q.kind=='966-ph-undo'){phUndoFile(q);return}if(q&&Array.isArray(q.ph)){phImpGo(q,f.name);return}if(!q||!q.rows)throw 0;mig(q);const i=impIdx(q);if(i>=0){if(!confirm('يوجد صيدلية بنفس الرقم والشهر. استبدالها؟'+impNewer(q)))return;q.id=DB.ph[i].id;DB.ph[i]=q}else{q.id=Date.now();DB.ph.push(q)}sv();render()}catch(e){alert('ملف غير صالح')}};rd.readAsText(f)}
  else if(x.dataset.k){if(x.dataset.k=='sec'&&(x.dataset.t=='wh'||x.dataset.t=='fh'))delete V.dr[x.dataset.t].nm;V.dr[x.dataset.t][x.dataset.k]=x.value;if(x.tagName=='SELECT')render()}});
 document.addEventListener('input',e=>{const x=e.target;

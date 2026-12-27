@@ -29,7 +29,7 @@ capSettle=function(skip){if(uStoreRO())return;let st=Math.floor(capStock());if(s
 const _abSttO30=abSttO;abSttO=function(r){if(r&&r.it==NAIL)return [ABMK,ABIO];return _abSttO30.apply(this,arguments)};
 // report notes: the shelf-type warnings go, the rest becomes a private pharmacy note (never printed)
 function rnFix30(){const A=DB.ph.concat(typeof HID!='undefined'&&HIDDB===DB?HID:[]);let n=0;A.forEach(p=>{if(p.m30||!p.rn||!/نوع الرفوف/.test(p.rn)){p.m30=1;return}
- const keep=String(p.rn).split(/\s+·\s+/).filter(s=>s.trim()&&!/نوع الرفوف/.test(s));if(keep.length)p.pnt=[p.pnt,keep.join(' · ')].filter(Boolean).join('\n');p.rn='';p.m30=1;p.modAt=nowIso();n++});if(n)sv()}
+ const keep=String(p.rn).split(/\s+·\s+/).filter(s=>s.trim()&&!/نوع الرفوف/.test(s));if(keep.length)p.pnt=[p.pnt,keep.join(' · ')].filter(Boolean).join('\n');p.rn='';p.m30=1;n++});if(n)sv()}
 try{if(DB&&DB.ph)rnFix30()}catch(e){console.warn(e)}
 const _render030=render0;render0=function(){const r=_render030.apply(this,arguments);try{if(DB&&DB.ph&&DB.ph.some(p=>!p.m30))rnFix30();if(V.v=='ph'){const p=curP(),t=document.getElementById('trans');if(p&&t&&!document.getElementById('pnt30')){const l=t.closest('label')||t;
  l.insertAdjacentHTML('afterend',`<label>📝 ملاحظات خاصة (ليك إنت — مش بتظهر في أي تقرير)<textarea id="pnt30" rows="3">${esc(p.pnt||'')}</textarea></label>${capPcs(p,'saf','q')||capN(p,'q')?`<label>${CPNM}: منهم «تركيب فقط» (الصيدلية وفّرتهم)<input id="cio30" type="number" inputmode="numeric" min="0" value="${capIO(p)||''}" placeholder="0"></label><small class="hint">الباقي «تصنيع وتركيب». اللي تركيب فقط ما بيتخصمش من المخزن.</small>`:''}`)}}}catch(e){console.warn(e)}return r};

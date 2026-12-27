@@ -828,7 +828,7 @@
 "اعرض المسميات اللي ملهاش صورة بس": "Show only names without an image",
 "لا توجد صورة": "No image",
 "إضافة صورة": "Add image",
-"تغيير": "Change",
+"تغيير": "changes",
 "مراجعة الصور": "Review images",
 "صورة": "images",
 "راجع المسمى تحت كل صورة": "Check the name under each image",
@@ -1965,5 +1965,10 @@
 "ملف المستندات": "Documents file",
 "⚠ مش على الجهاز ده": "⚠ Not on this device",
 "إضافة الملف": "Add the file",
-"✓ احفظ المحدد": "✓ Save selected"
+"✓ احفظ المحدد": "✓ Save selected",
+"من الجهاز التاني": "From the other device",
+"✕ تجاهل الكل": "✕ Ignore all",
+"كمّل ورجّع القديم": "Continue with the older data",
+"إلغاء (سيب بياناتي)": "Cancel (keep my data)",
+"🧻 رولات متخصمة على شغل متنفذ": "🧻 Rolls deducted for work already done"
 }

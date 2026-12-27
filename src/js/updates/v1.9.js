@@ -30,7 +30,7 @@ function rimPlan(q){const P=[];(q.ph||[]).forEach(z=>{const p=rimPh(z),o={z,p,ok
    if(!p){const t=T.find(x=>x.id==tid);let s='';try{s=t?t.n+': '+t.z(y,+z.sh||0):tid}catch(e){s=tid}o.wait.push({s,n});return}
    const t=tOf(p,tid);if(!t){o.xs.push({s:tid,n});return}
    if(rcvPut(C,t,y,TD()))o.ok.push({s:rcvZ(p,tid,y,''),n});else o.xs.push({s:rcvZ(p,tid,y,''),n})}));
-  if(C)rcvRows(C).forEach(([tid,r])=>{if(r.cx)return;const t=tOf(C,tid);if(!t||(t.id=='eg'&&egAO(r,C.sh)))return;const q2=qn(r),v=+r.r||0;
+  if(C)rcvRows(C).forEach(([tid,r])=>{if(r.cx)return;const t=tOf(C,tid);if(!t||(t.id=='eg'&&egAO(r,C.sh)))return;if(abIO(t,r)||(t.id=='ab'&&isNl84(r))||pf85(r)||mv89(r))return;const q2=qn(r),v=+r.r||0;
    if(v<q2)o.short.push({s:rcvZ(C,tid,r,''),n:wq(q2-v),of:q2});else if(v>q2)o.over.push({s:rcvZ(C,tid,r,''),n:wq(v-q2)})});
   P.push(o)});return P}
 function rcvImpOpen(q,fn){if(!q||!Array.isArray(q.ph)||!q.ph.length)return alert('ملف الاستلام مفيهوش صيدليات');
