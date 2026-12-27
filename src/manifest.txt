@@ -106,6 +106,7 @@ js/updates/n9.4.js
 js/updates/n9.5.js
 js/updates/n9.6.js
 js/updates/n9.7.js
+js/updates/n9.8.js
 js/app/extras-v1.5.js
 js/app/users.js
 js/app/pdf-and-start.js
