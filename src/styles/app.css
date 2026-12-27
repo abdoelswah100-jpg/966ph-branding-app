@@ -820,3 +820,6 @@ header .hmb.on96{outline:2px solid #F5B301;outline-offset:-2px}.hmenu button.on9
 .i98{border-top:1px solid var(--ln,#d9e0ea);padding:10px 0}.i98.off{opacity:.55}.i98.wr{border-inline-start:4px solid #d97706;padding-inline-start:8px}
 .h98{display:flex;gap:8px;align-items:flex-start}.h98>div{flex:1;min-width:0;overflow-wrap:anywhere}.h98>div>b,.h98>div>span,.h98>div>small,.un98>*{display:block}.c98{flex:none;font-size:20px;padding:4px 10px}
 .i98 label{display:block;margin-top:6px}.i98 select,.i98 input{width:100%;box-sizing:border-box}.q98{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+/* 0.9.9 narrow screens (300 px, English) */
+.wcard.inv80,.wcard.ld78{min-width:0;display:block}.ld78 .sc{overflow-x:auto;max-width:100%}.inv80 .sc{overflow-x:auto;max-width:100%}.inv80>*{min-width:0}
+@media(max-width:330px){.ttot b{min-width:0;overflow-wrap:anywhere}.ttot{flex-wrap:wrap}main .wcard{min-width:0;max-width:100%}main .wcard:has(>.stb){grid-template-columns:minmax(0,1fr)}.inv80 table{font-size:12px}.inv80 th,.inv80 td{padding-inline:4px}.hcard .hc-row{min-width:0;flex-wrap:wrap}.wcard .stb,.wcard h2,.wcard .sub{min-width:0;overflow-wrap:anywhere}}
