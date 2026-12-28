@@ -116,7 +116,8 @@ function pvRuns(s){const ch=[];for(let i=0;i<s.length;){const c=s.codePointAt(i)
  // runs of one script; every punctuation mark is its own piece, so the browser's own bidi placement (57×11.5, (الرياض)) is kept exactly
  const out=[];for(const c of ch){if(c.k=='S')continue;const l=out[out.length-1];if(l&&l.k==c.k&&c.k!='N'&&l.c[l.c.length-1].j==c.i)l.c.push(c);else out.push({k:c.k,c:[c]})}
  return{ch,runs:out}}
-function pvDirOf(ch,idx,par){const s=k=>k=='A'?'rtl':k=='L'?'ltr':null;let a=null,b=null;for(let i=idx-1;i>=0&&!a;i--)a=s(ch[i].k);for(let i=idx+1;i<ch.length&&!b;i++)b=s(ch[i].k);return a&&a==b?a:par}
+function pvDirOf(ch,idx,par){const s=x=>x.k=='A'?'rtl':x.k=='L'&&!(x.c>47&&x.c<58)?'ltr':null; // 1.0.2: digits have no direction of their own: «أكتوبر (10) — 5 عمل»
+ let a=null,b=null;for(let i=idx-1;i>=0&&!a;i--)a=s(ch[i]);for(let i=idx+1;i<ch.length&&!b;i++)b=s(ch[i]);return a&&a==b?a:par}
 async function pvText(node,cs,alpha,B,P,D){
  let s=node.data;if(!s||!/\S/.test(s))return;const tt=cs.textTransform;const S=tt=='uppercase'?s.toUpperCase():tt=='lowercase'?s.toLowerCase():s;if(S.length!=s.length)return pvText0(node,s,cs,alpha,B,P,D);return pvText0(node,S,cs,alpha,B,P,D)}
 async function pvText0(node,S,cs,alpha,B,P,D){

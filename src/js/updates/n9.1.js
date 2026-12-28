@@ -65,7 +65,7 @@ function sr91Res(){const q=String(V.sq91||'').trim();if(!q)return '<p class="em"
  (H.length?`<div class="wcard"><b>⏸ تحت الانتظار:</b> ${H.map(p=>esc(p.no)).join('، ')}</div>`:'')+
  S('w','📦 المخزن · '+wq(X.reduce((a,x)=>a+(x.unit=='متر'?0:+x.qty||0),0))+' قطعة',X,x=>`<button class="nt91" data-w91="${x.id}"><b>${wq(x.qty)} ${esc(x.unit||'')}</b><span>${esc([x.ty,x.nm,x.sec].filter(Boolean).join(' · '))}<small><bdi dir="ltr">${esc(x.size||'')}</bdi> · ${esc(x.sh>=0?SH[x.sh]:'مشترك')}${x.mat?' · '+esc(x.mat):''}${x.wloc?' · 📍'+esc(x.wloc):''}</small></span></button>`)+
  S('i','📋 بنود الصيدليات · مطلوب '+wq(I.reduce((a,x)=>a+qn(x.r),0)),I,x=>`<button class="nt91" data-go="${x.p.id}"><b>${esc(x.p.no)}</b><span>${esc(x.t.n)} · ${esc(x.z)}<small>مطلوب ${qn(x.r)} · مستلم ${+x.r.r||0} · متنفذ ${+x.r.x||0} · ${esc(x.p.mo||'')} · ${esc(x.p.st||'')}</small></span></button>`)+
- S('m','🔧 سجل الصيانة',G,x=>`<button class="nt91" data-m91="${x.dt}"><b>${esc(x.ph)}</b><span>${esc([x.work,x.ad,x.det].filter(Boolean).join(' · '))}<small>${esc(String(x.dt).split('-').reverse().join('-'))} · ×${esc(x.q)}</small></span></button>`);
+ S('m','🔧 سجل الصيانة',G,x=>`<button class="nt91" data-m91="${x.id}"><b>${esc(x.ph)}</b><span>${esc([x.work,x.ad,x.det].filter(Boolean).join(' · '))}<small>${esc(String(x.dt).split('-').reverse().join('-'))} · ×${esc(x.q)}</small></span></button>`);
  return h||`<p class="em">مفيش نتيجة لـ «${esc(q)}».</p>`}
 const sr91Html=()=>`<div class="wcard"><input class="sf" id="sq91" type="search" placeholder="🔎 رقم صيدلية، صنف، أو مقاس" value="${esc(V.sq91||'')}"><small class="hint">في الصيدليات وبنودها والمخزن وسجل الصيانة. عرض فقط.</small></div><div id="sr91">${sr91Res()}</div>`;
 let SRT91=0;document.addEventListener('input',e=>{if(!e.target||e.target.id!='sq91')return;V.sq91=e.target.value;clearTimeout(SRT91);SRT91=setTimeout(()=>{const r=document.getElementById('sr91');if(r){r.innerHTML=sr91Res();try{trNode(r)}catch(_){}}},180)});
@@ -94,7 +94,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(d.cop91){cop91Go();return}if(d.ok91){ok91();return}
  if(d.al91!=null){document.querySelectorAll('[data-ck91]').forEach(x=>x.checked=d.al91=='1');return}
  if(d.w91){const x=WU().find(y=>String(y.id)==d.w91);if(x)goV({v:'wh',op:{},dr:{},q:V.q,wf:{sh:'',t:[x.ty,x.nm,x.size].filter(Boolean).join(' ')}});return}
- if(d.m91){try{const C=MU();C.cur=mQ(d.m91)}catch(_){}goV({v:'mnt',op:{},dr:{},q:V.q});return}});
+ if(d.m91){try{const C=MU();const x=C.items.find(y=>String(y.id)==d.m91);if(x)C.cur=mQx(x)}catch(_){}goV({v:'mnt',op:{},dr:{},q:V.q});return}});
 document.addEventListener('change',e=>{const x=e.target;if(!x||!x.dataset)return;
  if(x.dataset.mn91!=null){if(uStoreRO())return;const w=WU().find(y=>String(y.id)==x.dataset.mn91);if(!w)return;const v=String(x.value).trim();w.min=v===''?'':Math.max(0,+v||0);w.at=nowIso();sv();tkRe();toastT(v===''?'✓ اتشال الحد':'✓ الحد بقى '+w.min);return}
  if(x.dataset.sg91!=null){const c=document.querySelector('[data-ck91="'+x.dataset.sg91+'"]');if(c)c.checked=true}});

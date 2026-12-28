@@ -900,3 +900,6 @@ main :is(.chip26,.opt,.seg) button{justify-content:center;text-align:center}
 [data-th=dark] .ctab tr.co-next td:nth-child(-n+4):where(:not(.pdfpg *)){background:#1C2F52!important;color:#D3E2FF!important}
 main .mwk button{justify-content:center;text-align:center}
 [data-th=dark] main .mwk button.on{background:var(--pb)!important;color:#fff!important}
+/* 1.0.2 delivered quarter */
+.mlk102{display:flex;flex-direction:column;gap:6px;margin:8px 0}.mlk102.on,.mlk102.ask{padding:10px 12px;border-radius:12px;background:#EAF4EE;color:#14532D}.mlk102.ask{background:#FFF6D6;color:#5A4300}.mlk102 small{font-size:12px;line-height:1.6}.mlk102 .w{color:#A33A00;font-weight:700}.mlk102 .tt{display:flex;gap:8px}.mlk102 .tt button{flex:1}.mlk102 button{justify-content:center;text-align:center}.mlk102 bdi,.mtab td.cdt{white-space:nowrap}
+[data-th=dark] .mlk102.on:where(:not(.pdfpg *)){background:#12281C;color:#BFE8CF}[data-th=dark] .mlk102.ask:where(:not(.pdfpg *)){background:#2A230F;color:#FFE3A8}[data-th=dark] .mlk102 .w:where(:not(.pdfpg *)){color:#FFB385}

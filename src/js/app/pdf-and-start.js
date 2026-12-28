@@ -24,7 +24,7 @@ async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);try{pdf8
   if(PB&&blk.tagName=='H3'&&blk.classList.contains('nqp')){curPh=blk.textContent.replace(/^[▪•\s]+/,'').trim();if(body.children.length)np0()}
   body.appendChild(blk);if(fits())continue;const bh86=blk.offsetHeight;body.removeChild(blk);
   // 0.8.6: a table that fits on a page of its own never splits: it moves whole to the next page (with its heading)
-  if(body.children.length&&bh86<=MAX-8){const c=carry();(c&&c.classList.contains('nqp')?np0:npC)();if(c)body.appendChild(c);body.appendChild(blk);if(fits())continue;body.removeChild(blk)}
+  if(body.children.length&&bh86<=MAX-8&&!blk.dataset.split){const c=carry();(c&&c.classList.contains('nqp')?np0:npC)();if(c)body.appendChild(c);body.appendChild(blk);if(fits())continue;body.removeChild(blk)}
   const tb=blk.tagName=='TABLE'?blk:(blk.children.length==1&&blk.firstElementChild.tagName=='TABLE'?blk.firstElementChild:null);
   if(tb&&tb.tBodies.length){const head=tb.tHead;let rows=[...tb.tBodies].flatMap(b=>[...b.rows]);const hr=!head&&rows[0]&&[...rows[0].cells].every(c=>c.tagName=='TH')?rows[0]:null,n0=hr?1:0;if(hr)rows=rows.slice(1);
    const mk=()=>{const t=tb.cloneNode(false);if(head)t.appendChild(head.cloneNode(true));const bd=document.createElement('tbody');if(hr)bd.appendChild(hr.cloneNode(true));t.appendChild(bd);let el=t;if(blk!==tb){el=blk.cloneNode(false);el.appendChild(t)}return{el,bd}};
@@ -33,7 +33,7 @@ async function pdfLayout(src0,ttl){const src=pdfClone(src0);trNode(src);try{pdf8
     if(cur.bd.rows.length==n0+1&&body.children.length==1)continue;
     cur.bd.removeChild(r);
     // a Side row (d67p2) never starts a page without its Header row
-    let mv=[r];if((r.classList.contains('d67p2')||r.classList.contains('tot'))&&cur.bd.rows.length>n0+1){const pv=cur.bd.rows[cur.bd.rows.length-1];cur.bd.removeChild(pv);mv=[pv,r]}
+    let mv=[r];if((r.classList.contains('d67p2')||r.classList.contains('tot')||(cur.bd.lastElementChild||r).classList.contains('copen'))&&cur.bd.rows.length>n0+1){const pv=cur.bd.rows[cur.bd.rows.length-1];cur.bd.removeChild(pv);mv=[pv,r]}
     if(cur.bd.rows.length<=n0){body.removeChild(cur.el);const c=carry();(c&&c.classList.contains("nqp")?np0:npC)();if(c)body.appendChild(c)}else npC();
     cur=mk();body.appendChild(cur.el);mv.forEach(x=>cur.bd.appendChild(x))}
   }else{if(body.children.length){const c=carry();(c&&c.classList.contains("nqp")?np0:npC)();if(c)body.appendChild(c)}body.appendChild(blk)}}
