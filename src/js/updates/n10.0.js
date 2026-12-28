@@ -14,3 +14,7 @@ const _homeHtml100=homeHtml;homeHtml=function(){let b='';try{b=wk100Html()}catch
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=b.dataset;if(d.wd100){V.wd100=d.wd100;tkRe();return}if(d.ui100){DB.cfg.ui=d.ui100;svq();tkRe()}});
 // the «انتقل لـ» row sits under the header, also when the pharmacy header is tall
 const _render100=render;render=function(){const o=_render100.apply(this,arguments);try{const h=document.querySelector('#app>header');if(h)document.documentElement.style.setProperty('--hh100',h.offsetHeight+'px')}catch(e){}return o};
+// 1.0.1: «تلقائي» on a dark phone gets the same dark colours as «داكن» (before, only a part of them)
+const DM101=window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):null,_cfg101=cfg;
+cfg=function(){const o=_cfg101.apply(this,arguments),t=DB.cfg.th;if(t!='dark'&&t!='light'&&DM101)document.documentElement.setAttribute('data-th',DM101.matches?'dark':'light');return o};
+if(DM101&&DM101.addEventListener)DM101.addEventListener('change',()=>{try{cfg()}catch(e){}});
