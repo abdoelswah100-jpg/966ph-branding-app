@@ -43,7 +43,7 @@ const cDd=iso=>String(iso||'').slice(0,10).split('-').reverse().join('-');
 const cLk=M=>!!(M&&M.dl&&!M.reo);
 const cSig=M=>JSON.stringify((M.items||[]).map(x=>[x.id,x.dt,x.tm,x.desc,x.comp,x.kind,x.amt,x.note,x.car,x.ph,x.ref,x.qt,(x.imgs||[]).length]).concat([M.open,JSON.stringify(M.dep||[])]));
 function cDlStamp(M){if(!M||!M.dl)return '';const ch=M.dl.sig&&cSig(M)!=M.dl.sig;
- return `<div class="cdlv${M.reo?' re':''}"><b>✓ تم التسليم ${cDd(M.dl.at)}</b>${M.reo?`<small>مفتوحة للتعديل${ch?' · اتعدّلت بعد التسليم':''}. لما تخلص اضغط «إعادة التسليم».</small>`:'<small>العهدة دي مقفولة. لو المحاسب طلب تعديل افتحها.</small>'}${M.reo?'':'<button data-cdreo="1">'+ic('edit')+'فتح للتعديل</button>'}</div>`}
+ return `<div class="cdlv${M.reo?' re':''}"><b>✓ تم التسليم ${cDd(M.dl.at)}</b>${M.reo?`<small>مفتوحة للتعديل${ch?' · اتعدّلت بعد التسليم':''}. لما تخلص اضغط «إعادة التسليم».</small>`:'<small>العهدة دي مقفولة. اضغط على أي فاتورة تفتح مرفقها أو تشاركه. لو المحاسب طلب تعديل افتحها.</small>'}${M.reo?'':'<button data-cdreo="1">'+ic('edit')+'فتح للتعديل</button>'}</div>`}
 function cDlBtn(M){if(!M)return '';if(!M.dl)return `<button class="pr cdlb" data-cdl="1">✅ تسليم العهدة</button>`;if(M.reo)return `<button class="pr cdlb" data-cdl="re">✅ إعادة التسليم</button>`;return ''}
 function cDlOpen(re){cShClose();const C=CU(),k=C.cur,M=C.m[k],L=M.items.filter(x=>!x.qt),r=cRem(M),nk=cNext(k),sg=r>C.cfg.min?r:C.cfg.base,np=L.filter(cNp),miss=L.map((x,i)=>({x,i:i+1})).filter(y=>cNp(y.x)&&!(y.x.imgs||[]).length).map(y=>'م '+y.i),Q=cQts().length,ex=C.m[nk]&&C.m[nk].items.length;
  const el=document.createElement('div');el.className='csh';el.dataset.re=re?'1':'';

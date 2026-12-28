@@ -1,6 +1,7 @@
 package com.motors966.phbranding;
 
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -17,6 +18,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.util.ArrayList;
 
 /** PDF pages to JPEG (Android PdfRenderer) for reading the invoice QR, and opening a file in the phone's viewer. */
 @CapacitorPlugin(name = "PdfTools")
@@ -71,6 +73,52 @@ public class PdfToolsPlugin extends Plugin {
                 try { if (pfd != null) pfd.close(); } catch (Throwable e) {}
             }
         }).start();
+    }
+
+    private static String mimeOf(String n) {
+        String s = n.toLowerCase();
+        if (s.endsWith(".pdf")) return "application/pdf";
+        if (s.endsWith(".xlsx")) return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        if (s.endsWith(".zip")) return "application/zip";
+        if (s.endsWith(".jpg") || s.endsWith(".jpeg")) return "image/jpeg";
+        if (s.endsWith(".png")) return "image/png";
+        return "application/octet-stream";
+    }
+
+    /** Share files only, with no text: some apps (WhatsApp) keep the text and drop the files when both are sent. */
+    @PluginMethod
+    public void share(PluginCall call) {
+        try {
+            JSArray a = call.getArray("files");
+            ArrayList<Uri> us = new ArrayList<>();
+            String type = null;
+            for (int i = 0; a != null && i < a.length(); i++) {
+                File f = fileOf(a.getString(i));
+                if (f == null || !f.exists() || f.length() == 0) {
+                    call.reject("missing file " + (i + 1));
+                    return;
+                }
+                us.add(FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f));
+                String t = mimeOf(f.getName());
+                type = type == null || type.equals(t) ? t : "*/*";
+            }
+            if (us.isEmpty()) {
+                call.reject("no files");
+                return;
+            }
+            Intent i = new Intent(us.size() > 1 ? Intent.ACTION_SEND_MULTIPLE : Intent.ACTION_SEND);
+            i.setType(type);
+            if (us.size() > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, us);
+            else i.putExtra(Intent.EXTRA_STREAM, us.get(0));
+            ClipData c = ClipData.newRawUri("files", us.get(0));
+            for (int k = 1; k < us.size(); k++) c.addItem(new ClipData.Item(us.get(k)));
+            i.setClipData(c);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(Intent.createChooser(i, call.getString("title", "966Ph")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+            call.resolve();
+        } catch (Throwable e) {
+            call.reject("share: " + e.getMessage());
+        }
     }
 
     @PluginMethod

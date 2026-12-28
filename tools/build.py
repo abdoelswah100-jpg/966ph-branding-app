@@ -19,6 +19,9 @@ jq = open(os.path.join(R, 'src/vendor/jsQR.js'), encoding='utf-8').read().replac
 full = s.replace('__LOGO_DATA_URI__', logo).replace('/*__CDOCS__*/{}', '/*__CDOCS__*/' + cdocs).replace('/*__BIMG__*/{}', '/*__BIMG__*/' + bimg).replace('<script>/*__JSQR__*/</script>', '<script>/* jsQR 1.4.0 (Apache-2.0) https://github.com/cozmo/jsQR */\n' + jq + '</script>', 1)
 from pdfv_data import pdfv_js
 full = full.replace('<script>/*__PDFV__*/</script>', '<script>' + pdfv_js(os.path.join(R, 'src/vendor/pdfv')) + '</script>', 1)
+pl = re.sub(r'//# sourceMappingURL.*', '', open(os.path.join(R, 'src/vendor/pdf-lib.min.js'), encoding='utf-8').read()).replace('</script', '<\\/script')
+if full.count('<script>/*__PDFLIB__*/</script>') != 1: sys.exit('placeholder count wrong: PDFLIB')
+full = full.replace('<script>/*__PDFLIB__*/</script>', '<script>/* pdf-lib 1.17.1 (MIT) https://github.com/Hopding/pdf-lib */\n' + pl + '</script>', 1)
 ver = re.search(r"VER='(v[\d.]+)'", s).group(1)
 s = s.replace('966Ph Branding __VER__', '966Ph Branding ' + ver)
 full = full.replace('966Ph Branding __VER__', '966Ph Branding ' + ver)
