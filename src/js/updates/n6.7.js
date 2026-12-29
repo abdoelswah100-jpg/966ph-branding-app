@@ -2,7 +2,7 @@
 // (1) Sizes: everywhere «height × width» with the numbers only, kept left-to-right.
 //     Rule per type (Abdullah 09-12): height = the SMALLER number for headers / strips, the BIGGER for sides / end caps / boards; Wall Sticker family as typed (h×w).
 const D67MIN=/Floor Header|Wall Header|End gandola - Header|\bHeader\b|هيدر|Die Cut|Door sticker|ستيكر باب|care 4 life|Care for Life|Fridge|ثلاجة/i;
-const D67MAX=/End cap|اندكاب|\bSide\b|سايد|Side Acrylic|Acrylic board|لوحة|ضفها للسلة - سايد/i;
+const D67MAX=/End cap|اندكاب|\bSide(?![a-z])|سايد|Side Acrylic|Acrylic board|لوحة|ضفها للسلة - سايد/i;
 const D67AS=/Wall Sticker|تخطيط|لوجو|سي ثرو|غرفة الصحة|Health Room|نشكركم|Thank you|ستيكر خارجي|Sticker outdoor|الباب الخارجي|عيش الصحة|لون فقط|ستيكر الجدار/i;
 const D67RX=/(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)/g,LRI='⁦',PDI='⁩';
 const d67rule=t=>{t=String(t||'');const m=[[D67AS,'as'],[D67MIN,'min'],[D67MAX,'max']].map(([r,k])=>{let i=-1,mm;const g=new RegExp(r.source,'gi');while(mm=g.exec(t))i=mm.index;return [i,k]}).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]);return m.length?m[0][1]:null};

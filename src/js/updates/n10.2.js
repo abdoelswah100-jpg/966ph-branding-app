@@ -3,8 +3,8 @@
 const mPcs=L=>L.reduce((a,x)=>a+(+x.q||0),0),mPhN=L=>new Set(L.map(x=>String(x.ph))).size,dR102=d=>d.split('-').reverse().join('-');
 const mSum=L=>`${L.length} عمل · ${mPcs(L)} قطعة · ${mPhN(L)} صيدلية`;
 function mLock(q,at,ts){const C=MU(),L=mList(q).filter(x=>x.dt<=at);(C.lk=C.lk||{})[q]={at,ts:ts||nowIso(),k:L.map(mKey),n:L.length,p:mPcs(L)};return L}
-function mLkHtml(q){const k=mLk(q),L=mList(q);
- if(k){const df=L.length!=k.n||mPcs(L)!=k.p;return `<div class="mlk102 on"><b>🔒 اتسلم للإدارة يوم <bdi dir="ltr">${dR102(k.at)}</bdi></b><small>أي صيانة تتسجل بعد كده بتاريخ من الربع ده بتتحسب على ${mQS(mQx({dt:mQFirst(q),id:'-'}))}، وتاريخها بيفضل زي ما هو.</small>${df?`<small class="w">⚠ الكشف هنا اختلف عن اللي اتسلم: كان ${k.n} عمل · ${k.p} قطعة</small>`:''}<button data-lk102="open">🔓 فتح القفل</button></div>`}
+function mLkHtml(q){const k=mLk(q),L0=mList(q),L=k?L0.filter(x=>mIn(x)==q):L0;
+ if(k){const A=L0.filter(x=>mAdd(x,q)),df=L.length!=k.n||mPcs(L)!=k.p;return `<div class="mlk102 on"><b>🔒 اتسلم للإدارة يوم <bdi dir="ltr">${dR102(k.at)}</bdi></b><small>أي صيانة تتسجل بعد كده بتاريخ من الربع ده بتتحسب على ${mQS(mQx({dt:mQFirst(q),id:'-'}))}، وتاريخها بيفضل زي ما هو.</small>${df?`<small class="w">⚠ الكشف هنا اختلف عن اللي اتسلم: كان ${k.n} عمل · ${k.p} قطعة</small>`:''}${A.length?`<small class="w">➕ أُضيف بعد التسليم: ${mSum(A)}</small>`:''}<button data-lk102="open">🔓 فتح القفل</button></div>`}
  if(!L.length)return '';
  if(V.lk102!=q)return `<div class="mlk102"><button data-lk102="ask">🔒 اتسلم للإدارة</button></div>`;
  const at=V.lkd102||TD(),A=L.filter(x=>x.dt<=at),B=L.length-A.length;

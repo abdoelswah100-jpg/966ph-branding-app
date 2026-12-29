@@ -46,7 +46,7 @@ jobs:
       - name: Google Drive sign-in (DriveAuth plugin)
         run: |
           J=android/app/src/main/java/com/motors966/phbranding
-          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java android-src/ShareInPlugin.java $J/
+          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java android-src/ShareInPlugin.java android-src/MeasurePlugin.java android-src/MeasureActivity.java $J/
           cat > $J/MainActivity.java <<'JEOF'
           package com.motors966.phbranding;
 
@@ -60,12 +60,13 @@ jobs:
                   registerPlugin(PdfToolsPlugin.class);
                   registerPlugin(VisitLocPlugin.class);
                   registerPlugin(ShareInPlugin.class);
+                  registerPlugin(MeasurePlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
           JEOF
           sed -i 's/^          //' $J/MainActivity.java
-          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.android.gms:play-services-auth:21.2.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"/' android/app/build.gradle
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation "com.google.android.gms:play-services-auth:21.2.0"\n    implementation "com.google.android.gms:play-services-location:21.3.0"\n    implementation "com.google.ar:core:1.48.0"/' android/app/build.gradle
           cat $J/MainActivity.java
           X=android/app/src/main/res/xml/file_paths.xml; cat $X || true
           grep -q "cache-path" $X || sed -i 's#</paths>#    <cache-path name="cache966" path="." />\n</paths>#' $X
@@ -91,8 +92,8 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.USE_BIOMETRIC" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.FLASHLIGHT" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />#' $M
           sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' $M
-          sed -i 's#</application>#    <service android:name=".VisitLocService" android:exported="false" android:foregroundServiceType="location" />\n    </application>#' $M
-          grep -n "VisitLocService" $M
+          sed -i 's#</application>#    <service android:name=".VisitLocService" android:exported="false" android:foregroundServiceType="location" />\n    <meta-data android:name="com.google.ar.core" android:value="optional" />\n    <activity android:name=".MeasureActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />\n    </application>#' $M
+          grep -n "VisitLocService\|ar.core\|MeasureActivity" $M
           python3 -c "import sys;m=sys.argv[1];s=open(m).read();f=open('android-src/sharein-filters.xml').read();i=s.index('</activity>');open(m,'w').write(s[:i]+f+'        '+s[i:])" $M
           grep -n "launchMode\|intent.action" $M
           grep -n "permission\|requestLegacy" $M

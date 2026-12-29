@@ -11,7 +11,7 @@ impIdx=function(z,merge){const n=String(z.no),A=DB.ph.map((y,i)=>[y,i]).filter((
 function impSep(z){if(!z.mo)return null;return DB.ph.find(y=>String(y.no)==String(z.no)&&y.mo==z.mo)||null}
 impWhere=function(q){const mp=q.mode==='mergePatch',L=(q.ph||[]).map(z=>{const i=impIdx(z,mp);if(i>=0)return z.no+' → '+(mp?'هتتضاف البنود على':'هتستبدل')+' شهر '+(DB.ph[i].mo||'—')+(DB.ph[i].mod?' ('+DB.ph[i].mod+')':'');const s=impSep(z);return z.no+' → '+(s?'سجل جديد'+(z.mod?' '+z.mod:'')+' (الموجودة في '+s.mo+' '+(s.st=='مكتملة'?'مكتملة':s.mod||'')+' مش هتتلمس)':'صيدلية جديدة'+(z.mo?' ('+z.mo+')':''))});
  return L.length?'\n\n'+L.slice(0,40).join('\n')+(L.length>40?'\n… و'+(L.length-40)+' كمان':''):''};
-impNewer=function(q){if(q.mode==='mergePatch')return '';const L=(q.ph||[q]).map(z=>{const i=impIdx(z);if(i<0)return null;const y=DB.ph[i],t=z.modAt||q.at||'';return t&&(y.modAt||'')>t?y:null}).filter(Boolean);return L.length?`\n\n⚠ الصيدليات دي اتعدّلت في التطبيق بعد الملف، والاستبدال هيمسح التعديلات دي: ${L.map(y=>y.no+' ('+fd(y.modAt)+')').join('، ')}`:''};
+impNewer=function(q){if(q.mode==='mergePatch')return '';const L=(q.ph||[q]).map(z=>{const i=impIdx(z);if(i<0)return null;const y=DB.ph[i],t=z.base||z.modAt||q.at||'';return t&&(y.modAt||'')>t?y:null}).filter(Boolean);return L.length?`\n\n⚠ الصيدليات دي اتعدّلت في التطبيق بعد الملف، والاستبدال هيمسح التعديلات دي: ${L.map(y=>y.no+' ('+fd(y.modAt)+')').join('، ')}`:''};
 const piLog=()=>DB.cfg.piLog||(DB.cfg.piLog=[]);
 const newPhId=()=>{let id=Date.now();while(DB.ph.some(y=>y.id==id)||(DB.del&&DB.del[id])||(DB.trash||[]).some(t=>t.p&&t.p.id==id))id++;return id};
 function phImpGo(q,fn){const mp=q.mode==='mergePatch',n=q.ph.length;
@@ -20,7 +20,7 @@ function phImpGo(q,fn){const mp=q.mode==='mergePatch',n=q.ph.length;
  q.ph.forEach(z=>{const i=impIdx(z,mp);
   if(mp&&i>=0){const cur=DB.ph[i];cur.rows=cur.rows||{};const pr=z.rows||{};Object.keys(pr).forEach(k=>{if(Array.isArray(pr[k])){cur.rows[k]=Array.isArray(cur.rows[k])?cur.rows[k]:[];pr[k].forEach(r=>{if(!cur.rows[k].some(a=>Object.keys(r).every(f=>f=='_i'||JSON.stringify(a[f])===JSON.stringify(r[f])))){const c={...r};c._i=rid();cur.rows[k].push(c);log.rows.push([cur.id,k,c._i])}else skip++})}});
    if(Array.isArray(z.sourceNotes)){cur.sourceNotes=cur.sourceNotes||[];z.sourceNotes.forEach(n=>{if(!cur.sourceNotes.includes(n))cur.sourceNotes.push(n)})}cur.modAt=nowIso()}
-  else{mig(z);if(i>=0){z.id=DB.ph[i].id;log.rep.push(z.id);DB.ph[i]=z}else{if(z.id==null||DB.ph.some(y=>y.id==z.id)||(DB.del&&DB.del[z.id]))z.id=newPhId();DB.ph.push(z);log.add.push(z.id)}}});
+  else{delete z.base;mig(z);if(i>=0){if(z.mq==null&&DB.ph[i].mq)z.mq=DB.ph[i].mq;z.id=DB.ph[i].id;log.rep.push(z.id);DB.ph[i]=z}else{if(z.id==null||DB.ph.some(y=>y.id==z.id)||(DB.del&&DB.del[z.id]))z.id=newPhId();DB.ph.push(z);log.add.push(z.id)}}});
  (q.tp||[]).forEach(t=>DB.tp.push(t));if(q.qi)['quotes','invoices'].forEach(k=>(q.qi[k]||[]).forEach(x=>{if(!DB.qi[k].some(y=>y.no===x.no))DB.qi[k].push(x)}));if(q.pl)Object.keys(q.pl).forEach(k=>{if(DB.pl[k]==null)DB.pl[k]=q.pl[k]});
  DB.cfg.piLog=[log].concat(piLog()).slice(0,10);norm();sv();render();if(skip)alert('✓ الاستيراد خلص.\n\nℹ️ اتجاهل '+skip+' سطر لأنه متسجل قبل كده بالظبط (نفس البند ونفس العدد). لو كان المقصود سطرين متطابقين، زوّد العدد في سطر واحد.');toastT('✓ اتضاف '+log.add.length+' صيدلية'+(log.rows.length?' و'+log.rows.length+' بند على صيدليات موجودة':'')+(log.rep.length?' واتستبدلت '+log.rep.length:''))}
 // remove pharmacies (to the trash) and rows; used by undo and by an undo file

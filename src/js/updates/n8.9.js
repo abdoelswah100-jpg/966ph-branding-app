@@ -20,9 +20,9 @@ const _mrr89=managementReportRows;managementReportRows=function(P0){let P=P0||[]
    if((rows.eg||[]).some(egSd89)){ch=1;rows.eg=rows.eg.map(r=>egSd89(r)?Object.assign({},r,{nm:(r.nm||'')+egSdT89(r)}):r)}
    return ch?Object.assign({},p,{rows}):p})}catch(e){console.warn('mr89',e);P=P0;MV.clear()}
  const R=_mrr89.call(this,P);
- try{const t=T.find(x=>x.id=='saw'),j=R.findIndex(r=>r.ty==t.n);if(j>=0){const m=new Map();P.forEach(p=>((p.rows||{}).saw||[]).forEach(r=>{if(r.cx)return;const z=t.z(r,p.sh),sz=szOf(z),lab=(SWS89[r.sec]||r.sec||'')+(r.sd?' · '+r.sd:''),k=lab+'|'+sz;
+ try{const t=T.find(x=>x.id=='saw'),j=R.findIndex(r=>r.ty==t.n);if(j>=0){const m=new Map();P.forEach(p=>((p.rows||{}).saw||[]).forEach(r=>{if(r.cx)return;const z=t.z(r,p.sh),sz=szOf(z),lab=(SWS89[r.sec]||r.sec||'')+(r.sd?' · '+r.sd:''),ri=isRI(r)?' · إزالة وتركيب':'',k=lab+'|'+sz+ri;
     let c=r;if(typeof sp86=='function'&&sp86(r)){const x=Math.min(qn(r),+r.x||0);if(!x)return;c=Object.assign({},r,{q:x})}
-    const o=m.get(k)||{n:t.n+' · '+lab+(r[RI78]==RIY?' · إزالة وتركيب':''),sz,mat:R[j].mat,q:0,a:0,lm:0,ty:t.n};o.q=wq(o.q+qn(c));m.set(k,o)}));
+    const o=m.get(k)||{n:t.n+' · '+lab+ri,sz,mat:R[j].mat,q:0,a:0,lm:0,ty:t.n};o.q=wq(o.q+qn(c));m.set(k,o)}));
    if(m.size){const L=R.filter(r=>r.ty!=t.n);L.splice(Math.min(j,L.length),0,...m.values());R.length=0;L.forEach(x=>R.push(x))}}
   if(MV.size){const i=R.findIndex(r=>r.kind);R.splice(i<0?R.length:i,0,...MV.values())}
  }catch(e){console.warn('mr89b',e)}return R};
