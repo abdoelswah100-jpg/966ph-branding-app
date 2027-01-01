@@ -58,6 +58,7 @@ t_ds:'<path d="M5 21V3h12v18M3 21h18"/><circle cx="14" cy="12" r="1"/>',
 t_c4:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
 t_fr:'<path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/>',
 t_cm:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+t_cv:'<rect x="3" y="8" width="13" height="13" rx="1.5"/><path d="M8 8V4.5a1.5 1.5 0 0 1 1.5-1.5H19.5A1.5 1.5 0 0 1 21 4.5V14.5a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="M7 17l5-5"/>',
 t_ab:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21l4-4 4 4"/>'};
 const tIc=id=>ic(ICN['t_'+id]?'t_'+id:'t_wh');
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICN[n]||''}</svg>`;

@@ -178,7 +178,7 @@ const _whApply104=whApply;whApply=function(){const p=curP();if(p){const off=(V.w
 // ---------- (5أ) reconciliation: executed = warehouse + print + car ----------
 function rc104(p){const G=new Map(),T0=p.whT||{};const g=y=>{const k=whKey0(y);let o=G.get(k);if(!o){o={k,y,ex:0,rc:0,wf:0,car:0,dm:0,rt:0};G.set(k,o)}return o};rcvIds(p);
  TY(p).forEach(t=>{if(t.auto)return;(p.rows[t.id]||[]).forEach((r,i)=>{if(r.pf85||(t.id=='ab'&&r.stt=='تركيب فقط'&&!(+r.wf>0)))return;const car=(p.rcv||[]).filter(e=>e.rid==r._i&&e.src=='car'&&!e.sd).reduce((a,e)=>a+(+e.n||0),0);
-   partsN104(p,t,r).forEach(y=>{const o=g(y),R=+r.r||0,X=Math.min(R,+r.x||0);o.ex=wq(o.ex+y.f*X+(y.ep?egXk(r,y.ep,'x'):0));o.rc=wq(o.rc+y.f*R+(y.ep?egX(r,y.ep):0));o.wf=wq(o.wf+y.f*Math.min(R,+r.wf||0));o.car=wq(o.car+y.f*car);
+   partsN104(p,t,r).forEach(y=>{const o=g(y),R=+r.r||(t.id=='ab'&&/nail/i.test(r.it||'')?+r.x||0:0),X=Math.min(R,+r.x||0);o.ex=wq(o.ex+y.f*X+(y.ep?egXk(r,y.ep,'x'):0));o.rc=wq(o.rc+y.f*R+(y.ep?egX(r,y.ep):0));o.wf=wq(o.wf+y.f*Math.min(R,+r.wf||0));o.car=wq(o.car+y.f*car);
     (p.dmg77||[]).forEach(d=>{if(d.tid==t.id&&+d.i==i&&(!d.ep||d.ep==y.ep))o.dm=wq(o.dm+(d.ep?1:y.f)*(+d.n||0))})})})});
  Object.values(T0).forEach(e=>{if(e&&+e.q){const o=G.get(whKey0(e));if(o)o.rt=wq(o.rt+(+e.q||0))}});
  // «من الطباعة» is what the row says did not come from the warehouse; it gives way when the movements show the warehouse gave it

@@ -1,4 +1,4 @@
-const EMO={ga:'🛒',ws:'🖼️',al:'🔠',wh:'🏷️',fh:'📏',ec:'📦',eg:'🛍️',md:'💊',dc:'✂️',saw:'🪟',saf:'🗄️',ds:'🚪',c4:'💚',fr:'🧊',cm:'📷',ab:'🔲'};
+const EMO={cv:'🧿',ga:'🛒',ws:'🖼️',al:'🔠',wh:'🏷️',fh:'📏',ec:'📦',eg:'🛍️',md:'💊',dc:'✂️',saw:'🪟',saf:'🗄️',ds:'🚪',c4:'💚',fr:'🧊',cm:'📷',ab:'🔲'};
 const T=[
 {id:'ws',n:'Wall Sticker',f:[sel('sec','القسم',()=>WSS),sel('kd','النوع',()=>['تخطيط','لوجو','سي ثرو']),num('h','الارتفاع (سم)'),num('w','العرض (سم)'),Q,{k:'nt',l:'ملاحظات (اختياري)'}],
  z:r=>`${r.sec} · ${r.kd} · ${r.h}×${r.w} سم = ${(r.h*r.w/10000).toFixed(2)} م² للقطعة · ${SZ('mt.ws')}${r.nt?' · '+r.nt:''}`,m:r=>r.h*r.w*r.q/10000},
@@ -29,3 +29,7 @@ const T=[
 {id:'md',n:'Medicated',nq:1,f:[sel('nm','المسمى',()=>MED),sel('mdp','المطلوب',()=>MDP),num('q','العدد')],z:(r,s)=>`${r.nm} · `+[mdH(r)?`Header ${SZ('md.h')} سم (${SZ('mt.md')}) ×${r.q}`:'',mdS(r)?`Side ${SZ('md.s')[s]} سم (${SZ('mt.md')}) ×${r.q}`:''].filter(Boolean).join(' + ')},
 {id:'ab',n:'Acrylic boards',f:[sel('it','البند',()=>ABI),Object.assign(sel('an','اسم اللوحة',()=>['غير محدد',...ABN]),{hide:d=>!isAB34(d.it)}),Q,sel('stt','الحالة',r=>abSttO(r))],z:r=>`${abNm(r)} · ${ABV(r.it).join(' · ')} · ${stD(r.stt)}`}];
 T.push({id:'ga',n:'ضفها للسلة',nq:1,f:[sel('nm','المسمى',()=>GAL),num('q','عدد الجندولات')],z:r=>{const q=+r.q||0;return (gaX(r)?gaNm(r)+' · ':'')+GAP.map(([n,f,z])=>`${n} ${z} سم (${GAM}) ×${f*q}`).join(' + ')}});
+// 1.0.6: clear acrylic cover (the outer layer) for a Floor Header, an End gandola header or an End cap. Same size as the piece it covers.
+const CVP=['Floor Header','End gandola - Header','End cap'],cvSz=(r,s)=>{const c=x=>String(x).replace(/\s+/g,''),L=(a,b)=>c(a)==c(b)?['قياسي '+c(a)]:['صغير '+c(a),'كبير '+c(b)];
+ if(!r||!r.nm)return [];return r.nm==CVP[0]?(s==2?['قياسي '+c(SZ('fh.s')[2])]:L(SZ('fh.s')[s],fhL(s))).concat(s==3?['عريض صغير '+c(SZ('fh.ws')),'عريض كبير '+c(SZ('fh.wl'))]:[]):r.nm==CVP[1]?L(SZ('eg.hs')[s],SZ('eg.hl')[s]):[].concat(SZ('ec.'+s))};
+T.push({id:'cv',n:'Clear acrylic cover',f:[sel('nm','الكفر لـ',()=>CVP),sel('sz','المقاس',(r,s)=>cvSz(r,rsh(r,s))),Q],z:r=>`${r.nm} · ${r.sz} سم · أكريليك شفاف`});

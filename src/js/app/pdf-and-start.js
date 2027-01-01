@@ -318,7 +318,7 @@ document.addEventListener('change',e=>{const x=e.target;
  if(x.id=='syncin'){const f=x.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{let q;try{q=JSON.parse(rd.result)}catch(er){return alert('هذا ليس ملف مزامنة صالح. استخدم ملف المزامنة المصدَّر من التطبيق.')}if(q&&q.kind==SKIND){doSync(q);return}if(syncRoute(q,f.name))return;if(q&&Array.isArray(q.ph)){gdMergeFile(q,f.name);return}alert('هذا ليس ملف مزامنة صالح. استخدم ملف المزامنة أو ملف 966-laptop / 966-day من فولدر Drive.')};rd.readAsText(f);x.value='';return}
  if(x.dataset.tv){const p=curP(),[k,tid,i]=x.dataset.tv.split(':');if(p){if(tkRO(k)){render();return}const m_=rcvSnap(p);snd('tick');tkSet(p,k,tid,i,x.value);rcvAfter(p,m_);sv();tkRe()}return}
  if(x.id=='xmo'){V.xm=x.value;render();return}
- if(x.id=='nqm'){V.mo=x.value;render();return}
+ if(x.id=='nqm'){if(x.value=='*')V.nqa=1;else{V.nqa=0;V.mo=x.value}render();return}
  if(x.id=='nqp'){V.p=+x.value;render();return}
  if(x.dataset.ck!=null&&x.type=='checkbox'){const p=curP(),k=x.dataset.ck.split(':');p.rows[k[0]][+k[1]].ck=x.checked;sv();const pr=ckProg(p),bar=$('#ckbar'),tx=$('#cktx');if(bar)bar.style.width=pr.pc+'%';if(tx)tx.textContent=`${pr.d} من ${pr.n} بند تم استلامه (${pr.pc}%)`;if(pr.n&&pr.d==pr.n&&p.st!='مكتملة'&&confirm('كل البنود استُلمت. تحويل حالة الصيدلية إلى مكتملة؟')){p.st='مكتملة';sv()}return}
  if((x.id=='ps'||x.id=='pmod')&&V.v=='add'){const t=$('#ptpl');if(t)t.innerHTML=tplAddOpts(+$('#ps').value,$('#pmod').value);return}

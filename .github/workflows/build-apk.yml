@@ -46,7 +46,7 @@ jobs:
       - name: Google Drive sign-in (DriveAuth plugin)
         run: |
           J=android/app/src/main/java/com/motors966/phbranding
-          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java android-src/ShareInPlugin.java android-src/MeasurePlugin.java android-src/MeasureActivity.java $J/
+          cp android-src/DriveAuthPlugin.java android-src/PdfToolsPlugin.java android-src/VisitLocPlugin.java android-src/VisitLocService.java android-src/ShareInPlugin.java android-src/MeasurePlugin.java android-src/MeasureActivity.java android-src/MeasureMath.java $J/
           cat > $J/MainActivity.java <<'JEOF'
           package com.motors966.phbranding;
 

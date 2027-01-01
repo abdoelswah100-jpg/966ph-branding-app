@@ -1,7 +1,6 @@
 package com.motors966.phbranding;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Canvas;
@@ -14,13 +13,11 @@ import android.opengl.GLES20;
 import android.opengl.GLSurfaceView;
 import android.opengl.Matrix;
 import android.os.Bundle;
-import android.text.InputType;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -29,7 +26,6 @@ import com.google.ar.core.Camera;
 import com.google.ar.core.Config;
 import com.google.ar.core.Coordinates2d;
 import com.google.ar.core.Frame;
-import com.google.ar.core.Plane;
 import com.google.ar.core.Pose;
 import com.google.ar.core.Session;
 import com.google.ar.core.TrackingState;
@@ -44,14 +40,12 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 /**
- * Live measuring with ARCore (v1.0.4).
- * The floor comes from a horizontal plane. A tap on the foot of the wall gives a point on the floor, and an imaginary
- * upright plane through it. The ray of the + is cut with that plane, so a plain high wall never has to be detected.
- * A mark of a known height on the same wall corrects the scale. A tap takes the median of 15 frames.
+ * Live height by guide (v1.0.6): + on the floor under the shelf, + on the top of the shelf (known height), + on the ceiling.
+ * ARCore only tells where the phone is and where it looks; the sum is in MeasureMath. A tap takes the median of 15 frames.
  */
 public class MeasureActivity extends Activity implements GLSurfaceView.Renderer {
 
-    private static final int BASE = 0, BASE2 = 1, REF = 2, LOW = 3, TOP = 4, DONE = 5;
+    private static final int BASE = 0, REF = 1, TOP = 2, DONE = 3;
     private static final int SAMPLES = 15;
     private static final float ZOOM = 5f;
 
@@ -60,10 +54,11 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
     private GLSurfaceView gl;
     private Marks marks;
     private TextView big, tip;
-    private Button take, skip, undo, ok;
-    private String mode = "h";
+    private Button take, undo, ok;
+    private double ref = 2.3, dep = 0;
     private int reps = 1, round = 1;
-    private double lastRef = 200;
+    private String warn = "";
+    private long warnAt = 0;
     private final List<double[]> results = new ArrayList<>();
 
     // GL
@@ -76,19 +71,16 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
     // measuring (GL thread, guarded by lock)
     private final Object lock = new Object();
     private int step = BASE;
-    private float[] base, base2;
-    private float floorY = Float.NaN;
-    private double refRaw = 0, refCm = 0, scale = 1, topRaw = 0, lowRaw = 0, widthRaw = 0;
+    private float[] floorRay, refRay, topRay;
     private boolean sampling = false;
     private final List<float[]> samples = new ArrayList<>();
-    private int misses = 0;
     private String lastTip = "", lastBig = "";
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        String m = getIntent().getStringExtra("mode");
-        if (m != null) mode = m;
+        ref = getIntent().getDoubleExtra("ref", 230) / 100;
+        dep = getIntent().getDoubleExtra("dep", 0) / 100;
         reps = Math.max(1, Math.min(5, getIntent().getIntExtra("reps", 1)));
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         FrameLayout root = new FrameLayout(this);
@@ -123,13 +115,11 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
         row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         ok = btn("✓ تمام", 0xFF1E8E4E, Color.WHITE);
         ok.setOnClickListener(v -> finishOk());
-        skip = btn("من غير علامة", 0xFF33415C, Color.WHITE);
-        skip.setOnClickListener(v -> { synchronized (lock) { if (step == REF) step = afterRef(); } ui(); });
         undo = btn("↶ رجوع نقطة", 0xFF33415C, Color.WHITE);
         undo.setOnClickListener(v -> back());
         Button close = btn("✕ إلغاء", 0xFF33415C, Color.WHITE);
         close.setOnClickListener(v -> { setResult(RESULT_CANCELED); finish(); });
-        for (Button x : new Button[] { ok, skip, undo, close }) {
+        for (Button x : new Button[] { ok, undo, close }) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(52), 1);
             lp.setMargins(dp(4), dp(8), dp(4), 0);
             row.addView(x, lp);
@@ -152,7 +142,7 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
                 }
                 Session s = new Session(this);
                 Config c = new Config(s);
-                c.setPlaneFindingMode(Config.PlaneFindingMode.HORIZONTAL);
+                c.setPlaneFindingMode(Config.PlaneFindingMode.DISABLED);
                 c.setLightEstimationMode(Config.LightEstimationMode.DISABLED);
                 c.setUpdateMode(Config.UpdateMode.LATEST_CAMERA_IMAGE);
                 c.setFocusMode(Config.FocusMode.AUTO);
@@ -208,41 +198,27 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
         Intent i = new Intent();
         synchronized (lock) {
             if (step != DONE) return;
-            results.add(new double[] { hasH() ? (topRaw - lowRaw) * scale * 100 : 0, mode.contains("w") ? widthRaw * scale * 100 : 0, mode.equals("b") ? lowRaw * scale * 100 : 0, refCm });
+            double[] r = MeasureMath.solve(floorRay, refRay, topRay, ref, dep);
+            if (r == null) return;
+            results.add(new double[] { r[0] * 100, r[1] * 100, r[2] * 100 });
             if (results.size() < reps) {
-                // the next reading starts again from the foot of the wall, so it is really independent
+                // the next reading starts again from the floor, so it is really independent
                 round = results.size() + 1;
-                if (refCm > 0) lastRef = refCm;
-                base = null;
-                base2 = null;
-                refRaw = refCm = topRaw = lowRaw = widthRaw = 0;
-                scale = 1;
+                floorRay = refRay = topRay = null;
                 step = BASE;
                 i = null;
             }
         }
         if (i == null) { ui(); return; }
-        int n = results.size();
-        double[] hs = new double[n], ws = new double[n], lo = new double[n];
-        double rf = Double.MAX_VALUE;
-        for (int k = 0; k < n; k++) {
-            double[] r = results.get(k);
-            hs[k] = r[0];
-            ws[k] = r[1];
-            lo[k] = r[2];
-            rf = Math.min(rf, r[3]);
+        String[] keys = { "hs", "cs", "ds" };
+        for (int c = 0; c < keys.length; c++) {
+            double[] a = new double[results.size()];
+            for (int k = 0; k < a.length; k++) a[k] = results.get(k)[c];
+            i.putExtra(keys[c], a);
         }
-        i.putExtra("hs", hs);
-        i.putExtra("ws", ws);
-        i.putExtra("lo", lo);
-        i.putExtra("ref", rf);
         setResult(RESULT_OK, i);
         finish();
     }
-
-    private boolean hasH() { return mode.contains("h") || mode.equals("b"); }
-
-    private int afterRef() { return mode.equals("b") ? LOW : hasH() ? TOP : DONE; }
 
     // ---------- steps ----------
     private void tap(View v) {
@@ -250,7 +226,6 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
         synchronized (lock) {
             if (step == DONE || sampling) return;
             samples.clear();
-            misses = 0;
             sampling = true;
         }
         ui();
@@ -259,75 +234,39 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
     private void back() {
         synchronized (lock) {
             sampling = false;
-            if (step == DONE) step = hasH() ? TOP : REF;
-            else if (step == TOP) step = mode.equals("b") ? LOW : REF;
-            else if (step == LOW) step = REF;
-            else if (step == REF) step = mode.contains("w") ? BASE2 : BASE;
-            else step = BASE;
-            if (step <= REF) { refRaw = 0; refCm = 0; scale = 1; }
-            if (step <= LOW) lowRaw = 0;
-            if (step == BASE2) base2 = null;
-            if (step == BASE) { base = null; base2 = null; }
+            if (step > BASE) step--;
+            topRay = null;
+            if (step <= REF) refRay = null;
+            if (step == BASE) floorRay = null;
         }
         ui();
     }
 
-    /** 15 readings are in (UI thread). */
+    private void say(String t) {
+        warn = t;
+        warnAt = System.currentTimeMillis();
+    }
+
+    /** 15 readings are in (UI thread). A point that cannot be right is refused, with the reason. */
     private void sampled(float[] p) {
-        boolean ask = false;
         synchronized (lock) {
             if (step == BASE) {
-                base = p;
-                step = mode.contains("w") ? BASE2 : REF;
-            } else if (step == BASE2) {
-                double d = Math.hypot(p[0] - base[0], p[2] - base[2]);
-                if (d < 0.05) { lastTip = ""; ui(); return; }
-                base2 = p;
-                widthRaw = d;
-                step = REF;
+                if (p[4] > -0.03f) say("العلامة مش على الأرض. نزّل الموبايل");
+                else { floorRay = p; step = REF; }
+            } else if (floorRay != null && MeasureMath.turn(floorRay, p) > 12) {
+                say("النقطة بعيدة يمين أو شمال. خليك على نفس الخط");
             } else if (step == REF) {
-                refRaw = p[1] - floorY;
-                ask = refRaw > 0.2;
-            } else if (step == LOW) {
-                lowRaw = Math.max(0, p[1] - floorY);
-                step = TOP;
+                double[] r = MeasureMath.solve(floorRay, p, null, ref, dep);
+                if (r == null) say("آخر الرف لازم يبقى أعلى من نقطة الأرض");
+                else if (r[1] < 0.7 || r[1] > 2.1) say("ارتفاع الموبايل طالع " + cm(r[1]) + " سم، وده غلط. راجع الأرض وآخر الرف");
+                else { refRay = p; step = TOP; }
             } else if (step == TOP) {
-                topRaw = p[1] - floorY;
-                if (topRaw - lowRaw > 0.03) step = DONE;
+                double[] r = MeasureMath.solve(floorRay, refRay, p, ref, dep);
+                if (r == null || !(r[0] > 0.3) || r[0] > 20) say("الارتفاع مش منطقي. جرّب النقطة تاني");
+                else { topRay = p; step = DONE; }
             }
         }
-        if (ask) askRef();
         ui();
-    }
-
-    private void askRef() {
-        final EditText e = new EditText(this);
-        e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        e.setGravity(Gravity.CENTER);
-        e.setText(String.format(Locale.US, "%.0f", lastRef));
-        e.selectAll();
-        new AlertDialog.Builder(this)
-            .setTitle("العلامة دي على ارتفاع كام سم من الأرض؟")
-            .setView(e)
-            .setPositiveButton("تمام", (d, w) -> {
-                double v = 0;
-                try { v = Double.parseDouble(e.getText().toString().trim()); } catch (Exception x) { v = 0; }
-                synchronized (lock) {
-                    double s = refRaw > 0 ? v / 100 / refRaw : 0;
-                    // more than 25% away means the wrong mark or a wrong number
-                    if (v < 20 || s < 0.75 || s > 1.33) {
-                        refRaw = 0;
-                        android.widget.Toast.makeText(this, "الرقم بعيد عن القياس. علّم العلامة تاني أو كمّل من غيرها", android.widget.Toast.LENGTH_LONG).show();
-                    } else {
-                        refCm = v;
-                        scale = s;
-                        step = afterRef();
-                    }
-                }
-                ui();
-            })
-            .setNegativeButton("إلغاء", null)
-            .show();
     }
 
     private void ui() {
@@ -336,8 +275,7 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
             boolean smp;
             synchronized (lock) { s = step; smp = sampling; lastTip = ""; lastBig = ""; }
             take.setVisibility(s == DONE ? View.GONE : View.VISIBLE);
-            take.setText(smp ? "ثبّت الموبايل…" : s == REF ? "✚ علّم العلامة المعروفة" : "✚ علّم النقطة");
-            skip.setVisibility(s == REF ? View.VISIBLE : View.GONE);
+            take.setText(smp ? "ثبّت الموبايل…" : "✚ علّم النقطة");
             ok.setVisibility(s == DONE ? View.VISIBLE : View.GONE);
             ok.setText(round < reps ? "✓ القراية اللي بعدها" : "✓ تمام");
             undo.setVisibility(s == BASE ? View.GONE : View.VISIBLE);
@@ -346,12 +284,10 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
 
     private String stepTip(int s) {
         switch (s) {
-            case BASE: return mode.contains("w") ? "١) وجّه + على أول الحيطة من تحت، عند الأرض" : "١) وجّه + على آخر الحيطة من تحت، عند الأرض";
-            case BASE2: return "٢) وجّه + على آخر العرض من تحت، عند الأرض";
-            case REF: return "مهم للدقة: وجّه + على علامة معروفة على نفس الحيطة (مثلاً 200 سم من الأرض)";
-            case LOW: return "وجّه + على أول القطعة من تحت (الحرف اللي تحت)";
-            case TOP: return mode.equals("b") ? "وجّه + على آخر القطعة من فوق (الحرف اللي فوق)" : "وجّه + على آخر الارتفاع فوق، على نفس خط النقطة اللي تحت";
-            default: return "راجع الرقم، ولو تمام اضغط «تمام»";
+            case BASE: return "١) وجّه + على الأرض تحت وش الرف";
+            case REF: return "٢) ارفع على آخر الرف من فوق (" + cm(ref) + " سم)";
+            case TOP: return "٣) كمّل لفوق على السقف عند الحيطة";
+            default: return "قياس تقريبي. لو تمام اضغط «تمام»";
         }
     }
 
@@ -466,98 +402,45 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
         float[] d = pose.rotateVector(new float[] { pr[8] / pr[0], pr[9] / pr[5], -1f }), o = pose.getTranslation();
         norm(d);
 
+        float[] now = { o[0], o[1], o[2], d[0], d[1], d[2] };
         int st;
         boolean smp;
-        synchronized (lock) { st = step; smp = sampling; }
-        if (st == BASE) {
-            float y = floor(s, o[1]);
-            if (Float.isNaN(y)) {
-                show("وجّه الكاميرا على الأرض وحرّكها بالراحة لحد ما يقراها", "");
-                marks.set(null, zx, zy, z, false);
-                return;
-            }
-            synchronized (lock) { floorY = y; }
-        }
-        float[] hit = st == BASE || st == BASE2 ? onFloor(o, d) : st == DONE ? null : onWall(o, d);
-        boolean good = hit != null;
-
-        String b = "";
-        synchronized (lock) {
-            if (st == BASE2 && good) b = cm(Math.hypot(hit[0] - base[0], hit[2] - base[2])) + " سم";
-            else if ((st == REF || st == LOW) && good) b = cm(Math.max(0, (hit[1] - floorY) * scale)) + " سم من الأرض";
-            else if (st == TOP && good) b = cm(Math.max(0, (hit[1] - floorY - lowRaw) * scale)) + " سم";
-            else if (st == DONE) {
-                b = (hasH() ? cm((topRaw - lowRaw) * scale) : "") + (mode.equals("hw") ? " × " : "") + (mode.contains("w") ? cm(widthRaw * scale) : "") + " سم";
-            }
-        }
-        show((reps > 1 ? "قراية " + round + " من " + reps + " · " : "") + (good || st == DONE ? stepTip(st) : st == BASE || st == BASE2 ? "نزّل + على خط الأرض مع الحيطة" : "وجّه + على نفس الحيطة"), b);
+        float[] fr, rr, tr;
+        synchronized (lock) { st = step; smp = sampling; fr = floorRay; rr = refRay; tr = topRay; }
+        boolean good = true;
+        String b = "", t = stepTip(st);
+        double[] sol = st >= TOP ? MeasureMath.solve(fr, rr, st == DONE ? tr : now, ref, dep) : null;
+        if (sol != null && sol[0] > 0) b = cm(sol[0]) + " سم";
+        if (fr != null && st != DONE) {
+            if (MeasureMath.turn(fr, now) > 7) { t = "لفيت يمين أو شمال. ارجع على نفس الخط"; good = false; }
+            else if (Math.hypot(o[0] - fr[0], o[2] - fr[2]) > 0.35) { t = "اتحركت من مكانك. ثبّت رجلك"; good = false; }
+        } else if (st == BASE && d[1] > -0.03f) { t = "نزّل + على الأرض تحت وش الرف"; good = false; }
+        if (System.currentTimeMillis() - warnAt < 3500) t = warn;
+        show((reps > 1 ? "قراية " + round + " من " + reps + " · " : "") + t, b);
 
         if (smp) {
             float[] med = null;
-            boolean lost = false;
             synchronized (lock) {
                 if (sampling) {
-                    if (good) samples.add(hit); else misses++;
+                    samples.add(now);
                     if (samples.size() >= SAMPLES) { med = median(samples); sampling = false; }
-                    else if (misses > 30) { sampling = false; lost = true; }
                 }
             }
             if (med != null) { final float[] m = med; runOnUiThread(() -> sampled(m)); }
-            if (lost) ui();
         }
 
-        // marks on the screen
+        // the measured line on the screen, once the shelf has given the scale
         List<float[]> pts = new ArrayList<>();
-        synchronized (lock) {
+        if (sol != null) {
             float[] vp = new float[16];
             Matrix.multiplyMM(vp, 0, pr, 0, view, 0);
-            if (base != null) {
-                float[] a = screen(vp, base[0], floorY, base[2]);
-                pts.add(a);
-                float topY = st == DONE ? (float) (floorY + topRaw) : hit != null && st >= REF ? hit[1] : floorY;
-                if (hasH() || st == REF) pts.add(screen(vp, base[0], topY, base[2]));
-                if (lowRaw > 0) pts.add(screen(vp, base[0], (float) (floorY + lowRaw), base[2]));
-                if (base2 != null) pts.add(screen(vp, base2[0], floorY, base2[2]));
-                else if (st == BASE2 && hit != null) pts.add(screen(vp, hit[0], floorY, hit[2]));
-            }
+            double l = Math.hypot(fr[3], fr[5]);
+            float x = (float) (fr[0] + fr[3] / l * sol[2]), z2 = (float) (fr[2] + fr[5] / l * sol[2]), y = (float) sol[3];
+            pts.add(screen(vp, x, y, z2));
+            pts.add(screen(vp, x, (float) (y + ref), z2));
+            pts.add(screen(vp, (float) (x + fr[3] / l * dep), (float) (y + sol[0]), (float) (z2 + fr[5] / l * dep)));
         }
         marks.set(pts, zx, zy, z, good);
-    }
-
-    /** the lowest tracked floor plane at least 60 cm under the phone */
-    private static float floor(Session s, float camY) {
-        float best = Float.NaN;
-        for (Plane p : s.getAllTrackables(Plane.class)) {
-            if (p.getTrackingState() != TrackingState.TRACKING || p.getSubsumedBy() != null || p.getType() != Plane.Type.HORIZONTAL_UPWARD_FACING) continue;
-            float y = p.getCenterPose().ty();
-            if (camY - y < 0.6f || p.getExtentX() * p.getExtentZ() < 0.12f) continue;
-            if (Float.isNaN(best) || y < best) best = y;
-        }
-        return best;
-    }
-
-    private float[] onFloor(float[] o, float[] d) {
-        if (d[1] > -0.03f) return null;
-        float t = (floorY - o[1]) / d[1];
-        return t > 0.2f && t < 40f ? new float[] { o[0] + d[0] * t, floorY, o[2] + d[2] * t } : null;
-    }
-
-    /** upright plane: through the two foot points when there are two, otherwise through the foot and facing the phone */
-    private float[] onWall(float[] o, float[] d) {
-        float nx, nz;
-        float[] b, b2;
-        synchronized (lock) { b = base; b2 = base2; }
-        if (b == null) return null;
-        if (b2 != null) { nx = -(b2[2] - b[2]); nz = b2[0] - b[0]; }
-        else { nx = o[0] - b[0]; nz = o[2] - b[2]; }
-        float l = (float) Math.hypot(nx, nz);
-        if (l < 1e-3f) return null;
-        nx /= l;
-        nz /= l;
-        float dn = d[0] * nx + d[2] * nz;
-        if (Math.abs(dn) < 0.03f) return null;
-        float t = ((b[0] - o[0]) * nx + (b[2] - o[2]) * nz) / dn;
-        return t > 0.1f && t < 60f ? new float[] { o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t } : null;
     }
 
     private float[] screen(float[] vp, float x, float y, float z) {
@@ -568,8 +451,8 @@ public class MeasureActivity extends Activity implements GLSurfaceView.Renderer 
     }
 
     private static float[] median(List<float[]> l) {
-        float[] r = new float[3];
-        for (int k = 0; k < 3; k++) {
+        float[] r = new float[6];
+        for (int k = 0; k < 6; k++) {
             float[] a = new float[l.size()];
             for (int i = 0; i < a.length; i++) a[i] = l.get(i)[k];
             Arrays.sort(a);

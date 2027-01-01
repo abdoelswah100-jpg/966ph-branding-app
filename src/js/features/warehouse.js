@@ -8,7 +8,7 @@ const wq=v=>Math.round((+v||0)*100)/100;
 const whLow=()=>WU().filter(x=>x.min!=null&&x.min!==''&&+x.qty<=+x.min).length;
 function whLog(typ,x,qty,src,note){WU();DB.wlog.unshift({at:nowIso(),typ,id:x.id,qty:wq(qty),src:src||'',note:note||'',nm:x.nm,ty:x.ty,size:x.size,sh:x.sh});DB.wlog=DB.wlog.slice(0,3000)}
 function whFind(k){return WU().find(x=>whKey(x)==k)}
-function whAdd(o,qty,typ,src,note){const k=whKey(o);let x=whFind(k);if(!x){x=Object.assign({id:Date.now()+Math.floor(Math.random()*1e4),qty:0,min:'',unit:whUnit(o.ty)},o);WU().push(x)}x.qty=wq(+x.qty+qty);x.at=nowIso();whLog(typ,x,qty,src,note);return x}
+function whAdd(o,qty,typ,src,note){const k=whKey(o);let x=whFind(k);if(!x){x=Object.assign({id:Date.now()+Math.floor(Math.random()*1e4),qty:0,min:'',unit:whUnit(o.ty)},o,{qty:0});WU().push(x)}x.qty=wq(+x.qty+qty);x.at=nowIso();whLog(typ,x,qty,src,note);return x}
 // the pieces one row of a pharmacy stands for (composite types split in their parts), with the shelf type of the item
 function whParts(t,r,s){if(WXT.includes(t.id)||t.auto)return [];const sh=rsh(r,s),z=t.z(r,s),sec=scOf(r),nm=r.nm||r.it||r.kd||'',L=[];
  if(t.id=='eg'){const m=egAO(r,s)?null:egSz(r,s);if(m){const sn=egSN(r,sh);if(egFh(r))L.push({ty:'End gandola - Header',nm,sec,size:m.h,mat:m.hm,f:egFh(r),ep:'h'});if(egFs(r))L.push({ty:'End gandola - Side',nm:sn?sn.nm:nm,sec:sn?sn.sec:sec,size:m.sd,mat:m.sm,f:egFs(r),ep:'s'});if(egFa(r))L.push({ty:'End gandola - Side Acrylic',nm:sn?sn.nm:nm,sec:sn?sn.sec:sec,size:m.sd,mat:'أكريليك',f:egFa(r),ep:'a'})}if(/Acrylic Pocket/.test(z)){const n=qn(r);SDS.forEach(([sd,nm2])=>{const c=egN(r,s,sd);if(c)L.push({ty:'Side Acrylic Pocket',nm:'',sec:'',size:nm2,mat:'أكريليك',f:n?c/n:0,pk:sd})})}}

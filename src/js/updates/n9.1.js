@@ -7,8 +7,8 @@
 // (10) «شغل النهارده»   (11) one search for everything   (12) minimum stock: below the minimum + suggested minimums
 
 // ---------- (2) + (8) data check ----------
-const _chkList91=chkList;chkList=function(){const o0=_chkList91.apply(this,arguments),IM='فواتير عهدة من غير صورة',P=o0.filter(x=>x.g==IM),o=o0.filter(x=>x.g!=IM);
- if(P.length)o.push({g:IM,t:P.length+' فاتورة من غير صورة',go:'cust',sub:P.map(x=>({t:x.t,go:'cust'}))});
+const _chkList91=chkList;chkList=function(){const o0=_chkList91.apply(this,arguments),IM='«بدون فاتورة ورقية» من غير مرفق',P=o0.filter(x=>x.g==IM),o=o0.filter(x=>x.g!=IM);
+ if(P.length)o.push({g:IM,t:P.length+' فاتورة من غير مرفق',go:'cust',sub:P.map(x=>({t:x.t,go:'cust'}))});
  try{const E=DB.ph.filter(p=>!String(p.ct||'').trim()||!String(p.name||'').trim());if(E.length)o.push({g:'مدينة أو حي فاضي',t:E.length+' صيدلية',go:'',sub:E.slice().sort(pSort).map(p=>({t:PL(p)+' · '+(p.mo||'')+' · ناقص: '+[!String(p.ct||'').trim()&&'المدينة',!String(p.name||'').trim()&&'الحي'].filter(Boolean).join(' و'),go:p.id}))});
   ct91Dup().forEach(g=>o.push({g:'مدينة مكتوبة بشكلين',t:g.map(x=>'«'+x.ct+'» ('+x.L.length+')').join(' / '),go:'',sub:g.flatMap(x=>x.L.map(p=>({t:PL(p)+' · '+(p.mo||'')+' · '+x.ct,go:p.id})))}))}catch(e){console.warn('chk91',e)}return o};
 // city names: English spellings of the same city (general list, no pharmacy data)
@@ -87,7 +87,7 @@ Object.assign(TABOF,{td91:'home',sr91:'',lo91:'wh'});
 const _render0_91=render0;render0=function(){const G={td91:['شغل النهارده',td91Html],sr91:['بحث في كل حاجة',sr91Html],lo91:['الحد الأدنى للمخزن',lo91Html]}[V.v];if(!G)return _render0_91.apply(this,arguments);cfg();V.op=V.op||{};let h;try{h=G[1]()}catch(e){console.error(e);h='<p class="em">حصل خطأ في الشاشة دي. ابعت لـ Claude.</p>'}$('#app').innerHTML=hdr(backBtn(),G[0])+`<main class="p91">${h}</main>`};
 const _homeHtml91=homeHtml;homeHtml=function(){let b='';try{const L=prt91L();if(L.length)b=`<button class="wcard pb91" data-mgo="td91"><b>🖨 محتاج طباعة</b><small>${L.map(x=>esc(x.p.no)+' ('+dT91(x.d)+'): '+x.L.reduce((a,y)=>a+y.n,0)+' قطعة').join(' · ')}</small></button>`}catch(e){}return `<div class="qk91"><button data-mgo="td91">☀️ شغل النهارده</button><button data-mgo="sr91">🔎 بحث في كل حاجة</button></div>`+b+_homeHtml91.apply(this,arguments)};
 // (5) «النواقص» on top of «مراجعة»: the same total as its screen
-const _rhTabs91=rhTabs;rhTabs=function(){let n=0;const mo=V.mo||MN();try{DB.ph.forEach(p=>{if(p.mo==mo)n+=nqLines(p,'x').reduce((a,x)=>a+x.d,0)})}catch(e){}return `<button class="nqb91" data-mgo="nq86"><b>📋 النواقص</b><small>شهر ${mo}</small><i>${wq(n)}</i></button>`+_rhTabs91.apply(this,arguments)};
+const _rhTabs91=rhTabs;rhTabs=function(){let n=0;try{DB.ph.forEach(p=>{if(!isHold(p))n+=nqLines(p,'x').reduce((a,x)=>a+x.d,0)})}catch(e){}return `<button class="nqb91" data-mgo="nq86"><b>📋 النواقص</b><small>شهر ${mo}</small><i>${wq(n)}</i></button>`+_rhTabs91.apply(this,arguments)};
 const _whHtml91=whHtml;whHtml=function(){return _whHtml91.apply(this,arguments).replace(/<div class="alr"><small>(⚠ \d+ صنف رصيده وصل[^<]*)<\/small><\/div>/,'<button class="alr al91" data-mgo="lo91"><small>$1 اعرضهم ›</small></button>').replace('<button data-whlog="1">','<button data-mgo="lo91">📉 الحد الأدنى</button><button data-whlog="1">')};
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=b.dataset;

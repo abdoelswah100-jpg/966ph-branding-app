@@ -57,11 +57,11 @@ document.addEventListener('change',e=>{const x=e.target;if(!x||!x.dataset||x.dat
 
 // ---------- (6) interface ----------
 MENU.splice(MENU.findIndex(m=>m[0]=='prep')+1,0,['nq86','النواقص','list']);
-function nq86Go(){document.querySelectorAll('.mshade,.hmenu').forEach(x=>x.remove());const p=curP();goV({v:'nq',nk:'x',ns:'mo',mo:V.mo||MN(),p:p?p.id:(DB.ph[0]||{}).id,from:V.v,op:{},dr:{},q:V.q})}
+function nq86Go(){document.querySelectorAll('.mshade,.hmenu').forEach(x=>x.remove());const p=curP();goV({v:'nq',nk:'x',ns:'mo',nqa:1,mo:V.mo||MN(),p:p?p.id:(DB.ph[0]||{}).id,from:V.v,op:{},dr:{},q:V.q})}
 const _chkList86=chkList;chkList=function(){const o=_chkList86.apply(this,arguments);const add=(g,t,go)=>o.push({g,t,go});try{
   sdMiss85().forEach(x=>add('سايد من غير جهة',x.ty+' · '+(x.sec||'')+' · '+x.size+' ('+wq(x.qty)+')','wh'));
   DB.ph.forEach(p=>{if(p.st==WN85){const d=wnDays85(p);if(d!=null&&d>3)add('بانتظار النواقص من أكتر من 3 أيام',PL(p)+' · '+(p.wn85||'')+' · '+d+' يوم',p.id)}});
-  const M=cMo();(M.items||[]).filter(x=>!x.qt&&!(x.imgs||[]).length).forEach(x=>add('فواتير عهدة من غير صورة',String(x.dt).slice(5).split('-').reverse().join('-')+' · '+x.desc+' · '+x.comp+' · '+f2(x.amt),'cust'))}catch(e){console.warn('chk86',e)}return o};
+  const M=cMo();(M.dl?[]:(M.items||[]).filter(x=>!x.qt&&np103(x))).forEach(x=>add('«بدون فاتورة ورقية» من غير مرفق',String(x.dt).slice(5).split('-').reverse().join('-')+' · '+x.desc+' · '+x.comp+' · '+f2(x.amt),'cust'))}catch(e){console.warn('chk86',e)}return o};
 
 // ---------- (7) replace-import preview counts ----------
 const _im83Diff86=im83Diff;im83Diff=function(q){const D=_im83Diff86.apply(this,arguments);try{if(q.mode==='mergePatch')return D;const sum=p=>{let n=0,r=0,x=0;TY(p).forEach(t=>(Array.isArray(p.rows&&p.rows[t.id])?p.rows[t.id]:[]).forEach(w=>{n++;r+=+w.r||0;x+=+w.x||0}));return [n,wq(r),wq(x)]};

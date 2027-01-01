@@ -16,7 +16,7 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import com.google.ar.core.ArCoreApk;
 
-/** Live measuring with the camera (v1.0.4). start({mode:'h'|'w'|'hw'|'b', reps}) -> {hs,ws,lo,ref}: every reading in cm, or {cancelled:true}. */
+/** Live height by guide (v1.0.6). start({ref, dep, reps}) in cm -> {hs, cs, ds}: height, phone height, distance of every reading, or {cancelled:true}. */
 @CapacitorPlugin(name = "Measure", permissions = { @Permission(alias = "camera", strings = { Manifest.permission.CAMERA }) })
 public class MeasurePlugin extends Plugin {
 
@@ -47,7 +47,8 @@ public class MeasurePlugin extends Plugin {
             return;
         }
         Intent i = new Intent(getContext(), MeasureActivity.class);
-        i.putExtra("mode", call.getString("mode", "h"));
+        i.putExtra("ref", call.getDouble("ref", 230.0).doubleValue());
+        i.putExtra("dep", call.getDouble("dep", 0.0).doubleValue());
         i.putExtra("reps", call.getInt("reps", 1));
         startActivityForResult(call, i, "done");
     }
@@ -65,9 +66,8 @@ public class MeasurePlugin extends Plugin {
         if (r.getResultCode() == Activity.RESULT_OK && d != null) {
             JSObject o = new JSObject();
             o.put("hs", list(d.getDoubleArrayExtra("hs")));
-            o.put("ws", list(d.getDoubleArrayExtra("ws")));
-            o.put("lo", list(d.getDoubleArrayExtra("lo")));
-            o.put("ref", d.getDoubleExtra("ref", 0));
+            o.put("cs", list(d.getDoubleArrayExtra("cs")));
+            o.put("ds", list(d.getDoubleArrayExtra("ds")));
             call.resolve(o);
         } else if (d != null && d.getStringExtra("err") != null) {
             call.reject(d.getStringExtra("err"), d.getStringExtra("code"));

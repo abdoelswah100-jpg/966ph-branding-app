@@ -26,7 +26,7 @@ function rpXlsx(el){const src=pdfClone(el||$('#rp')),rows=[],rs=[];const num=t=>
  walk(src);while(rows.length&&!rows[rows.length-1].length){rows.pop();rs.pop()}const nc=Math.max(1,...rows.map(r=>r.length)),w=Array(nc).fill(10);
  rows.forEach(r=>{if(r.length>1)r.forEach((v,i)=>{w[i]=Math.min(48,Math.max(w[i],String(v).length+2))})});
  const p=curP(),isSum=V.sm=='print'&&p&&(V.v=='sum'||(V.v=='all'&&V.am=='ph'));
- if(V.v=='nq'){const ttl=V.nk=='r'?'نواقص الطباعة':'نواقص التنفيذ';if(V.ns=='mo')return sumXlsx(pdfClone($('#rp')),{no:ttl,name:'كل الصيدليات',rg:'',ct:'',sh:-1,mod:'—',mo:V.mo});const q=curP();if(q)return sumXlsx(pdfClone($('#rp')),Object.assign({},q,{no:q.no+' '+ttl}))}
+ if(V.v=='nq'){const ttl=V.nk=='r'?'نواقص الطباعة':'نواقص التنفيذ';if(V.ns=='mo')return sumXlsx(pdfClone($('#rp')),{no:ttl,name:'كل الصيدليات',rg:'',ct:'',sh:-1,mod:'—',mo:V.nqa?'':V.mo});const q=curP();if(q)return sumXlsx(pdfClone($('#rp')),Object.assign({},q,{no:q.no+' '+ttl}))}
  if(V.v=='sum'&&V.sm=='print'&&V.sma)return sumXlsx(pdfClone($('#rp')),{no:'ملخص الطباعة'+(V.sxw?' (بعد المخزن)':''),name:'كل صيدليات الشهر',rg:'',ct:'',sh:-1,mod:'—',mo:V.smm||(p&&p.mo)||''});
  if(isSum)return sumXlsx(pdfClone($('#rp')),p);
  if(0){const info=[['البند','القيمة'],['الصيدلية',String(p.no||'')],['اسم الحي',p.name||''],['المنطقة',RL(p)],['نوع الرفوف',SH[p.sh]],['نوع التعديل',p.mod||''],['الشهر',p.mo||''],['تاريخ التصدير',fd(nowIso())],['الإصدار',VER]];

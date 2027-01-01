@@ -82,10 +82,10 @@ const _render0_83=render0;render0=function(){if(V.v=='pr83'){try{cfg()}catch(e){
 const _fname83=fname;fname=function(){const p=curP();if(V.v=='pr83'&&p)return 'Al-Dawaa '+p.no+' - Prep and Print Order - '+mLab(p.mo);return _fname83.apply(this,arguments)};
 
 // ---------- (8) nail caps in the print shortages ----------
-const _nqHtml83=nqHtml;nqHtml=function(){const h=_nqHtml83.apply(this,arguments);try{if((V.nk||'x')!='r')return h;const P=V.ns=='mo'?DB.ph.filter(p=>p.mo==V.mo):[curP()].filter(Boolean);
+const _nqHtml83=nqHtml;nqHtml=function(){const h=_nqHtml83.apply(this,arguments);try{if((V.nk||'x')!='r')return h;const P=V.ns=='mo'?(V.nqa?nqOpen():DB.ph.filter(p=>p.mo==V.mo)):[curP()].filter(Boolean);
  const A=P.map(p=>({p,c:cap83(p)})).filter(o=>o.c);if(!A.length)return h;const st=Math.max(0,Math.floor(capStock())),nd=wq(A.reduce((a,o)=>a+o.c.nd,0));
  return h+`<h3>🔩 ${esc(CPNM)}</h3><div class="sc"><table><tr>${A.length>1?'<th>الصيدلية</th>':''}<th>المطلوب يتركب</th><th>في المخزن</th><th>اطلبه</th></tr>${A.length>1?A.map(o=>`<tr><td>${esc(o.p.no)}</td><td>${o.c.nd}</td><td>—</td><td>—</td></tr>`).join(''):''}<tr class="tot"><td${A.length>1?' colspan="2"':''}>${nd}</td><td>${st}</td><td><b>${wq(Math.max(0,nd-st))}</b></td></tr></table></div>`}catch(e){console.warn('cap83',e);return h}};
-const _nqText83=nqText;nqText=function(){let t=_nqText83.apply(this,arguments);try{if((V.nk||'x')=='r'){const P=V.ns=='mo'?DB.ph.filter(p=>p.mo==V.mo):[curP()].filter(Boolean),nd=wq(P.reduce((a,p)=>a+((cap83(p)||{}).nd||0),0)),st=Math.max(0,Math.floor(capStock()));if(nd>st)t+='\n\n🔩 '+CPNM+': مطلوب '+nd+' · في المخزن '+st+' · اطلب '+wq(nd-st)}}catch(e){}return t};
+const _nqText83=nqText;nqText=function(){let t=_nqText83.apply(this,arguments);try{if((V.nk||'x')=='r'){const P=V.ns=='mo'?(V.nqa?nqOpen():DB.ph.filter(p=>p.mo==V.mo)):[curP()].filter(Boolean),nd=wq(P.reduce((a,p)=>a+((cap83(p)||{}).nd||0),0)),st=Math.max(0,Math.floor(capStock()));if(nd>st)t+='\n\n🔩 '+CPNM+': مطلوب '+nd+' · في المخزن '+st+' · اطلب '+wq(nd-st)}}catch(e){}return t};
 
 // ---------- (5) Decorative nail ----------
 const NLB83=['Acrylic board A3','Acrylic board pockets 4','Acrylic board pockets 5'],NLF83=4;

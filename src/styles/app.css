@@ -986,3 +986,11 @@ html[data-l5t] table.tc105:not(.pdfpg *)>*>tr>td.tn105[data-l]::before{content:a
 html[data-l5t] table.tc105:not(.pdfpg *)>*>tr>.tf105{display:block;flex:1 1 60px;border:0;padding:2px 0;width:auto;background:none;color:inherit;text-align:start;font-weight:800}
 }
 @media(max-width:330px){html[data-l5h] .q105 .hc-row{grid-template-columns:1.3fr 1fr 1fr;gap:6px}html[data-l5h] .q105 .hc-row button{font-size:13.5px}.ar105 button{font-size:14px}.ag105 button{font-size:13px}}
+
+/* ================= 1.0.6 measuring by photo first, reconciliation marks ================= */
+.ms104 .msd106{padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:var(--c)}.ms104 .msd106>*{margin-top:8px}.ms104 .msd106>summary{margin-top:0;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}.ms104 .msd106>summary svg,.ms104 .msc>b svg{width:20px;height:20px;flex:none}.ms104 .msc>b{display:flex;align-items:center;gap:8px}
+.ms104 .pr106{background:#123A75;color:#fff}.ms104 .pr106 *{color:#fff}:root[data-th=dark] body .ms104 .pr106:not(.pdfpg *){background:#2C5FA8!important;color:#fff!important}
+#hp-vw{position:relative;height:min(56vh,520px);border-radius:12px;overflow:hidden;background:#000;touch-action:none}#hp-cv{width:100%;height:100%;display:block}
+#hp-nd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:ltr}#hp-nd button{min-width:0;padding:4px;justify-content:center;font-size:18px}#hp-ch{display:flex;flex-wrap:wrap;gap:6px}#hp-ch button{min-height:40px;padding:4px 10px;font-size:13px}#hp-ch button.on,.ms104 button.on106{outline:2px solid var(--gold,#F2A900);outline-offset:-2px;font-weight:800}#hp-out{display:grid;gap:8px}
+.tp106{flex:1 1 100%}.rk106{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}.rk106 span{display:grid;min-width:0;overflow-wrap:anywhere}.rk106 button{flex:none}
+.ms104 #m4-ph,.ms104 #hp-out{scroll-margin-top:76px}
